@@ -24,6 +24,7 @@ TELEGRAM_CHANNEL_ID = _env("TELEGRAM_CHANNEL_ID")
 TELEGRAM_USER_ID = _env("TELEGRAM_USER_ID")
 MEMBERSHIP_CHANNEL_ID = _env("MEMBERSHIP_CHANNEL_ID", "@sentencedIntoMusic")
 CHANNEL_JOIN_URL = _env("CHANNEL_JOIN_URL")
+TELEGRAM_BOT_URL = _env("TELEGRAM_BOT_URL")
 SUBSCRIBER_STATE_KEY = _env("SUBSCRIBER_STATE_KEY")
 DAILY_SUBSCRIPTIONS_ENABLED = _env("DAILY_SUBSCRIPTIONS_ENABLED", "true").lower() != "false"
 OPENWEATHER_API_KEY = _env("OPENWEATHER_API_KEY")
@@ -66,6 +67,14 @@ def validate(for_delivery=True):
 
 NASA_API_KEY = _env("NASA_API_KEY", "DEMO_KEY") or "DEMO_KEY"
 ENABLE_NASA = _env("ENABLE_NASA", "true").lower() != "false"
+ENABLE_FUN = _env("ENABLE_FUN", "true").lower() != "false"
+FUN_MEME_SUBREDDITS = [
+    sub.strip()
+    for sub in _env("FUN_MEME_SUBREDDITS", "ProgrammerHumor,wholesomememes,memes").split(",")
+    if sub.strip() and sub.strip().replace("_", "").isalnum()
+]
+FUN_MEME_COUNT = _integer("FUN_MEME_COUNT", 3, 1, 5)
+API_LEAGUE_KEY = _env("API_LEAGUE_KEY")
 def _news_keywords():
     import json
     from pathlib import Path

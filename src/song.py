@@ -59,13 +59,13 @@ def download_audio(query, output_dir):
     return None
 
 
-def get_apple_music_cards():
-    """Pair each US iTunes chart entry with its own publisher-provided artwork."""
+def get_apple_music_data():
+    """Return structured US iTunes top-5 chart entries with publisher-provided artwork."""
     try:
         data = request_json("https://itunes.apple.com/us/rss/topsongs/limit=5/json")
         feed = data.get("feed", {})
         updated = plain_field(feed.get("updated", {}).get("label", ""), 80)
-        cards = []
+        items = []
         for index, entry in enumerate(feed.get("entry", [])[:5], 1):
             title = plain_field(entry.get("im:name", {}).get("label", ""), 160)
             artist = plain_field(entry.get("im:artist", {}).get("label", ""), 160)
@@ -82,15 +82,31 @@ def get_apple_music_cards():
                     return 0
             image_url = next((url for image in sorted(images, key=height, reverse=True)
                               if isinstance(image, dict) and (url := safe_url(image.get("label", "")))), "")
-            text = (f"🎧 **چارت فروشگاه iTunes آمریکا · رتبهٔ {index}**\n\n"
-                    f"**{title}**\n{artist}\n{link}")
-            if updated:
-                text += f"\nبه‌روزرسانی منبع: {updated}"
-            cards.append({"text": text, "image_url": image_url})
-        return cards
+            items.append({
+                "rank": index,
+                "title": title,
+                "artist": artist,
+                "link": link,
+                "image_url": image_url,
+                "updated": updated,
+                "source": "iTunes US",
+            })
+        return items
     except Exception as exc:
         LOGGER.warning("iTunes chart unavailable (%s)", type(exc).__name__)
         return []
+
+
+def get_apple_music_cards():
+    """Pair each US iTunes chart entry with its own publisher-provided artwork."""
+    cards = []
+    for item in get_apple_music_data():
+        text = (f"🎧 **چارت فروشگاه iTunes آمریکا · رتبهٔ {item['rank']}**\n\n"
+                f"**{item['title']}**\n{item['artist']}\n{item['link']}")
+        if item["updated"]:
+            text += f"\nبه‌روزرسانی منبع: {item['updated']}"
+        cards.append({"text": text, "image_url": item["image_url"]})
+    return cards
 
 
 def get_apple_music_top_5():
@@ -99,8 +115,8 @@ def get_apple_music_top_5():
     return "\n\n".join(card["text"] for card in cards) if cards else None
 
 
-def get_new_music_cards(now=None, exclude_links=()):
-    """Five recent releases found in the US iTunes chart, with verified dates."""
+def get_new_music_data(now=None, exclude_links=()):
+    """Return structured list of up to five recent US iTunes releases from the last 30 days."""
     now = now or datetime.now(config.LOCAL_TZ)
     cutoff = now.date() - timedelta(days=30)
     try:
@@ -137,13 +153,29 @@ def get_new_music_cards(now=None, exclude_links=()):
         # No permanent history is stored, so changes to the pool can cause repeats.
         offset = (now.date().toordinal() * 5) % len(candidates)
         selected = (candidates[offset:] + candidates[:offset])[:5]
-        cards = []
-        for index, (published, title, artist, link, image_url) in enumerate(selected, 1):
-            text = (f"🆕 **انتشارهای تازه · پیشنهاد {index}**\n\n**{title}**\n"
-                    f"👤 {artist}\n📅 تاریخ انتشار: {published.date():%Y/%m/%d}\n{link}\n"
-                    "منبع: iTunes آمریکا · منتشرشده در ۳۰ روز اخیر")
-            cards.append({"text": text, "image_url": image_url})
-        return cards
+        return [
+            {
+                "title": title,
+                "artist": artist,
+                "release_date": published.date().isoformat(),
+                "link": link,
+                "image_url": image_url,
+                "source": "iTunes US",
+            }
+            for published, title, artist, link, image_url in selected
+        ]
     except Exception as exc:
         LOGGER.warning("Recent music discovery unavailable (%s)", type(exc).__name__)
         return []
+
+
+def get_new_music_cards(now=None, exclude_links=()):
+    """Five recent releases found in the US iTunes chart, with verified dates."""
+    cards = []
+    for index, item in enumerate(get_new_music_data(now=now, exclude_links=exclude_links), 1):
+        date_display = item["release_date"].replace("-", "/")
+        text = (f"🆕 **انتشارهای تازه · پیشنهاد {index}**\n\n**{item['title']}**\n"
+                f"👤 {item['artist']}\n📅 تاریخ انتشار: {date_display}\n{item['link']}\n"
+                "منبع: iTunes آمریکا · منتشرشده در ۳۰ روز اخیر")
+        cards.append({"text": text, "image_url": item["image_url"]})
+    return cards

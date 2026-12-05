@@ -65,7 +65,8 @@ def _load_item():
         return _page_item()
 
 
-def get_card():
+def get_raw_apod():
+    """Return validated raw NASA APOD metadata without LLM calls or Telegram formatting."""
     if not config.ENABLE_NASA:
         return None
     try:
@@ -79,17 +80,24 @@ def get_card():
         if not title or not explanation:
             return None
         source = item.get('source_url') or 'https://apod.nasa.gov/apod/ap' + day.strftime('%y%m%d') + '.html'
-        records = writer._call_groq('فقط متن داده‌شدهٔ تصویر منتخب نجومی را به فارسی توضیح بده؛ هیچ جزئیات تازه نساز. فقط JSON با items شامل id برابر nasa و title و summary. عنوان حداکثر ۱۰۰ و توضیح حداکثر ۸۰۰ نویسه. داده‌ها:\n' + json.dumps({'title': title, 'explanation': explanation}, ensure_ascii=False))
-        edited = writer._validated_records(records, {'nasa': {}}, {'title': 100, 'summary': 800}).get('nasa')
-        body = f"**{edited['title']}**\n{edited['summary']}" if edited else f'**{title}**\n{explanation}\n(متن اصلی؛ ترجمهٔ فارسی در دسترس نیست)'
-        text = f'🔭 **منتخب نجومی ناسا · APOD**\nتاریخ انتخاب APOD: {day.isoformat()}\nاین تاریخ، زمان ثبت عکس نیست.\n\n{body}\n\nاعتبار تصویر: {writer.plain_field(item.get("copyright"), 200) or "NASA / APOD؛ جزئیات در منبع"}\n{source}'
-        if item.get('media_type') != 'image':
-            return {'text': text + '\nامروز رسانهٔ APOD تصویری نیست؛ مشاهده در منبع.', 'image_url': ''}
-        image = safe_url(item.get('url'))
-        original = safe_url(item.get('hdurl')) or image
-        if not image or not original:
-            return None
-        return {'text': text, 'image_url': image, 'document_url': original, 'source_url': source}
+        media_type = item.get('media_type') or 'other'
+        image_url = ''
+        hd_url = ''
+        if media_type == 'image':
+            image_url = safe_url(item.get('url'))
+            hd_url = safe_url(item.get('hdurl')) or image_url
+            if not image_url or not hd_url:
+                return None
+        return {
+            'date': day.isoformat(),
+            'title': title,
+            'explanation': explanation,
+            'media_type': media_type,
+            'image_url': image_url,
+            'hd_url': hd_url,
+            'copyright': writer.plain_field(item.get('copyright'), 200) or '',
+            'source_url': source,
+        }
     except HTTPError as exc:
         LOGGER.warning("NASA APOD unavailable (HTTP %s); key mode: %s", exc.code, "demo" if config.NASA_API_KEY == "DEMO_KEY" else "personal")
         exc.close()
@@ -97,3 +105,33 @@ def get_card():
     except Exception as exc:
         LOGGER.warning('NASA APOD unavailable (%s)', type(exc).__name__)
         return None
+
+
+def format_telegram_card(raw_apod):
+    """Format a raw APOD dict into a Telegram card with Persian Groq translation."""
+    if not raw_apod:
+        return None
+    title = raw_apod['title']
+    explanation = raw_apod['explanation']
+    source = raw_apod['source_url']
+    records = writer._call_groq(
+        'فقط متن داده‌شدهٔ تصویر منتخب نجومی را به فارسی توضیح بده؛ هیچ جزئیات تازه نساز. '
+        'فقط JSON با items شامل id برابر nasa و title و summary. عنوان حداکثر ۱۰۰ و توضیح حداکثر ۸۰۰ نویسه. داده‌ها:\n'
+        + json.dumps({'title': title, 'explanation': explanation}, ensure_ascii=False)
+    )
+    edited = writer._validated_records(records, {'nasa': {}}, {'title': 100, 'summary': 800}).get('nasa')
+    body = f"**{edited['title']}**\n{edited['summary']}" if edited else f'**{title}**\n{explanation}\n(متن اصلی؛ ترجمهٔ فارسی در دسترس نیست)'
+    credit = raw_apod.get('copyright') or 'NASA / APOD؛ جزئیات در منبع'
+    text = (
+        f"🔭 **منتخب نجومی ناسا · APOD**\n"
+        f"تاریخ انتخاب APOD: {raw_apod['date']}\n"
+        f"این تاریخ، زمان ثبت عکس نیست.\n\n{body}\n\n"
+        f"اعتبار تصویر: {credit}\n{source}"
+    )
+    if raw_apod.get('media_type') != 'image':
+        return {'text': text + '\nامروز رسانهٔ APOD تصویری نیست؛ مشاهده در منبع.', 'image_url': ''}
+    return {'text': text, 'image_url': raw_apod['image_url'], 'document_url': raw_apod['hd_url'], 'source_url': source}
+
+
+def get_card():
+    return format_telegram_card(get_raw_apod())

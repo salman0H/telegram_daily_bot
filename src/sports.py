@@ -9,7 +9,8 @@ SPORTS = {"فوتبال": ("soccer", "v4", "SPORTRADAR_SOCCER_API_KEY"),
           "بسکتبال": ("basketball", "v2", "SPORTRADAR_BASKETBALL_API_KEY")}
 
 
-def get_sports_results(now=None):
+def get_sports_data(now=None):
+    """Return structured final match records grouped by sport label."""
     now = now or datetime.now(config.LOCAL_TZ)
     yesterday = now.astimezone(config.LOCAL_TZ).date() - timedelta(days=1)
     # API schedules are UTC. Two UTC dates cover a full Tehran calendar day.
@@ -44,8 +45,29 @@ def get_sports_results(now=None):
                     if not home or not away or h_score is None or a_score is None or event_id in seen:
                         continue
                     seen.add(event_id)
-                    results[label].append(f"{home} {h_score} – {a_score} {away}")
+                    context = event.get("sport_event_context") or {}
+                    competition = (context.get("competition") or {}).get("name", "")
+                    results[label].append({
+                        "id": str(event_id),
+                        "sport": sport,
+                        "home": str(home),
+                        "away": str(away),
+                        "home_score": h_score,
+                        "away_score": a_score,
+                        "start_time": kick_off.astimezone(config.LOCAL_TZ).isoformat(),
+                        "competition": str(competition) if competition else "",
+                        "status": str(status.get("status", "ended")),
+                    })
             except Exception as exc:
                 LOGGER.warning("Sports %s for %s unavailable (%s)", sport, date, type(exc).__name__)
         results[label] = results[label][:5]
     return results
+
+
+def get_sports_results(now=None):
+    """Telegram-compatible match score strings grouped by sport label."""
+    structured = get_sports_data(now)
+    return {
+        label: [f"{m['home']} {m['home_score']} – {m['away_score']} {m['away']}" for m in matches]
+        for label, matches in structured.items()
+    }

@@ -14,3 +14,9 @@ report-cache/
 subscriber-cache/
 subscriber-output/
 *.enc
+
+# Static website build & generated runtime JSON
+web/node_modules/
+web/dist/
+web/public/data/
+*.tsbuildinfo

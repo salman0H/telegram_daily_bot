@@ -114,10 +114,18 @@ def elaborate_news(news_data):
         card["text"] for card in cards)
 
 
-def generate_daily_insight(now=None):
+def select_daily_insights(now=None):
+    """Return today's two raw seed educational notes without LLM rewriting."""
     day = (now or datetime.now(config.LOCAL_TZ)).date().toordinal()
-    selected = [INSIGHTS[(day * 2 + index) % len(INSIGHTS)] for index in range(2)]
-    originals = {f"k{index + 1}": item for index, item in enumerate(selected)}
+    return [
+        {"id": f"k{index + 1}", **INSIGHTS[(day * 2 + index) % len(INSIGHTS)]}
+        for index in range(2)
+    ]
+
+
+def generate_daily_insight(now=None):
+    selected = select_daily_insights(now)
+    originals = {item["id"]: item for item in selected}
     data = [{"id": key, **{field: item[field] for field in ("title", "summary", "action")}}
             for key, item in originals.items()]
     records = _call_groq(INSIGHT_PROMPT + json.dumps(data, ensure_ascii=False))

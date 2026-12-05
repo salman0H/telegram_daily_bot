@@ -11,11 +11,24 @@ from src.writer import plain_field, explain_hafez
 LOGGER = logging.getLogger(__name__)
 
 
-def get_calendar_card(now=None):
+def get_calendar_data(now=None):
+    """Return structured local Jalali/Gregorian date and optional holiday events."""
     if not config.ENABLE_PERSIAN_CALENDAR:
         return None
     now = (now or datetime.now(config.LOCAL_TZ)).astimezone(config.LOCAL_TZ)
-    heading = f"📅 **تقویم امروز**\n{local_stamp(now)} ({config.TIMEZONE})"
+    stamp = local_stamp(now)
+    jalali_date = stamp.split(" · ")[0]
+    base = {
+        "date_gregorian": now.date().isoformat(),
+        "date_jalali": jalali_date,
+        "local_stamp": stamp,
+        "timezone": config.TIMEZONE,
+        "is_holiday": None,
+        "events": [],
+        "available": False,
+        "source": "holidayapi.ir (داده‌های time.ir)",
+        "source_url": "https://holidayapi.ir",
+    }
     try:
         url = f"https://holidayapi.ir/gregorian/{now.year}/{now.month}/{now.day}"
         data = request_json(url, timeout=8, attempts=1)
@@ -27,16 +40,37 @@ def get_calendar_card(now=None):
                 continue
             description = plain_field(event.get("description", ""), 240)
             if description and description not in seen:
-                events.append(f"▫️ {description}")
+                events.append(description)
                 seen.add(description)
             if len(events) == 4:
                 break
-        status = "تعطیل طبق منبع" if data["is_holiday"] else "تعطیلی در منبع ثبت نشده"
-        details = "\n".join(events) if events else "مناسبتی در پاسخ منبع ثبت نشده است."
-        return {"text": f"{heading}\n\n{status}\n{details}\n\nمنبع: holidayapi.ir (داده‌های time.ir)\nhttps://holidayapi.ir", "image_url": ""}
+        base["is_holiday"] = data["is_holiday"]
+        base["events"] = events
+        base["available"] = True
+        return base
     except Exception as exc:
         LOGGER.warning("Calendar events unavailable (%s)", type(exc).__name__)
+        return base
+
+
+def format_calendar_card(calendar_data):
+    """Format structured calendar data into a Telegram card."""
+    if not calendar_data:
+        return None
+    heading = f"📅 **تقویم امروز**\n{calendar_data['local_stamp']} ({calendar_data['timezone']})"
+    if not calendar_data.get("available"):
         return {"text": f"{heading}\n\nاطلاعات مناسبت و تعطیلی در دسترس نیست.", "image_url": ""}
+    status = "تعطیل طبق منبع" if calendar_data["is_holiday"] else "تعطیلی در منبع ثبت نشده"
+    events = [f"▫️ {item}" for item in calendar_data["events"]]
+    details = "\n".join(events) if events else "مناسبتی در پاسخ منبع ثبت نشده است."
+    return {
+        "text": f"{heading}\n\n{status}\n{details}\n\nمنبع: {calendar_data['source']}\n{calendar_data['source_url']}",
+        "image_url": "",
+    }
+
+
+def get_calendar_card(now=None):
+    return format_calendar_card(get_calendar_data(now))
 
 
 def daily_hafez_path(now=None):
@@ -47,8 +81,8 @@ def daily_hafez_path(now=None):
     return f"/hafez/ghazal/sh{number}"
 
 
-def get_poetry_card(now=None):
-    """Daily shared Hafez fal: original full ghazal, without invented predictions."""
+def get_poetry_data(now=None):
+    """Return structured daily Hafez ghazal data without invoking Groq."""
     if not config.ENABLE_PERSIAN_POETRY:
         return None
     now = (now or datetime.now(config.LOCAL_TZ)).astimezone(config.LOCAL_TZ)
@@ -70,17 +104,46 @@ def get_poetry_card(now=None):
         lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
         if not 2 <= len(lines) <= 100 or len(lines) % 2 or any(len(line) > 240 for line in lines):
             raise ValueError("Incomplete or oversized ghazal")
-        # Keep all couplets and pair their lines. Never use the API's AI summary.
-        pairs = ["\n".join(plain_field(line, 240) for line in lines[index:index + 2])
-                 for index in range(0, len(lines), 2)]
-        verse = "\n\n".join(pairs)
+        couplets = [
+            [plain_field(lines[index], 240), plain_field(lines[index + 1], 240)]
+            for index in range(0, len(lines), 2)
+        ]
+        verse = "\n\n".join("\n".join(pair) for pair in couplets)
         if len(verse) > 12000:
             raise ValueError("Ghazal exceeds report size budget")
-        explanation, explanation_label = explain_hafez(title, verse, data.get("poemSummary", ""))
-        return {"text": f"📜 **فال حافظ روزانه**\n{local_stamp(now).split(' · ')[0]}\n\n"
-                        f"نیت کنید و غزل امروز را بخوانید.\n\n**{title}**\n\n❝\n{verse}\n❞\n\n"
-                        f"✦ **توضیح و برداشت از غزل**\n{explanation}\n\n{explanation_label}\n"
-                        f"آیینی ادبی برای تأمل و دل‌گرمی\nمنبع: گنجور\n{source_url}", "image_url": ""}
+        return {
+            "title": title,
+            "path": path,
+            "local_date": local_stamp(now).split(" · ")[0],
+            "couplets": couplets,
+            "verse": verse,
+            "source_summary": data.get("poemSummary", "") or "",
+            "source": "گنجور",
+            "source_url": source_url,
+        }
     except Exception as exc:
         LOGGER.warning("Daily Hafez fal unavailable (%s)", type(exc).__name__)
         return None
+
+
+def format_poetry_card(poetry_data):
+    """Format structured Hafez poetry data into a Telegram card with explanation."""
+    if not poetry_data:
+        return None
+    explanation, explanation_label = explain_hafez(
+        poetry_data["title"], poetry_data["verse"], poetry_data.get("source_summary", "")
+    )
+    return {
+        "text": (
+            f"📜 **فال حافظ روزانه**\n{poetry_data['local_date']}\n\n"
+            f"نیت کنید و غزل امروز را بخوانید.\n\n**{poetry_data['title']}**\n\n❝\n{poetry_data['verse']}\n❞\n\n"
+            f"✦ **توضیح و برداشت از غزل**\n{explanation}\n\n{explanation_label}\n"
+            f"آیینی ادبی برای تأمل و دل‌گرمی\nمنبع: {poetry_data['source']}\n{poetry_data['source_url']}"
+        ),
+        "image_url": "",
+    }
+
+
+def get_poetry_card(now=None):
+    """Daily shared Hafez fal: original full ghazal, without invented predictions."""
+    return format_poetry_card(get_poetry_data(now))

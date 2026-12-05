@@ -133,6 +133,63 @@ def render_card(entry, index, total, details=None):
     return {'text': '\n\n'.join(blocks), 'image_url': ''}
 
 
+def build_vocabulary_item(entry, details=None):
+    """Return a structured vocabulary record suitable for web and analytics consumers."""
+    details = details or {}
+    result = entry['results'][0]
+    local_ipa = entry.get('pronunciation')
+    local_ipa = plain_field(local_ipa.get('all', ''), 100) if isinstance(local_ipa, dict) else ''
+    ipa = local_ipa or details.get('ipa') or ''
+    local_examples = [
+        plain_field(example, 400)
+        for example in (result.get('examples') or [])[:2]
+        if isinstance(example, str) and plain_field(example, 400)
+    ]
+    if local_examples:
+        examples = local_examples
+        example_source = 'local'
+    elif details.get('example'):
+        examples = [details['example']]
+        example_source = 'dictionary'
+    else:
+        examples = []
+        example_source = ''
+    syllables = entry.get('syllables')
+    syllable_info = None
+    if isinstance(syllables, dict) and type(syllables.get('count')) is int and 0 < syllables['count'] <= 20:
+        parts = [plain_field(part, 80) for part in (syllables.get('list') or []) if isinstance(part, str) and plain_field(part, 80)]
+        syllable_info = {'count': syllables['count'], 'parts': parts}
+    frequency = entry.get('frequency')
+    frequency_value = frequency if type(frequency) in (int, float) and 0 <= frequency <= 100 else None
+    return {
+        'id': entry['id'],
+        'word': plain_field(entry['word'], 180),
+        'translation': plain_field(entry.get('translation'), 400),
+        'part_of_speech': plain_field(result.get('partOfSpeech'), 180),
+        'definition': plain_field(result['definition'], 900),
+        'synonyms': [
+            plain_field(item, 120)
+            for item in result.get('synonyms', [])
+            if isinstance(item, str) and plain_field(item, 120)
+        ],
+        'ipa': ipa,
+        'audio_url': details.get('audio', ''),
+        'examples': examples,
+        'example_source': example_source,
+        'syllables': syllable_info,
+        'frequency': frequency_value,
+        'dictionary_source': details.get('source', '') if (details.get('ipa') or details.get('audio') or details.get('example')) else '',
+    }
+
+
+def get_vocabulary_data(now=None):
+    """Return structured daily vocabulary items with optional dictionary enrichment."""
+    if not config.ENABLE_VOCABULARY:
+        return []
+    selected = select_daily(load_entries(), now, config.VOCABULARY_PER_DAY)
+    return [build_vocabulary_item(entry, dictionary_details(entry)) for entry in selected]
+
+
 def get_vocabulary_cards(now=None):
     if not config.ENABLE_VOCABULARY:
         return []

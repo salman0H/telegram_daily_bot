@@ -1,0 +1,139 @@
+name: Deploy Morning Intelligence Website
+
+on:
+  schedule:
+    - cron: '42 3 * * *' # ~07:12 Asia/Tehran (off-peak minute to reduce schedule delay)
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'web/**'
+      - 'src/**'
+      - 'data/**'
+      - '.github/workflows/deploy_website.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-validate:
+    if: vars.BOT_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python requirements
+        run: python -m pip install -r requirements.txt
+
+      - name: Run offline Python regression tests
+        run: |
+          python -m compileall -q src tests
+          python -m unittest discover -s tests
+
+      - name: Fetch previous live valid JSON snapshots for per-section fallback
+        env:
+          PAGES_DATA_URL: ${{ vars.PAGES_DATA_URL || format('https://{0}.github.io/{1}/data', github.repository_owner, github.event.repository.name) }}
+        run: |
+          python -m src.web_pipeline.fetch_previous --base-url "$PAGES_DATA_URL" --output-dir prev-web-data
+
+      - name: Collect, enrich with Groq, validate, and export Website JSON
+        env:
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPORTRADAR_SOCCER_API_KEY: ${{ secrets.SPORTRADAR_SOCCER_API_KEY }}
+          SPORTRADAR_BASKETBALL_API_KEY: ${{ secrets.SPORTRADAR_BASKETBALL_API_KEY }}
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+          API_LEAGUE_KEY: ${{ secrets.API_LEAGUE_KEY }}
+          TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Tehran' }}
+          CITY_NAME: ${{ vars.CITY_NAME || 'مشهد' }}
+          WEATHER_LAT: ${{ vars.WEATHER_LAT || '36.2605' }}
+          WEATHER_LON: ${{ vars.WEATHER_LON || '59.6168' }}
+          NEWS_MAX_AGE_HOURS: ${{ vars.NEWS_MAX_AGE_HOURS || '36' }}
+          NEWS_PER_CATEGORY: ${{ vars.NEWS_PER_CATEGORY || '2' }}
+          NEWS_KEYWORDS: ${{ vars.NEWS_KEYWORDS }}
+          ENABLE_HACKER_NEWS: ${{ vars.ENABLE_HACKER_NEWS || 'true' }}
+          HACKER_NEWS_PER_DAY: ${{ vars.HACKER_NEWS_PER_DAY || '3' }}
+          ENABLE_VOCABULARY: ${{ vars.ENABLE_VOCABULARY || 'true' }}
+          ENABLE_VOCABULARY_DICTIONARY: ${{ vars.ENABLE_VOCABULARY_DICTIONARY || 'true' }}
+          VOCABULARY_PER_DAY: ${{ vars.VOCABULARY_PER_DAY || '5' }}
+          ENABLE_PERSIAN_CALENDAR: ${{ vars.ENABLE_PERSIAN_CALENDAR || 'true' }}
+          ENABLE_PERSIAN_POETRY: ${{ vars.ENABLE_PERSIAN_POETRY || 'true' }}
+          ENABLE_NASA: ${{ vars.ENABLE_NASA || 'true' }}
+          ENABLE_FUN: ${{ vars.ENABLE_FUN || 'true' }}
+          FUN_MEME_SUBREDDITS: ${{ vars.FUN_MEME_SUBREDDITS || 'ProgrammerHumor,wholesomememes,memes' }}
+          FUN_MEME_COUNT: ${{ vars.FUN_MEME_COUNT || '3' }}
+          GROQ_MODELS: ${{ vars.GROQ_MODELS || 'openai/gpt-oss-120b,llama-3.3-70b-versatile' }}
+          MEMBERSHIP_CHANNEL_ID: ${{ vars.MEMBERSHIP_CHANNEL_ID || '@sentencedIntoMusic' }}
+          CHANNEL_JOIN_URL: ${{ secrets.CHANNEL_JOIN_URL || vars.CHANNEL_JOIN_URL }}
+          TELEGRAM_BOT_URL: ${{ vars.TELEGRAM_BOT_URL }}
+        run: |
+          python -m src.main --web-only --export-web-data web/public/data --previous-web-data prev-web-data
+
+      - name: Strict pre-build JSON validation gate
+        run: |
+          python -c '
+          import json
+          from pathlib import Path
+          from src.web_pipeline.schemas import validate_manifest, validate_section_envelope
+
+          data_dir = Path("web/public/data")
+          manifest = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))
+          ok, errors = validate_manifest(manifest)
+          assert ok, f"Manifest invalid: {errors}"
+
+          for name, info in manifest["sections"].items():
+              if info["status"] == "valid":
+                  env = json.loads((data_dir / info["file"]).read_text(encoding="utf-8"))
+                  ok, errors = validate_section_envelope(name, env)
+                  assert ok, f"Section {name} invalid: {errors}"
+          print("All published JSON snapshots passed strict validation.")
+          '
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies and build static bundle
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+
+      - name: Verify built Pages artifact integrity
+        run: |
+          test -f web/dist/index.html
+          test -f web/dist/data/manifest.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload atomic Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build-and-validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -8,7 +8,7 @@ import tempfile
 from src import config, news, song, sports, telegram_sender, weather, writer
 from src.report_store import save_report
 from src.persian import local_stamp
-from src import persian_content, vocabulary, hacker_news, nasa
+from src import persian_content, vocabulary, hacker_news, nasa, fun
 
 LOGGER = logging.getLogger(__name__)
 
@@ -19,6 +19,49 @@ def _collect(name, function):
     except Exception as exc:
         LOGGER.warning("Section %s unavailable (%s)", name, type(exc).__name__)
         return None
+
+
+def collect_raw_snapshot(now=None):
+    """Collect normalized raw data for all 11 sections concurrently without LLM or Telegram formatting."""
+    now = now or datetime.now(config.LOCAL_TZ)
+    collectors = {
+        "weather": weather.get_weather_data,
+        "news": lambda: news.get_diverse_news(now),
+        "hacker_news": lambda: hacker_news.get_stories(now),
+        "sports": lambda: sports.get_sports_data(now),
+        "spotify_track": song.get_trending_song,
+        "apple_music_chart": song.get_apple_music_data,
+        "new_releases": lambda: song.get_new_music_data(now),
+        "nasa": nasa.get_raw_apod,
+        "insights": lambda: writer.select_daily_insights(now),
+        "vocabulary": lambda: vocabulary.get_vocabulary_data(now),
+        "calendar": lambda: persian_content.get_calendar_data(now),
+        "poetry": lambda: persian_content.get_poetry_data(now),
+        "fun": lambda: fun.get_fun_data(now),
+    }
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = {name: pool.submit(_collect, name, function) for name, function in collectors.items()}
+        sections = {name: future.result() for name, future in futures.items()}
+
+    # Deduplicate HN links against BBC news links and new releases against featured music.
+    news_links = {item["link"] for items in (sections["news"] or {}).values() for item in items}
+    if sections["hacker_news"]:
+        sections["hacker_news"] = [item for item in sections["hacker_news"] if item["link"] not in news_links]
+
+    featured_links = set()
+    if sections["spotify_track"] and sections["spotify_track"].get("link"):
+        featured_links.add(sections["spotify_track"]["link"])
+    elif sections["apple_music_chart"]:
+        featured_links.update(item["link"] for item in sections["apple_music_chart"] if item.get("link"))
+    if sections["new_releases"] and featured_links:
+        sections["new_releases"] = [item for item in sections["new_releases"] if item["link"] not in featured_links]
+
+    return {
+        "collected_at": now.isoformat(),
+        "local_stamp": local_stamp(now),
+        "timezone": config.TIMEZONE,
+        "sections": sections,
+    }
 
 
 def build_report():
@@ -99,14 +142,40 @@ def build_report():
     return {"version": 1, "generated_at": now.isoformat(), "messages": messages}, track
 
 
-def run(dry_run=False, *, export_report=None):
+def run(dry_run=False, *, export_report=None, export_web_data=None, previous_web_data=None, web_only=False):
     if not config.BOT_ENABLED:
         LOGGER.info("Bot is paused (BOT_ENABLED=false)")
+        return 0
+    if web_only:
+        if not export_web_data:
+            raise ValueError("--export-web-data is required when using --web-only")
+        from src.web_pipeline import export_web_data as run_web_export
+        raw = collect_raw_snapshot()
+        summary = run_web_export(raw, export_web_data, previous_dir=previous_web_data)
+        LOGGER.info(
+            "Web snapshot exported: %s fresh, %s fallback, %s unavailable",
+            len(summary["valid_sections"]),
+            len(summary["fallback_sections"]),
+            len(summary["missing_sections"]),
+        )
         return 0
     config.validate(for_delivery=not dry_run)
     snapshot, track = build_report()
     if export_report:
         save_report(export_report, snapshot)
+    if export_web_data:
+        try:
+            from src.web_pipeline import export_web_data as run_web_export
+            raw = collect_raw_snapshot()
+            summary = run_web_export(raw, export_web_data, previous_dir=previous_web_data)
+            LOGGER.info(
+                "Web snapshot exported: %s fresh, %s fallback, %s unavailable",
+                len(summary["valid_sections"]),
+                len(summary["fallback_sections"]),
+                len(summary["missing_sections"]),
+            )
+        except Exception as exc:
+            LOGGER.error("Website data export failed (%s): %s", type(exc).__name__, exc)
     messages = snapshot["messages"]
     failed = False
     recipient_unavailable = False
@@ -144,10 +213,19 @@ def main():
     parser = argparse.ArgumentParser(description="Generate a source-linked Persian daily digest")
     parser.add_argument("--dry-run", action="store_true", help="Print report without Telegram delivery or audio downloads")
     parser.add_argument("--export-report", metavar="PATH", help="Save a public JSON report snapshot for member requests")
+    parser.add_argument("--export-web-data", metavar="DIR", help="Export validated JSON data files for the static website")
+    parser.add_argument("--previous-web-data", metavar="DIR", help="Directory of previous valid JSON files for per-section fallback")
+    parser.add_argument("--web-only", action="store_true", help="Only run the website data pipeline without Telegram delivery")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     try:
-        return run(dry_run=args.dry_run, export_report=args.export_report)
+        return run(
+            dry_run=args.dry_run,
+            export_report=args.export_report,
+            export_web_data=args.export_web_data,
+            previous_web_data=args.previous_web_data,
+            web_only=args.web_only,
+        )
     except ValueError as exc:
         LOGGER.error("Configuration error: %s", exc)
         return 2
