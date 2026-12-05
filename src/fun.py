@@ -64,7 +64,11 @@ def get_memes(count=None, subreddits=None):
     if not config.ENABLE_FUN:
         return []
     target = count if count is not None else config.FUN_MEME_COUNT
-    subs = subreddits if subreddits is not None else config.FUN_MEME_SUBREDDITS
+    if subreddits is not None:
+        subs = subreddits
+    else:
+        from src import sources
+        subs = sources.load_meme_subreddits(fallback=config.FUN_MEME_SUBREDDITS)
     if not subs:
         subs = ["ProgrammerHumor", "wholesomememes", "memes"]
     memes, seen_urls = [], set()

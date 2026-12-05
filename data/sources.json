@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "news_feeds": [
+    {
+      "category": "جهان و جامعه",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "enabled": true
+    },
+    {
+      "category": "اقتصاد",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "enabled": true
+    },
+    {
+      "category": "فرهنگ و هنر",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      "enabled": true
+    },
+    {
+      "category": "علم و فناوری",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "enabled": true
+    }
+  ],
+  "knowledge_docs": [
+    {
+      "id": "world_history",
+      "domain": "تاریخ جهان",
+      "source": "اطلس تاریخ جهان (Google Docs)",
+      "doc_id": "1Rj2xyisDlu3VLPQcfn1okVOH9XDjlI9PQmiQeISqVMQ",
+      "pattern": "^(بخش\\s*[۰-۹0-9]+\\s*[:：]\\s*.+)$",
+      "default_action": "یک نکتهٔ کلیدی از این دورهٔ تاریخی را در دو جمله به زبان خودت خلاصه کن.",
+      "enabled": true
+    },
+    {
+      "id": "critical_thinking",
+      "domain": "فلسفه و تفکر انتقادی",
+      "source": "یادداشت‌های تحلیلی و فلسفی (Google Docs)",
+      "doc_id": "1SbKswQ9j_84mEE7IEZQvIXFOqNMQzUsn7J2iL-X82Qc",
+      "pattern": "^(فصل\\s*[۰-۹0-9]+\\s*[:：]\\s*.+)$",
+      "default_action": "امروز یک نمونهٔ واقعی مرتبط با این بحث در خبرها یا گفت‌وگوهای روزمره پیدا کن.",
+      "enabled": true
+    },
+    {
+      "id": "frontend_engineering",
+      "domain": "مهندسی فرانت‌اند",
+      "source": "یادداشت‌های مصاحبه Senior Frontend (Google Docs)",
+      "doc_id": "1JdBRHxOl5sEfpVkaIRyMRWVqlW1eTp93FwUb0hhcymg",
+      "pattern": "^(سوال\\s*[۰-۹0-9]+\\s*[:：]\\s*.+)$",
+      "default_action": "این سناریو را در ۳ دقیقه با صدای بلند طوری توضیح بده که انگار در مصاحبهٔ فنی هستی.",
+      "enabled": true
+    },
+    {
+      "id": "english_grammar",
+      "domain": "گرامر انگلیسی",
+      "source": "جزوهٔ گرامر انگلیسی (Google Docs)",
+      "doc_id": "1cW596y0SlCDvRUYDeP3RczW3SompEbOW-13tbghtegE",
+      "pattern": "^(بخش\\s+[^:：\\n]{1,35}\\s*[:：]\\s*.+)$",
+      "default_action": "دو جملهٔ واقعی انگلیسی با این ساختار گرامری دربارهٔ کار امروزت بنویس.",
+      "enabled": true
+    }
+  ],
+  "meme_subreddits": [
+    "ProgrammerHumor",
+    "wholesomememes",
+    "memes"
+  ]
+}

@@ -173,9 +173,11 @@ def select_daily_knowledge(now=None, count=2, path=KNOWLEDGE_BANK_PATH):
 
 
 def sync_from_google_docs(output_path=KNOWLEDGE_BANK_PATH, local_dir=None):
-    """Fetch (or read locally cached) Google Docs exports and write data/knowledge_bank.json."""
+    """Fetch (or read locally cached) Google Docs exports configured in data/sources.json."""
+    from src import sources
+    doc_sources = sources.load_knowledge_docs(fallback=DEFAULT_SOURCES)
     all_entries = []
-    for index, meta in enumerate(DEFAULT_SOURCES, 1):
+    for index, meta in enumerate(doc_sources, 1):
         raw = ""
         if local_dir:
             candidate = Path(local_dir) / f"doc_{index}_{meta['doc_id']}.txt"

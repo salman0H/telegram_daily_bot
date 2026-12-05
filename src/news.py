@@ -6,16 +6,17 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit, urlunsplit
-from src import config
+from src import config, sources
 from src.http_client import request_bytes
 
 LOGGER = logging.getLogger(__name__)
-FEEDS = {
+_DEFAULT_FEEDS = {
     "جهان و جامعه": ("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     "اقتصاد": ("BBC", "https://feeds.bbci.co.uk/news/business/rss.xml"),
     "فرهنگ و هنر": ("BBC", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
     "علم و فناوری": ("BBC", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
 }
+FEEDS = dict(_DEFAULT_FEEDS)
 
 
 def _strip_html(text):
@@ -63,40 +64,58 @@ def interest_score(text):
     return sum(bool(re.search(r"(?<!\w)" + re.escape(term.strip().casefold()) + r"(?!\w)", text)) for term in config.NEWS_KEYWORDS if term.strip())
 
 
+def _active_feeds():
+    """Prefer data/sources.json unless FEEDS was explicitly overridden (e.g. in tests)."""
+    if FEEDS != _DEFAULT_FEEDS:
+        return {category: [spec] for category, spec in FEEDS.items()}
+    fallback = {category: [spec] for category, spec in _DEFAULT_FEEDS.items()}
+    return sources.load_news_feeds(fallback=fallback)
+
+
 def get_diverse_news(now=None):
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=config.NEWS_MAX_AGE_HOURS)
     news_data, seen_links, seen_titles = {}, set(), set()
-    for category, (source, url) in FEEDS.items():
-        try:
-            root = ET.fromstring(request_bytes(url))
-            candidates = []
-            for entry in root.findall(".//item"):
-                title = _strip_html(entry.findtext("title"))[:240]
-                link = safe_url(entry.findtext("link") or "")
-                try:
-                    published = parsedate_to_datetime(entry.findtext("pubDate") or "")
-                    if published.tzinfo is None:
+    for category, feed_list in _active_feeds().items():
+        candidates = []
+        for source, url in feed_list:
+            try:
+                root = ET.fromstring(request_bytes(url))
+                for entry in root.findall(".//item"):
+                    title = _strip_html(entry.findtext("title"))[:240]
+                    link = safe_url(entry.findtext("link") or "")
+                    try:
+                        published = parsedate_to_datetime(entry.findtext("pubDate") or "")
+                        if published.tzinfo is None:
+                            continue
+                    except (ValueError, TypeError, OverflowError):
                         continue
-                except (ValueError, TypeError, OverflowError):
-                    continue
-                if not title or not link or not cutoff <= published <= now + timedelta(minutes=5):
-                    continue
-                candidates.append((published, title, link, entry))
-            items = []
-            for published, title, link, entry in sorted(candidates, key=lambda item: (interest_score(item[1] + " " + _strip_html(item[3].findtext("description"))), item[0]), reverse=True):
-                title_key = title.casefold()
-                if link in seen_links or title_key in seen_titles:
-                    continue
-                seen_links.add(link)
-                seen_titles.add(title_key)
-                items.append({"title": title, "summary": _strip_html(entry.findtext("description"))[:1200],
-                              "link": link, "source": source, "published_at": published.isoformat(),
-                              "image_url": _feed_image(entry)})
-                if len(items) == config.NEWS_PER_CATEGORY:
-                    break
-            if items:
-                news_data[category] = items
-        except Exception as exc:
-            LOGGER.warning("News feed %s unavailable (%s)", category, type(exc).__name__)
+                    if not title or not link or not cutoff <= published <= now + timedelta(minutes=5):
+                        continue
+                    candidates.append((published, title, link, source, entry))
+            except Exception as exc:
+                LOGGER.warning("News feed %s unavailable (%s)", category, type(exc).__name__)
+        items = []
+        for published, title, link, source, entry in sorted(
+            candidates,
+            key=lambda item: (interest_score(item[1] + " " + _strip_html(item[4].findtext("description"))), item[0]),
+            reverse=True,
+        ):
+            title_key = title.casefold()
+            if link in seen_links or title_key in seen_titles:
+                continue
+            seen_links.add(link)
+            seen_titles.add(title_key)
+            items.append({
+                "title": title,
+                "summary": _strip_html(entry.findtext("description"))[:1200],
+                "link": link,
+                "source": source,
+                "published_at": published.isoformat(),
+                "image_url": _feed_image(entry),
+            })
+            if len(items) == config.NEWS_PER_CATEGORY:
+                break
+        if items:
+            news_data[category] = items
     return news_data
