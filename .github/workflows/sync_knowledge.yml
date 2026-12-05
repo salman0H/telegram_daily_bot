@@ -1,0 +1,46 @@
+name: Weekly Google Docs Knowledge Sync
+
+on:
+  schedule:
+    - cron: '15 2 * * 5' # Every Friday at ~05:45 Asia/Tehran
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: knowledge-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-knowledge:
+    if: vars.BOT_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install core requirements
+        run: python -m pip install -r requirements.txt
+
+      - name: Sync Google Docs into data/knowledge_bank.json
+        run: python -m src.knowledge --sync
+
+      - name: Validate synced knowledge bank
+        run: python -m unittest tests/test_knowledge.py -v
+
+      - name: Commit updated knowledge bank if changed
+        run: |
+          if git diff --quiet data/knowledge_bank.json; then
+            echo "No changes in Google Docs; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/knowledge_bank.json
+          git commit -m "Weekly sync of Google Docs knowledge bank"
+          git push

@@ -55,31 +55,29 @@ export function CalendarWidget({ calendar }: Props) {
   return (
     <Popover content={popoverContent} title={`تقویم و مناسبت‌های ${data.date_jalali}`} trigger={['hover', 'click']} placement="bottom">
       <Card
+        size="small"
         hoverable
         style={{ height: '100%' }}
-        styles={{ body: { padding: '16px 18px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 } }}
+        styles={{ body: { padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 } }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Space size={6} style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
-            <CalendarIcon size={15} />
+          <Space size={6} style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
+            <CalendarIcon size={13} />
             <span>تقویم و مناسبت</span>
           </Space>
           <Tooltip title="برای دیدن جزئیات تاریخی و مناسبت‌ها کلیک یا هاور کنید">
-            <Info size={14} style={{ color: 'var(--ink-muted)' }} />
+            <Info size={13} style={{ color: 'var(--ink-muted)' }} />
           </Tooltip>
         </div>
 
-        <div>
-          <strong style={{ fontSize: '1.25rem', display: 'block', lineHeight: 1.3 }}>{data.date_jalali}</strong>
-          <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Badge status={data.is_holiday ? 'warning' : 'success'} text={<span style={{ fontSize: '0.76rem' }}>{data.is_holiday ? 'تعطیل رسمی' : 'روز عادی'}</span>} />
-            <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>{data.date_gregorian}</span>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
+          <strong style={{ fontSize: '1.02rem' }}>{data.date_jalali}</strong>
+          <Badge status={data.is_holiday ? 'warning' : 'success'} text={<span style={{ fontSize: '0.74rem' }}>{data.is_holiday ? 'تعطیل' : 'عادی'}</span>} />
         </div>
 
-        <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {hasEvents ? data.events[0] : 'بدون مناسبت ثبت‌شده'}
+            {hasEvents ? data.events[0] : data.date_gregorian}
           </span>
           {metadata.fallback_used && <Tag color="warning" style={{ margin: 0, fontSize: '0.68rem' }}>قبلی</Tag>}
         </div>

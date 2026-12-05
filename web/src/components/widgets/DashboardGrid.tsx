@@ -13,37 +13,30 @@ interface Props {
 }
 
 export function DashboardGrid({ data, profile }: Props) {
-  const iosWidgets: Array<{ key: string; node: React.ReactNode }> = [];
-  if (data.weather) iosWidgets.push({ key: 'weather', node: <WeatherWidget weather={data.weather} /> });
-  if (data.calendar) iosWidgets.push({ key: 'calendar', node: <CalendarWidget calendar={data.calendar} /> });
-  if (data.music) iosWidgets.push({ key: 'music', node: <MusicWidget music={data.music} /> });
-  if (data.nasa) iosWidgets.push({ key: 'nasa', node: <NasaWidget nasa={data.nasa} /> });
+  const topWidgets: Array<{ key: string; node: React.ReactNode }> = [];
+  if (data.calendar) topWidgets.push({ key: 'calendar', node: <CalendarWidget calendar={data.calendar} /> });
+  if (data.weather) topWidgets.push({ key: 'weather', node: <WeatherWidget weather={data.weather} /> });
+  if (data.music) topWidgets.push({ key: 'music', node: <MusicWidget music={data.music} /> });
+  if (data.nasa) topWidgets.push({ key: 'nasa', node: <NasaWidget nasa={data.nasa} /> });
 
   return (
     <section
       aria-label="داشبورد ویجت‌های روزانه"
-      style={{ padding: '1.25rem 0 1.6rem', borderBottom: '2px solid var(--rule-strong)' }}
+      style={{ padding: '1.25rem 0 1.5rem', borderBottom: '2px solid var(--rule-strong)', display: 'grid', gap: '1rem' }}
     >
-      {/* iPhone-style Desktop Bento: Featured Hero alongside 2x2 Larger Widgets */}
-      <Row gutter={[16, 16]} align="stretch">
-        <Col xs={24} lg={13} xl={14} style={{ display: 'flex' }}>
-          <div style={{ width: '100%', display: 'flex' }}>
-            <HeroWidget data={data} profile={profile} />
-          </div>
-        </Col>
+      {/* Top 4-column interactive tooltip widget strip */}
+      {topWidgets.length > 0 && (
+        <Row gutter={[12, 12]}>
+          {topWidgets.map((w) => (
+            <Col key={w.key} xs={24} sm={12} lg={6}>
+              {w.node}
+            </Col>
+          ))}
+        </Row>
+      )}
 
-        {iosWidgets.length > 0 && (
-          <Col xs={24} lg={11} xl={10}>
-            <Row gutter={[14, 14]} style={{ height: '100%' }}>
-              {iosWidgets.map((w) => (
-                <Col key={w.key} xs={24} sm={12} style={{ display: 'flex' }}>
-                  <div className="ios-widget-slot">{w.node}</div>
-                </Col>
-              ))}
-            </Row>
-          </Col>
-        )}
-      </Row>
+      {/* Full-width Personalized Hero Widget */}
+      <HeroWidget data={data} profile={profile} />
     </section>
   );
 }

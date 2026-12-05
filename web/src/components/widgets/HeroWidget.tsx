@@ -64,7 +64,7 @@ export function HeroWidget({ data, profile }: Props) {
   }
 
   return (
-    <Card className="hero-widget-card" styles={{ body: { padding: '20px 22px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' } }}>
+    <Card styles={{ body: { padding: '20px 22px' } }}>
       <div className={heroNews.image?.url ? 'hero-split' : ''}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <Space wrap size={6} align="center">
