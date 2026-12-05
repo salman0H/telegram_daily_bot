@@ -158,6 +158,201 @@
   min-width: 0;
 }
 
+/* ── Top Tooltip-Style Widget Dashboard ── */
+.widget-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tip-widget {
+  position: relative;
+}
+
+.tip-trigger {
+  width: 100%;
+  text-align: start;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tip-trigger:hover,
+.tip-widget.is-open .tip-trigger {
+  border-color: var(--rule-strong);
+  background: var(--bg-surface-alt);
+}
+
+.tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.tip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.tip-badge {
+  font-size: 0.68rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-accent-soft);
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tip-badge.holiday {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+}
+
+.tip-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.tip-clamp {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tip-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.tip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.7rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tip-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-start: 0;
+  width: min(340px, 88vw);
+  z-index: 45;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  pointer-events: none;
+}
+
+.tip-popover-end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.tip-widget.is-open .tip-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tip-popover-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tip-popover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.45rem;
+}
+
+.tip-list {
+  margin: 0.55rem 0 0;
+  padding: 0 1rem 0 0;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.tip-empty,
+.tip-text {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.tip-thumb {
+  margin-top: 0.55rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.tip-popover-foot {
+  margin-top: 0.65rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.rail-headline-link {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.rail-headline-link:hover {
+  text-decoration: underline;
+}
+
 /* ── Asymmetric Daily Dashboard (Level 1) ── */
 .dashboard-grid {
   display: grid;
@@ -838,6 +1033,9 @@
 
 /* Responsive */
 @media (max-width: 960px) {
+  .widget-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
@@ -868,6 +1066,24 @@
 @media (max-width: 640px) {
   .masthead {
     position: static;
+  }
+  .widget-dashboard {
+    grid-template-columns: 1fr;
+  }
+  .tip-popover,
+  .tip-popover-end {
+    position: static;
+    width: 100%;
+    margin-top: 0.4rem;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    box-shadow: none;
+  }
+  .tip-widget.is-open .tip-popover {
+    display: block;
   }
   .news-grid,
   .fun-grid,
