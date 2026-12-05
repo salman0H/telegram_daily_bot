@@ -9,6 +9,8 @@ Headline photos. Album covers. A track to press play on.
 
 **A Persian daily digest, delivered to Telegram and published as a static web edition.**
 
+**[Live web edition → salman0h.github.io/telegram_daily_bot](https://salman0h.github.io/telegram_daily_bot/)**
+
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![React + TypeScript](https://img.shields.io/badge/Web-React_%2B_TypeScript-202734?style=flat-square&logo=react&logoColor=B7D894)
 ![PersianTools](https://img.shields.io/badge/PersianTools-6.2.0-16A085?style=flat-square)
@@ -141,7 +143,7 @@ flowchart LR
 
 ## The static website
 
-Alongside Telegram delivery, this repository builds and publishes a zero-server **static web edition** in [`web/`](web/) (React, TypeScript, and Vite) deployed to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml).
+Alongside Telegram delivery, this repository builds and publishes a zero-server **static web edition** at **[https://salman0h.github.io/telegram_daily_bot/](https://salman0h.github.io/telegram_daily_bot/)** from [`web/`](web/) (React, TypeScript, and Vite), deployed to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml).
 
 ```mermaid
 flowchart LR

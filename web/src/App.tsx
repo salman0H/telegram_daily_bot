@@ -205,7 +205,7 @@ export function App() {
                       className={`chip ${searchQuery === kw ? 'active' : ''}`}
                       onClick={() => setSearchQuery((prev) => (prev === kw ? '' : kw))}
                     >
-                      #{kw}
+                      <span className="ltr">#{kw}</span>
                     </button>
                   ))}
                 </div>

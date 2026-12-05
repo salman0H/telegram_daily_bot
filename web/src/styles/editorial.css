@@ -357,12 +357,10 @@
 
 /* ── Filter & Category Jump Bar ── */
 .filter-bar {
-  position: sticky;
-  top: 56px;
-  z-index: 30;
+  position: static;
   background: var(--bg-canvas);
   border-bottom: 1px solid var(--rule);
-  padding: 0.75rem 0;
+  padding: 0.85rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -425,6 +423,7 @@
 .hub-section {
   padding: 2rem 0;
   border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 76px;
 }
 
 .section-header {
@@ -867,6 +866,9 @@
 }
 
 @media (max-width: 640px) {
+  .masthead {
+    position: static;
+  }
   .news-grid,
   .fun-grid,
   .music-releases {
