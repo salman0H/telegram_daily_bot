@@ -202,7 +202,7 @@ def _validate_learning_data(data, errors):
     for i, item in enumerate(data["items"]):
         if (not isinstance(item, dict)
                 or not _is_nonempty_str(item.get("title"), 200)
-                or not _is_nonempty_str(item.get("summary"), 1200)
+                or not _is_nonempty_str(item.get("summary"), 2500)
                 or not _is_nonempty_str(item.get("action"), 600)):
             errors.append(f"learning.items[{i}] is invalid")
         if not _is_optional_url(item.get("url", "")):

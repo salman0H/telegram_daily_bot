@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { SiteDataBundle } from '../services/dataService';
 import { rankItems, UserProfile } from '../services/profileService';
+import { MarkdownView } from './MarkdownView';
 import { SafeImage } from './SafeImage';
 
 interface Props {
@@ -333,21 +334,42 @@ export function ContentHub({ data, profile, activeCategory, searchQuery, onReset
 
           {data.learning && (
             <div className="learning-grid">
-              {data.learning.data.items.map((item) => (
-                <article key={item.id} className="insight-block">
-                  <h3 className="story-title">{item.title}</h3>
-                  <p className="story-summary">{item.summary}</p>
-                  <div style={{ fontSize: '0.84rem', paddingTop: '0.45rem', borderTop: '1px solid var(--rule)' }}>
-                    <strong>تمرین امروز: </strong>
-                    {item.action}
-                  </div>
-                  {item.url && (
-                    <a href={item.url} target="_blank" rel="noreferrer" className="expand-btn">
-                      منبع: {item.source || 'مشاهده'} <ExternalLink size={12} />
-                    </a>
-                  )}
-                </article>
-              ))}
+              {data.learning.data.items.map((item) => {
+                const isLong = item.summary.length > 420;
+                const isExpanded = !!expandedIds[`learn-${item.id}`];
+                return (
+                  <article key={item.id} className="insight-block">
+                    <h3 className="story-title">{item.title}</h3>
+                    <MarkdownView content={item.summary} compact={isLong && !isExpanded} />
+                    {isLong && (
+                      <button
+                        type="button"
+                        className="expand-btn"
+                        onClick={() => toggleExpand(`learn-${item.id}`)}
+                      >
+                        {isExpanded ? (
+                          <>
+                            بستن متن کامل <ChevronUp size={14} />
+                          </>
+                        ) : (
+                          <>
+                            مطالعهٔ کامل نکته <ChevronDown size={14} />
+                          </>
+                        )}
+                      </button>
+                    )}
+                    <div style={{ fontSize: '0.84rem', paddingTop: '0.55rem', borderTop: '1px solid var(--rule)' }}>
+                      <strong>تمرین امروز: </strong>
+                      {item.action}
+                    </div>
+                    {item.url && (
+                      <a href={item.url} target="_blank" rel="noreferrer" className="expand-btn">
+                        منبع: {item.source || 'مشاهده'} <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           )}
 

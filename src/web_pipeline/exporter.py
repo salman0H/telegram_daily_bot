@@ -168,16 +168,19 @@ def _build_section_data(raw_snapshot):
         learning_items = []
         for item in raw_insights:
             ai_ins = extras.get(f"insight-{item['id']}") or {}
+            # Preserve structured Markdown notes from the personal knowledge bank verbatim
+            has_markdown = "\n" in (item.get("summary") or "")
+            summary_text = item["summary"] if has_markdown else (ai_ins.get("summary") or item["summary"])
             learning_items.append({
                 "id": item["id"],
-                "title": ai_ins.get("title") or item["title"],
-                "summary": ai_ins.get("summary") or item["summary"],
+                "title": item["title"] if has_markdown else (ai_ins.get("title") or item["title"]),
+                "summary": summary_text,
                 "action": ai_ins.get("action") or item["action"],
                 "key_points": ai_ins.get("key_points") or [],
-                "topics": ai_ins.get("topics") or ["یادگیری"],
+                "topics": ai_ins.get("topics") or ([item["domain"]] if item.get("domain") else ["یادگیری"]),
                 "source": item.get("source", ""),
                 "url": safe_url(item.get("link", "")),
-                "ai_enriched": bool(ai_ins.get("summary")),
+                "ai_enriched": bool(ai_ins.get("summary")) and not has_markdown,
             })
         built["learning"] = {"items": learning_items}
 

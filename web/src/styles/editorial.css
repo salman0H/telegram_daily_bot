@@ -884,6 +884,126 @@
   gap: 0.75rem;
 }
 
+/* ── Safe Markdown Renderer (.md-prose) ── */
+.md-prose {
+  font-size: 0.87rem;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.md-prose-compact {
+  max-height: 220px;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.md-prose p {
+  margin: 0 0 0.55rem;
+  unicode-bidi: plaintext;
+}
+
+.md-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.md-prose h1,
+.md-prose h2,
+.md-prose h3,
+.md-prose h4 {
+  margin: 0.75rem 0 0.35rem;
+  color: var(--ink-primary);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.md-prose strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.md-prose ul,
+.md-prose ol {
+  margin: 0.35rem 0 0.65rem;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.md-prose li {
+  unicode-bidi: plaintext;
+}
+
+.md-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.08rem 0.32rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.md-prose .md-pre {
+  margin: 0.6rem 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  overflow-x: auto;
+  max-width: 100%;
+  line-height: 1.55;
+}
+
+.md-prose .md-pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.md-prose blockquote {
+  margin: 0.5rem 0;
+  padding: 0.4rem 0.85rem;
+  border-inline-start: 3px solid var(--accent-mark);
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-xs);
+}
+
+.md-prose .md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.6rem 0;
+}
+
+.md-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.md-prose th,
+.md-prose td {
+  border: 1px solid var(--rule);
+  padding: 0.35rem 0.55rem;
+  text-align: start;
+}
+
+.md-prose th {
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.md-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .dashboard-grid {

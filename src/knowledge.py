@@ -54,14 +54,37 @@ def _clean_text(value):
     return "\n".join(line for line in lines if line)
 
 
-def _truncate_clean(text, limit=700):
-    text = re.sub(r"\s+", " ", text).strip()
-    if len(text) <= limit:
-        return text
-    cut = text.rfind(".", 0, limit)
-    if cut < limit // 2:
-        cut = text.rfind(" ", 0, limit)
-    return (text[:cut].strip() if cut > 0 else text[:limit].strip()) + "…"
+def _truncate_markdown(text, limit=1400):
+    """Preserve Markdown line structure (bullets, headings, paragraphs) while bounding length."""
+    raw_lines = [line.strip() for line in (text or "").splitlines()]
+    formatted = []
+    for line in raw_lines:
+        if not line:
+            if formatted and formatted[-1] != "":
+                formatted.append("")
+            continue
+        # Convert Google Docs bullet markers (* item) into clean Markdown list items (- item)
+        if re.match(r"^\*\s+", line):
+            line = "- " + line[2:].strip()
+        elif re.match(r"^[•▪▫]\s+", line):
+            line = "- " + line[2:].strip()
+        # Promote numbered sub-headings like "24.1. ..." into bold lines for clear hierarchy
+        elif re.match(r"^\d+\.\d+\.?\s+", line) and len(line) <= 120:
+            line = f"**{line}**"
+        formatted.append(line)
+
+    out, total = [], 0
+    for line in formatted:
+        next_len = total + len(line) + (1 if out else 0)
+        if next_len > limit:
+            if not out:
+                out.append(line[:limit].rstrip() + "…")
+            else:
+                out.append("…")
+            break
+        out.append(line)
+        total = next_len
+    return "\n".join(out).strip()
 
 
 def parse_document_sections(raw_text, source_meta):
@@ -90,7 +113,7 @@ def parse_document_sections(raw_text, source_meta):
             "id": f"{source_meta['id']}-{len(cards) + 1}",
             "domain": source_meta["domain"],
             "title": title,
-            "summary": _truncate_clean(body, 650),
+            "summary": _truncate_markdown(body, 1400),
             "action": source_meta["default_action"],
             "source": source_meta["source"],
             "link": doc_url,
