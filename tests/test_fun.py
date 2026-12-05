@@ -109,6 +109,25 @@ class FunCollectorTests(unittest.TestCase):
         self.assertIn("XKCD #123", odd_card["text"])
         self.assertEqual(odd_card["image_url"], "https://imgs.xkcd.com/c.png")
 
+    def test_build_report_includes_fun_card_at_end(self):
+        from src import main
+        with patch("src.main.weather.get_mashhad_weather", return_value=None), \
+             patch("src.main.news.get_diverse_news", return_value={}), \
+             patch("src.main.nasa.get_card", return_value=None), \
+             patch("src.main.hacker_news.get_stories", return_value=[]), \
+             patch("src.main.sports.get_sports_results", return_value={}), \
+             patch("src.main.song.get_trending_song", return_value=None), \
+             patch("src.main.song.get_apple_music_cards", return_value=[]), \
+             patch("src.main.song.get_new_music_cards", return_value=[]), \
+             patch("src.main.writer.generate_daily_insight", return_value=None), \
+             patch("src.main.vocabulary.get_vocabulary_cards", return_value=[]), \
+             patch("src.main.persian_content.get_calendar_card", return_value=None), \
+             patch("src.main.persian_content.get_poetry_card", return_value=None), \
+             patch("src.main.fun.get_telegram_card", return_value={"text": "🎲 **زنگ تفریح**", "image_url": "https://i.redd.it/m.jpg"}):
+            report, _ = main.build_report()
+        self.assertEqual(report["messages"][-1]["text"], "🎲 **زنگ تفریح**")
+        self.assertEqual(report["messages"][-1]["image_url"], "https://i.redd.it/m.jpg")
+
 
 if __name__ == "__main__":
     unittest.main()

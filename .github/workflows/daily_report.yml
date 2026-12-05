@@ -81,6 +81,10 @@ jobs:
           ENABLE_PERSIAN_POETRY: ${{ vars.ENABLE_PERSIAN_POETRY || 'true' }}
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
           ENABLE_NASA: ${{ vars.ENABLE_NASA || 'true' }}
+          ENABLE_FUN: ${{ vars.ENABLE_FUN || 'true' }}
+          FUN_MEME_SUBREDDITS: ${{ vars.FUN_MEME_SUBREDDITS || 'ProgrammerHumor,wholesomememes,memes' }}
+          FUN_MEME_COUNT: ${{ vars.FUN_MEME_COUNT || '3' }}
+          API_LEAGUE_KEY: ${{ secrets.API_LEAGUE_KEY }}
           NEWS_KEYWORDS: ${{ vars.NEWS_KEYWORDS }}
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

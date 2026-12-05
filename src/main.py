@@ -75,7 +75,8 @@ def build_report():
                   "sports": sports.get_sports_results, "song": song.get_trending_song,
                   "insight": writer.generate_daily_insight,
                   "vocabulary": lambda: vocabulary.get_vocabulary_cards(now),
-                  "calendar": persian_content.get_calendar_card, "poetry": lambda: persian_content.get_poetry_card(now)}
+                  "calendar": persian_content.get_calendar_card, "poetry": lambda: persian_content.get_poetry_card(now),
+                  "fun": lambda: fun.get_telegram_card(now)}
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = {name: pool.submit(_collect, name, function) for name, function in collectors.items()}
         data = {name: future.result() for name, future in futures.items()}
@@ -138,6 +139,9 @@ def build_report():
     fresh_cards = _collect("new releases", lambda: song.get_new_music_cards(exclude_links=existing_music_links))
     for card in fresh_cards or []:
         add_message(card["text"], card["image_url"])
+
+    if data["fun"]:
+        add_message(data["fun"]["text"], data["fun"].get("image_url", ""))
 
     return {"version": 1, "generated_at": now.isoformat(), "messages": messages}, track
 
