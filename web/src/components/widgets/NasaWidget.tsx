@@ -32,25 +32,31 @@ export function NasaWidget({ nasa }: Props) {
   return (
     <Popover content={popoverContent} title={`منتخب نجومی ناسا · ${data.date}`} trigger={['hover', 'click']} placement="bottom">
       <Card
-        size="small"
         hoverable
         style={{ height: '100%' }}
-        styles={{ body: { padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 } }}
+        styles={{ body: { padding: '16px 18px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 } }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Space size={6} style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
-            <Telescope size={13} />
+          <Space size={6} style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
+            <Telescope size={15} />
             <span>نجوم ناسا (APOD)</span>
           </Space>
-          <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)' }}>{data.date}</span>
+          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>{data.date}</span>
         </div>
 
-        <div style={{ fontWeight: 700, fontSize: '0.86rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {data.title}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 58, height: 58, borderRadius: 8, overflow: 'hidden', flexShrink: 0, border: '1px solid var(--rule)' }}>
+            <SafeImage url={data.image?.url} fallbackUrl={data.image?.fallback_url} alt={data.title} placeholderLabel="✦" />
+          </div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+              {data.title}
+            </div>
+          </div>
         </div>
 
         <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>هاور برای پیش‌نمایش تصویر</span>
+          <span>هاور برای جزئیات نجومی</span>
           {metadata.fallback_used && <Tag color="warning" style={{ margin: 0, fontSize: '0.68rem' }}>قبلی</Tag>}
         </div>
       </Card>

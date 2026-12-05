@@ -61,29 +61,28 @@ export function WeatherWidget({ weather }: Props) {
   return (
     <Popover content={popoverContent} title={`آب‌وهوای ${data.city}`} trigger={['hover', 'click']} placement="bottom">
       <Card
-        size="small"
         hoverable
         style={{ height: '100%' }}
-        styles={{ body: { padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 } }}
+        styles={{ body: { padding: '16px 18px', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 } }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Space size={6} style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
-            <Cloud size={13} />
+          <Space size={6} style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
+            <Cloud size={15} />
             <span>آب‌وهوای {data.city}</span>
           </Space>
           <Tooltip title="جزئیات رطوبت، باد و پیش‌بینی ۱۲ ساعته">
-            <Info size={13} style={{ color: 'var(--ink-muted)' }} />
+            <Info size={14} style={{ color: 'var(--ink-muted)' }} />
           </Tooltip>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
-          <strong className="mono" style={{ fontSize: '1.35rem', lineHeight: 1.1 }}>
+        <div>
+          <strong className="mono" style={{ fontSize: '2.1rem', lineHeight: 1.05, display: 'block' }}>
             {Math.round(cur.temp)}°C
           </strong>
-          <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>{cur.description}</span>
+          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink-secondary)' }}>{cur.description}</span>
         </div>
 
-        <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span>رطوبت {cur.humidity}٪ · باد {cur.wind_speed} m/s</span>
           {metadata.fallback_used && <Tag color="warning" style={{ margin: 0, fontSize: '0.68rem' }}>قبلی</Tag>}
         </div>

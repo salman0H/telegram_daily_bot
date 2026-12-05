@@ -5,6 +5,7 @@ import { BotPromoBand } from './components/BotPromoBand';
 import { ContentHub } from './components/ContentHub';
 import { EasterEggModal } from './components/EasterEggModal';
 import { PersonalizationDrawer } from './components/PersonalizationDrawer';
+import { TopChannelBanner } from './components/TopChannelBanner';
 import { DashboardGrid } from './components/widgets/DashboardGrid';
 import { loadSiteData, SiteDataBundle } from './services/dataService';
 import { loadProfile, saveProfile, UserProfile } from './services/profileService';
@@ -129,6 +130,7 @@ export function App() {
 
   return (
     <ConfigProvider direction="rtl" theme={antdThemeConfig}>
+      <TopChannelBanner promo={data?.manifest.bot_promo} />
       <header className="masthead">
         <div className="masthead-inner">
           <div className="brand-group">
@@ -138,7 +140,7 @@ export function App() {
                 className="brand-mark"
                 onClick={handleBrandClick}
               >
-                <span className="brand-dot" />
+                <img src="./favicon.svg" alt="" width={26} height={26} style={{ borderRadius: 6 }} />
                 <span>بریف صبحگاهی</span>
               </button>
             </Tooltip>

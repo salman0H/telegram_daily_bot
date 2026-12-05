@@ -115,7 +115,11 @@ def elaborate_news(news_data):
 
 
 def select_daily_insights(now=None):
-    """Return today's two raw seed educational notes without LLM rewriting."""
+    """Return today's two raw educational notes (preferring the personal Google Docs bank)."""
+    from src import knowledge
+    from_bank = knowledge.select_daily_knowledge(now=now, count=2)
+    if len(from_bank) >= 2:
+        return from_bank
     day = (now or datetime.now(config.LOCAL_TZ)).date().toordinal()
     return [
         {"id": f"k{index + 1}", **INSIGHTS[(day * 2 + index) % len(INSIGHTS)]}

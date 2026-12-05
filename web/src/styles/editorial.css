@@ -6,6 +6,41 @@
   padding: 0 var(--gutter) 4rem;
 }
 
+/* ── Top Channel Promo Strip ── */
+.top-promo-bar {
+  background: var(--bg-accent-soft);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-primary);
+}
+
+.top-promo-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.5rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── iPhone-style Widget Slots ── */
+.ios-widget-slot {
+  width: 100%;
+  display: flex;
+}
+
+.ios-widget-slot > .ant-card {
+  width: 100%;
+  border-radius: 14px !important;
+  min-height: 158px;
+}
+
+.hero-widget-card {
+  width: 100%;
+  border-radius: 14px !important;
+}
+
 /* ── Masthead / Sticky Minimal Header ── */
 .masthead {
   position: sticky;

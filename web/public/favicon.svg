@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#202734"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" stroke="#36415A" stroke-width="2"/>
+  <!-- Subtle orbital ring -->
+  <path d="M12 41C18 33.5 25 30 32 30C39 30 46 33.5 52 41" stroke="#36415A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Rising retro morning sun -->
+  <path d="M20 42C20 35.3726 25.3726 30 32 30C38.6274 30 44 35.3726 44 42H20Z" fill="#B7D894"/>
+  <circle cx="32" cy="39" r="5" fill="#E0F8C7"/>
+  <!-- Minimal rays -->
+  <path d="M32 15V22" stroke="#E0F8C7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19.5 21.5L24 26" stroke="#B7D894" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44.5 21.5L40 26" stroke="#B7D894" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Horizon line -->
+  <path d="M13 46H51" stroke="#E0F8C7" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Tiny star spark -->
+  <circle cx="49" cy="16" r="2.2" fill="#E0F8C7"/>
+</svg>
