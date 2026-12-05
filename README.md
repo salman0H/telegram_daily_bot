@@ -7,14 +7,15 @@
 Weather for the day. Headlines with sources. Something worth learning.<br>
 Headline photos. Album covers. A track to press play on.
 
-**A Persian daily digest, delivered straight to Telegram.**
+**A Persian daily digest, delivered to Telegram and published as a static web edition.**
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![React + TypeScript](https://img.shields.io/badge/Web-React_%2B_TypeScript-202734?style=flat-square&logo=react&logoColor=B7D894)
 ![PersianTools](https://img.shields.io/badge/PersianTools-6.2.0-16A085?style=flat-square)
 ![GitHub Actions](https://img.shields.io/badge/Runs_on-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Output in Persian](https://img.shields.io/badge/Digest-Persian-8B5CF6?style=flat-square)
 
-[The experience](#the-daily-lineup) · [Quick start](#quick-start) · [Configuration](#make-it-yours) · [Automation](#put-it-on-autopilot) · [Member access](#member-only-personal-delivery) · [Development](#under-the-hood)
+[The experience](#the-daily-lineup) · [Website](#the-static-website) · [Quick start](#quick-start) · [Configuration](#make-it-yours) · [Automation](#put-it-on-autopilot) · [Member access](#member-only-personal-delivery) · [Development](#under-the-hood)
 
 </div>
 
@@ -138,6 +139,44 @@ flowchart LR
 
 > **Accuracy has limits.** Validation checks structure, not factual truth. News summaries use RSS titles and descriptions; the bot does not fetch full articles or independently verify reporting. Source links help readers inspect the original, but do not guarantee a correct translation or replace comparison across publishers. Learning cards are general educational material, not discoveries from today's news.
 
+## The static website
+
+Alongside Telegram delivery, this repository builds and publishes a zero-server **static web edition** in [`web/`](web/) (React, TypeScript, and Vite) deployed to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml).
+
+```mermaid
+flowchart LR
+    A[Shared raw collectors] --> B[Telegram pipeline<br/>concise cards]
+    A --> C[Website pipeline<br/>batched Groq enrichment]
+    C --> D[Per-section validator<br/>+ previous-valid fallback]
+    D --> E[manifest.json + 11 section JSONs]
+    E --> F[Vite static build<br/>GitHub Pages atomic deploy]
+```
+
+**Separate from Telegram output.** Both Telegram and the website consume structured data from `collect_raw_snapshot()` in [`src/main.py`](src/main.py). The website never scrapes or parses Telegram messages. [`src/web_pipeline/enricher.py`](src/web_pipeline/enricher.py) runs its own batched Groq prompts for richer Persian summaries, expandable `key_points`, topic tags, and Hero importance hints, falling back cleanly to original source text and local keyword tagging when Groq is unavailable.
+
+**Validated JSON with per-section fallback.** Every section file (`weather.json`, `news.json`, `hacker_news.json`, `sports.json`, `music.json`, `nasa.json`, `learning.json`, `vocabulary.json`, `calendar.json`, `poetry.json`, `fun.json`) wraps its payload in a versioned `metadata` envelope with explicit validation status. Before each scheduled build, [`src/web_pipeline/fetch_previous.py`](src/web_pipeline/fetch_previous.py) seeds the last live valid JSON files from GitHub Pages; if a collector fails or produces invalid output, the previous valid snapshot for that section is preserved and marked `fallback_used: true`. Corrupted files are rejected rather than copied. The browser validates `manifest.json` and every loaded section again at runtime with **Zod**. Generated JSON files are injected at build time and never committed to `main`.
+
+**Client-side personalization without a backend.** The top daily dashboard pairs an asymmetric personalized **Hero** with a four-widget rail (weather forecast, Jalali calendar, featured track, and NASA preview), followed by a category/keyword filter bar, a single-page **Content Hub** with domain-specific layouts, and a promotion band for Morning Bot and `@sentencedIntoMusic`. User profiles (interests, custom keywords, Hero priority, section visibility, and JSON export/import) stay strictly in browser `localStorage`—no user profile is ever written to Git, and no API key is ever exposed to the browser.
+
+**Fun corner and subtle Easter eggs.** [`src/fun.py`](src/fun.py) optionally collects SFW, non-spoiler image memes from [`meme-api.com`](https://meme-api.com) (with optional `API_LEAGUE_KEY` fallback), the daily [XKCD](https://xkcd.com) comic, a daily fact from [Useless Facts](https://uselessfacts.jsph.pl), and clean jokes from [JokeAPI](https://v2.jokeapi.dev) (`safe-mode`). On the website these power an opt-in Fun Corner plus three non-intrusive Easter eggs: pressing `M` (or triple-clicking the masthead title) opens a random meme/XKCD modal, a subtle margin note rotates a daily fact or joke, and empty search results show a friendly fallback.
+
+### Publish on GitHub Pages
+
+1. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Optionally set Actions variable `TELEGRAM_BOT_URL` (`https://t.me/<bot_username>`) to show a direct bot button in the site promo band, and `API_LEAGUE_KEY` as a secret only if you want the optional meme fallback.
+3. Run **Actions → Deploy Morning Intelligence Website → Run workflow** (or push to `main`). The workflow also runs daily on schedule (`42 3 * * *`) independently of Telegram delivery.
+
+For a local web build and preview:
+
+```bash
+# Export validated website JSON snapshots locally without sending Telegram messages.
+python -m src.main --web-only --export-web-data web/public/data
+
+# Install frontend dependencies and start the local Vite dev server.
+npm --prefix web install
+npm --prefix web run dev
+```
+
 ## Quick start
 
 ### 1. Set up the project
@@ -220,6 +259,10 @@ Set these as environment variables locally or in the repository's Actions **Vari
 | `HACKER_NEWS_PER_DAY` | `3` | Hacker News submissions per report, from 1 to 5; subject to freshness and availability. |
 | `GROQ_MODELS` | `openai/gpt-oss-120b,llama-3.3-70b-versatile` | Comma-separated models in preference order. |
 | `ENABLE_AUDIO_DOWNLOAD` | `false` | Set to `true` to enable optional audio downloads. |
+| `ENABLE_FUN` | `true` | Set to `false` to omit SFW memes, XKCD, daily facts, and safe jokes. |
+| `FUN_MEME_SUBREDDITS` | `ProgrammerHumor,wholesomememes,memes` | Comma-separated subreddit names queried via `meme-api.com`. |
+| `FUN_MEME_COUNT` | `3` | SFW memes per web export, from 1 to 5. |
+| `TELEGRAM_BOT_URL` | unset | Optional public `https://t.me/...` bot link shown in the website promo section. |
 
 An API failure, truncated completion, or invalid top-level response moves editing to the next configured model. Individual invalid records fall back to their original content. Check model access and quotas in the [Groq documentation](https://console.groq.com/docs/models).
 
@@ -372,6 +415,7 @@ Telegram delivery has a separate policy: retry only after an explicit HTTP 429 r
 telegram_daily_bot/
 ├── .github/workflows/
 │   ├── daily_report.yml              # Daily schedule, preview, snapshot export, and CI
+│   ├── deploy_website.yml            # Scheduled/manual static web pipeline and GitHub Pages deploy
 │   └── member_requests.yml           # Five-minute membership-gated request batches
 ├── src/
 │   ├── config.py                     # Environment settings and validation
@@ -383,22 +427,40 @@ telegram_daily_bot/
 │   ├── formatting.py                 # Telegram entities and UTF-16 message splitting
 │   ├── media.py                      # Larger source-CDN renditions with original fallback
 │   ├── persian.py                    # Jalali dates and Persian character normalization
-│   ├── persian_content.py            # Optional calendar and sourced Hafez cards
+│   ├── persian_content.py            # Optional calendar and sourced Hafez data/cards
 │   ├── telegram_sender.py            # Text, photo cards, and audio delivery
-│   ├── weather.py                    # Current conditions and local forecasts
-│   ├── sports.py                     # Final scores and local calendar filtering
-│   ├── song.py                       # Spotify/iTunes artwork and optional audio
+│   ├── weather.py                    # Current conditions and structured local forecasts
+│   ├── sports.py                     # Structured final scores and local calendar filtering
+│   ├── song.py                       # Spotify/iTunes artwork, structured data, and optional audio
+│   ├── nasa.py                       # NASA APOD raw collection, page fallback, and Telegram cards
+│   ├── fun.py                        # SFW memes, XKCD comic, daily fact, and safe jokes
 │   ├── member_bot.py                 # Membership gate, join buttons, bounded request polling
 │   ├── hacker_news.py                # Official HN API collection and attributed cards
 │   ├── subscribers.py                # Encrypted subscriptions and last daily delivery date
 │   ├── report_store.py               # Public snapshot schema, freshness, and size checks
-│   └── main.py                       # Report orchestration, snapshot export, and CLI
+│   ├── web_pipeline/
+│   │   ├── schemas.py                # Versioned JSON envelopes and strict validators
+│   │   ├── enricher.py               # Batched Groq web enrichment and keyword tagging
+│   │   ├── exporter.py               # Per-section fallback merger and atomic JSON export
+│   │   └── fetch_previous.py         # Live GitHub Pages snapshot seeder for fallback preservation
+│   └── main.py                       # Report orchestration, raw snapshot collection, and CLI
+├── web/                              # React + TypeScript + Vite static edition (GitHub Pages)
+│   ├── src/
+│   │   ├── components/               # Dashboard, ContentHub, Drawer, SafeImage, EasterEggModal, Promo
+│   │   ├── schemas/                  # Zod runtime validators matching src/web_pipeline/schemas.py
+│   │   ├── services/                 # Validated JSON loader and localStorage personalization engine
+│   │   └── styles/                   # Editorial layout and Space/Retro light+dark tokens
+│   ├── package.json
+│   └── vite.config.ts
 ├── tests/
 │   ├── test_bot.py                   # Core offline regression tests
 │   ├── test_images.py                # Image provenance and photo delivery tests
 │   ├── test_membership.py            # Access control, routing, snapshots, and update cursors
 │   ├── test_controls.py              # Global pause and blocked-recipient isolation
-│   └── test_quality_and_polling.py    # Image renditions and late-arriving requests
+│   ├── test_quality_and_polling.py   # Image renditions and late-arriving requests
+│   ├── test_fun.py                   # SFW meme filtering, XKCD, facts, and safe jokes tests
+│   ├── test_raw_collectors.py        # Structured raw collector and fault-isolation tests
+│   └── test_web_pipeline.py          # Schema validation, fallback preservation, and atomic export tests
 ├── .env.example                      # Configuration template
 ├── requirements.txt                  # Pinned PersianTools and cryptography dependencies
 └── requirements-audio.txt            # Optional downloader dependency
@@ -409,6 +471,7 @@ telegram_daily_bot/
 ```bash
 python -m compileall -q src tests
 python -m unittest discover -s tests -v
+npm --prefix web run build
 ```
 
 Tests use controlled responses and require no internet access or real credentials. Coverage includes long Persian messages with emoji, entity offsets, Telegram rate limits, malformed model responses, original source links, stale and duplicate news, local sports dates, track selection, and failure isolation. Image tests also cover RSS media extraction, matching each cover to its track, caption overflow, photo-to-text fallback, and previews that never deliver media. Membership tests cover denied access, live rechecks, membership API failures, private recipient isolation, join buttons, snapshot freshness, startup admin/webhook checks, and acknowledgement of only processed updates. Control tests verify that pausing prevents API calls and that a blocked recipient cannot stop delivery to the next user. Quality and polling tests cover larger source URLs, fallback to the original image, no duplicate photo retries on ambiguous failures, and requests arriving after an initial empty poll.
