@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Download, RotateCcw, Upload, X } from 'lucide-react';
+import { Button, Divider, Drawer, Input, Segmented, Space, Switch, Tag, Typography } from 'antd';
+import { Download, RotateCcw, Upload } from 'lucide-react';
 import {
   AVAILABLE_INTERESTS,
   DEFAULT_PROFILE,
@@ -28,8 +29,6 @@ export function PersonalizationDrawer({ open, profile, onChange, onClose }: Prop
   const [kwInput, setKwInput] = useState('');
   const [importError, setImportError] = useState('');
 
-  if (!open) return null;
-
   const toggleInterest = (topic: string) => {
     const exists = profile.interests.includes(topic);
     const interests = exists
@@ -52,10 +51,10 @@ export function PersonalizationDrawer({ open, profile, onChange, onClose }: Prop
     onChange({ ...profile, keywords: profile.keywords.filter((k) => k !== kw) });
   };
 
-  const toggleSection = (id: string) => {
-    const hidden = profile.hiddenSections.includes(id)
+  const toggleSection = (id: string, visible: boolean) => {
+    const hidden = visible
       ? profile.hiddenSections.filter((s) => s !== id)
-      : [...profile.hiddenSections, id];
+      : Array.from(new Set([...profile.hiddenSections, id]));
     onChange({ ...profile, hiddenSections: hidden });
   };
 
@@ -93,27 +92,23 @@ export function PersonalizationDrawer({ open, profile, onChange, onClose }: Prop
   };
 
   return (
-    <div className="backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="شخصی‌سازی پروفایل">
-      <aside className="drawer" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>شخصی‌سازی داشبورد</h2>
-          <button type="button" className="btn-icon" onClick={onClose} aria-label="بستن">
-            <X size={16} />
-          </button>
-        </div>
-
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-          پروفایل شما فقط در مرورگر خودتان (`localStorage`) ذخیره می‌شود و برای مرتب‌سازی Hero و اخبار به کار می‌رود.
-        </p>
+    <Drawer
+      title="شخصی‌سازی داشبورد"
+      placement="left"
+      width={400}
+      open={open}
+      onClose={onClose}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <Typography.Text type="secondary" style={{ fontSize: '0.8rem' }}>
+          تنظیمات فقط در مرورگر شما (<span className="mono">localStorage</span>) ذخیره می‌شوند و Hero و ترتیب خبرها را بلافاصله مطابق علایق شما می‌چینند.
+        </Typography.Text>
 
         <div>
-          <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+          <Typography.Text strong style={{ display: 'block', marginBottom: 6, fontSize: '0.82rem' }}>
             نام نمایشی (اختیاری)
-          </label>
-          <input
-            type="text"
-            className="search-input"
-            style={{ width: '100%' }}
+          </Typography.Text>
+          <Input
             placeholder="مثلاً سلمان"
             value={profile.name}
             onChange={(e) => onChange({ ...profile, name: e.target.value })}
@@ -121,104 +116,108 @@ export function PersonalizationDrawer({ open, profile, onChange, onClose }: Prop
         </div>
 
         <div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.45rem' }}>اولویت بخش Hero</div>
-          <div className="chip-list">
-            {(
-              [
-                ['auto', 'خودکار بر اساس علایق'],
-                ['news', 'اخبار BBC'],
-                ['hacker_news', 'Hacker News'],
-                ['nasa', 'نجوم ناسا'],
-              ] as Array<[HeroFocus, string]>
-            ).map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                className={`chip ${profile.heroFocus === val ? 'active' : ''}`}
-                onClick={() => onChange({ ...profile, heroFocus: val })}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <Typography.Text strong style={{ display: 'block', marginBottom: 6, fontSize: '0.82rem' }}>
+            اولویت بخش Hero
+          </Typography.Text>
+          <Segmented
+            block
+            size="small"
+            value={profile.heroFocus}
+            onChange={(val) => onChange({ ...profile, heroFocus: val as HeroFocus })}
+            options={[
+              { label: 'خودکار', value: 'auto' },
+              { label: 'اخبار', value: 'news' },
+              { label: 'HN', value: 'hacker_news' },
+              { label: 'ناسا', value: 'nasa' },
+            ]}
+          />
         </div>
 
         <div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.45rem' }}>علاقه‌مندی‌ها</div>
-          <div className="chip-list">
-            {AVAILABLE_INTERESTS.map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                className={`chip ${profile.interests.includes(topic) ? 'active' : ''}`}
-                onClick={() => toggleInterest(topic)}
-              >
-                {topic}
-              </button>
-            ))}
-          </div>
+          <Typography.Text strong style={{ display: 'block', marginBottom: 8, fontSize: '0.82rem' }}>
+            علاقه‌مندی‌ها
+          </Typography.Text>
+          <Space wrap size={[6, 6]}>
+            {AVAILABLE_INTERESTS.map((topic) => {
+              const active = profile.interests.includes(topic);
+              return (
+                <Tag.CheckableTag
+                  key={topic}
+                  checked={active}
+                  onChange={() => toggleInterest(topic)}
+                  style={{ border: '1px solid var(--rule)', padding: '2px 10px' }}
+                >
+                  {topic}
+                </Tag.CheckableTag>
+              );
+            })}
+          </Space>
         </div>
 
         <div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.45rem' }}>کلیدواژه‌های شخصی</div>
-          <div style={{ display: 'flex', gap: '0.45rem', marginBottom: '0.55rem' }}>
-            <input
-              type="text"
-              className="search-input"
-              style={{ flex: 1, minWidth: 0 }}
+          <Typography.Text strong style={{ display: 'block', marginBottom: 8, fontSize: '0.82rem' }}>
+            کلیدواژه‌های شخصی (امتیاز بیشتر در Hero و فیلتر سریع)
+          </Typography.Text>
+          <Space.Compact style={{ width: '100%', marginBottom: 8 }}>
+            <Input
               placeholder="مثلاً AI، TypeScript، NBA..."
               value={kwInput}
               onChange={(e) => setKwInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  addKeyword();
-                }
-              }}
+              onPressEnter={addKeyword}
             />
-            <button type="button" className="btn-solid" onClick={addKeyword}>
+            <Button type="primary" onClick={addKeyword}>
               افزودن
-            </button>
-          </div>
-          <div className="chip-list">
+            </Button>
+          </Space.Compact>
+          <Space wrap size={[6, 6]}>
             {profile.keywords.map((kw) => (
-              <button key={kw} type="button" className="chip active" onClick={() => removeKeyword(kw)} title="کلیک برای حذف">
-                {kw} ×
-              </button>
+              <Tag key={kw} closable onClose={() => removeKeyword(kw)}>
+                <span className="ltr">#{kw}</span>
+              </Tag>
             ))}
-          </div>
+          </Space>
         </div>
+
+        <Divider style={{ margin: '4px 0' }} />
 
         <div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.45rem' }}>بخش‌های قابل نمایش</div>
-          <div style={{ display: 'grid', gap: '0.4rem', fontSize: '0.84rem' }}>
-            {TOGGLEABLE_SECTIONS.map((sec) => (
-              <label key={sec.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={!profile.hiddenSections.includes(sec.id)}
-                  onChange={() => toggleSection(sec.id)}
-                />
-                <span>{sec.label}</span>
-              </label>
-            ))}
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
+          <Typography.Text strong style={{ display: 'block', marginBottom: 8, fontSize: '0.82rem' }}>
+            ماژول‌های فعال صفحه
+          </Typography.Text>
+          <div style={{ display: 'grid', gap: 10 }}>
+            {TOGGLEABLE_SECTIONS.map((sec) => {
+              const visible = !profile.hiddenSections.includes(sec.id);
+              return (
+                <div key={sec.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem' }}>
+                  <span>{sec.label}</span>
+                  <Switch size="small" checked={visible} onChange={(checked) => toggleSection(sec.id, checked)} />
+                </div>
+              );
+            })}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem' }}>
+              <span>گوشهٔ زنگ تفریح</span>
+              <Switch
+                size="small"
                 checked={profile.showFunCorner}
-                onChange={(e) => onChange({ ...profile, showFunCorner: e.target.checked })}
+                onChange={(checked) => onChange({ ...profile, showFunCorner: checked })}
               />
-              <span>نمایش گوشهٔ «زنگ تفریح» در انتهای صفحه</span>
-            </label>
+            </div>
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid var(--rule)', paddingTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <button type="button" className="btn-ghost" onClick={handleExport}>
-            <Download size={14} /> خروجی JSON
-          </button>
-          <label className="btn-ghost" style={{ cursor: 'pointer' }}>
-            <Upload size={14} /> ورود JSON
+        <Divider style={{ margin: '4px 0' }} />
+
+        <Space wrap>
+          <Button size="small" icon={<Download size={13} />} onClick={handleExport}>
+            خروجی JSON
+          </Button>
+          <label>
+            <Button size="small" icon={<Upload size={13} />} onClick={(e) => {
+              const input = e.currentTarget.nextElementSibling as HTMLInputElement | null;
+              input?.click();
+            }}>
+              ورود JSON
+            </Button>
             <input
               type="file"
               accept="application/json"
@@ -226,12 +225,12 @@ export function PersonalizationDrawer({ open, profile, onChange, onClose }: Prop
               onChange={(e) => handleImport(e.target.files?.[0] ?? null)}
             />
           </label>
-          <button type="button" className="btn-ghost" onClick={() => onChange(DEFAULT_PROFILE)}>
-            <RotateCcw size={14} /> بازنشانی
-          </button>
-        </div>
-        {importError && <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--status-err)' }}>{importError}</p>}
-      </aside>
-    </div>
+          <Button size="small" icon={<RotateCcw size={13} />} onClick={() => onChange(DEFAULT_PROFILE)}>
+            بازنشانی
+          </Button>
+        </Space>
+        {importError && <Typography.Text type="danger" style={{ fontSize: '0.78rem' }}>{importError}</Typography.Text>}
+      </div>
+    </Drawer>
   );
 }

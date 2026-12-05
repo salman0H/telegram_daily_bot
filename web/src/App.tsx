@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ConfigProvider, Tooltip } from 'antd';
 import { Moon, Send, SlidersHorizontal, Sun } from 'lucide-react';
 import { BotPromoBand } from './components/BotPromoBand';
 import { ContentHub } from './components/ContentHub';
-import { DailyDashboard } from './components/DailyDashboard';
 import { EasterEggModal } from './components/EasterEggModal';
 import { PersonalizationDrawer } from './components/PersonalizationDrawer';
+import { DashboardGrid } from './components/widgets/DashboardGrid';
 import { loadSiteData, SiteDataBundle } from './services/dataService';
 import { loadProfile, saveProfile, UserProfile } from './services/profileService';
+import { buildAntdTheme } from './styles/antdTheme';
 
 const BASE_CATEGORIES: Array<{ id: string; label: string }> = [
   { id: 'all', label: 'همه' },
@@ -123,25 +125,30 @@ export function App() {
 
   const channelUrl = data?.manifest.bot_promo?.channel_url || 'https://t.me/sentencedIntoMusic';
 
+  const antdThemeConfig = useMemo(() => buildAntdTheme(theme), [theme]);
+
   return (
-    <>
+    <ConfigProvider direction="rtl" theme={antdThemeConfig}>
       <header className="masthead">
         <div className="masthead-inner">
           <div className="brand-group">
-            <button
-              type="button"
-              className="brand-mark"
-              onClick={handleBrandClick}
-              title="بریف صبحگاهی (۳ بار کلیک یا کلید M برای زنگ تفریح)"
-            >
-              <span className="brand-dot" />
-              <span>بریف صبحگاهی</span>
-            </button>
+            <Tooltip title="۳ بار کلیک یا کلید M برای زنگ تفریح">
+              <button
+                type="button"
+                className="brand-mark"
+                onClick={handleBrandClick}
+              >
+                <span className="brand-dot" />
+                <span>بریف صبحگاهی</span>
+              </button>
+            </Tooltip>
             {data && (
-              <span className="masthead-date">
-                <span className={`status-dot ${isStale ? 'stale' : 'fresh'}`} title={isStale ? 'داده قدیمی‌تر از ۳۶ ساعت است' : 'به‌روز'} />
-                <span>{data.manifest.local_stamp || data.calendar?.data.date_jalali}</span>
-              </span>
+              <Tooltip title={isStale ? 'داده قدیمی‌تر از ۳۶ ساعت است' : 'به‌روز و اعتبارسنجی‌شده'}>
+                <span className="masthead-date">
+                  <span className={`status-dot ${isStale ? 'stale' : 'fresh'}`} />
+                  <span>{data.manifest.local_stamp || data.calendar?.data.date_jalali}</span>
+                </span>
+              </Tooltip>
             )}
           </div>
 
@@ -182,7 +189,7 @@ export function App() {
 
         {data && (
           <>
-            <DailyDashboard data={data} profile={profile} />
+            <DashboardGrid data={data} profile={profile} />
 
             {/* Category & Keyword Filter Bar */}
             <nav className="filter-bar" aria-label="فیلتر موضوعی و کلیدواژه">
@@ -252,7 +259,7 @@ export function App() {
       />
 
       <EasterEggModal open={eggOpen} fun={data?.fun ?? null} onClose={() => setEggOpen(false)} />
-    </>
+    </ConfigProvider>
   );
 }
 

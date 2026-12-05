@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Shuffle, X } from 'lucide-react';
+import { Button, Modal, Space, Tag } from 'antd';
+import { ExternalLink, Shuffle } from 'lucide-react';
 import { FunEnvelope } from '../schemas/dataSchemas';
 import { SafeImage } from './SafeImage';
 
@@ -44,56 +45,52 @@ export function EasterEggModal({ open, fun, onClose }: Props) {
     }
   }, [open, pool.length]);
 
-  if (!open || pool.length === 0) return null;
+  if (pool.length === 0) return null;
 
   const current = pool[index % pool.length];
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="ایسترگ زنگ تفریح">
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span className="kicker-tag">Easter Egg · کلید M</span>
-          <button type="button" className="btn-icon" onClick={onClose} aria-label="بستن">
-            <X size={16} />
-          </button>
+    <Modal
+      open={open}
+      onCancel={onClose}
+      footer={
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+            {current.kind === 'meme' ? current.source : 'xkcd.com'}
+          </span>
+          <Space>
+            {pool.length > 1 && (
+              <Button size="small" icon={<Shuffle size={13} />} onClick={() => setIndex((prev) => (prev + 1) % pool.length)}>
+                یکی دیگه
+              </Button>
+            )}
+            {current.link && (
+              <Button size="small" type="primary" href={current.link} target="_blank" rel="noreferrer">
+                منبع <ExternalLink size={12} />
+              </Button>
+            )}
+          </Space>
         </div>
-
-        <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700 }} className="ltr">
-          {current.title}
-        </h3>
-
-        <div style={{ borderRadius: 'var(--radius-xs)', overflow: 'hidden', border: '1px solid var(--rule)', background: 'var(--bg-surface-alt)' }}>
+      }
+      title={
+        <Space size={8}>
+          <Tag color="success" style={{ margin: 0 }}>Easter Egg · کلید M</Tag>
+          <span className="ltr" style={{ fontSize: '0.92rem' }}>{current.title}</span>
+        </Space>
+      }
+      width={560}
+      centered
+    >
+      <div style={{ display: 'grid', gap: '0.75rem' }}>
+        <div style={{ borderRadius: 6, overflow: 'hidden', border: '1px solid var(--rule)', background: 'var(--bg-surface-alt)' }}>
           <SafeImage url={current.imageUrl} alt={current.title} className="safe-img" />
         </div>
-
         {current.kind === 'xkcd' && (current.altFa || current.alt) && (
           <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
             {current.altFa || current.alt}
           </p>
         )}
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <span style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-            {current.kind === 'meme' ? current.source : 'xkcd.com'}
-          </span>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            {pool.length > 1 && (
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setIndex((prev) => (prev + 1) % pool.length)}
-              >
-                <Shuffle size={14} /> یکی دیگه
-              </button>
-            )}
-            {current.link && (
-              <a href={current.link} target="_blank" rel="noreferrer" className="btn-solid">
-                منبع <ExternalLink size={13} />
-              </a>
-            )}
-          </div>
-        </div>
       </div>
-    </div>
+    </Modal>
   );
 }
