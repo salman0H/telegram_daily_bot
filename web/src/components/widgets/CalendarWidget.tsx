@@ -1,21 +1,36 @@
+import { useEffect, useState } from 'react';
 import { Badge, Card, Popover, Space, Tag, Tooltip, Typography } from 'antd';
 import { Calendar as CalendarIcon, ExternalLink, Info } from 'lucide-react';
 import { CalendarEnvelope } from '../../schemas/dataSchemas';
+import { formatLiveClock } from '../../services/timeService';
 
 interface Props {
   calendar: CalendarEnvelope | null;
 }
 
 export function CalendarWidget({ calendar }: Props) {
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
   if (!calendar) return null;
   const { data, metadata } = calendar;
+  const live = formatLiveClock(now, data.timezone || 'Asia/Tehran');
+  const snapshotIsToday = data.date_gregorian === live.gregorianDate;
   const hasEvents = data.events.length > 0;
 
   const popoverContent = (
     <div style={{ maxWidth: 300, display: 'grid', gap: '0.55rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
-        <span>تاریخ میلادی:</span>
-        <span className="mono">{data.date_gregorian}</span>
+        <span>تاریخ میلادی امروز:</span>
+        <span className="mono">{live.gregorianDate}</span>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
+        <span>ساعت زنده:</span>
+        <span>{live.clock}</span>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
         <span>وضعیت تعطیلی:</span>
@@ -23,6 +38,11 @@ export function CalendarWidget({ calendar }: Props) {
           {data.is_holiday ? 'تعطیل رسمی' : 'روز کاری'}
         </Tag>
       </div>
+      {!snapshotIsToday && (
+        <Typography.Text type="warning" style={{ fontSize: '0.74rem' }}>
+          مناسبت‌های زیر مربوط به آخرین اجرای بات ({data.date_jalali}) است.
+        </Typography.Text>
+      )}
       <div style={{ borderTop: '1px solid var(--rule)', paddingTop: '0.5rem' }}>
         <div style={{ fontSize: '0.76rem', fontWeight: 700, marginBottom: '0.35rem', color: 'var(--ink-muted)' }}>
           مناسبت‌ها و رویدادهای امروز
@@ -71,15 +91,19 @@ export function CalendarWidget({ calendar }: Props) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
-          <strong style={{ fontSize: '1.02rem' }}>{data.date_jalali}</strong>
+          <strong style={{ fontSize: '0.96rem' }}>{live.weekday}، {live.jalaliDate}</strong>
           <Badge status={data.is_holiday ? 'warning' : 'success'} text={<span style={{ fontSize: '0.74rem' }}>{data.is_holiday ? 'تعطیل' : 'عادی'}</span>} />
         </div>
 
         <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {hasEvents ? data.events[0] : data.date_gregorian}
+            {hasEvents ? data.events[0] : live.gregorianDate}
           </span>
-          {metadata.fallback_used && <Tag color="warning" style={{ margin: 0, fontSize: '0.68rem' }}>قبلی</Tag>}
+          {(metadata.fallback_used || !snapshotIsToday) && (
+            <Tag color="warning" style={{ margin: 0, fontSize: '0.68rem' }}>
+              {snapshotIsToday ? 'قبلی' : 'در انتظار بروزرسانی'}
+            </Tag>
+          )}
         </div>
       </Card>
     </Popover>

@@ -9,6 +9,7 @@ import { TopChannelBanner } from './components/TopChannelBanner';
 import { DashboardGrid } from './components/widgets/DashboardGrid';
 import { loadSiteData, SiteDataBundle } from './services/dataService';
 import { loadProfile, saveProfile, UserProfile } from './services/profileService';
+import { formatLiveClock, formatUpdateMeta } from './services/timeService';
 import { buildAntdTheme } from './styles/antdTheme';
 
 const BASE_CATEGORIES: Array<{ id: string; label: string }> = [
@@ -30,6 +31,7 @@ export function App() {
   const [eggOpen, setEggOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [now, setNow] = useState<Date>(() => new Date());
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const attr = document.documentElement.getAttribute('data-theme');
     return attr === 'dark' ? 'dark' : 'light';
@@ -41,6 +43,11 @@ export function App() {
     loadSiteData()
       .then(setData)
       .catch((err) => setError(err instanceof Error ? err.message : 'خطا در بارگذاری داده‌ها'));
+  }, []);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -100,11 +107,18 @@ export function App() {
     }
   };
 
+  const siteTz = data?.manifest.timezone || 'Asia/Tehran';
+  const liveClock = useMemo(() => formatLiveClock(now, siteTz), [now, siteTz]);
+  const updateMeta = useMemo(
+    () => (data?.manifest.generated_at ? formatUpdateMeta(data.manifest.generated_at, now, siteTz) : null),
+    [data?.manifest.generated_at, now, siteTz],
+  );
+
   const isStale = useMemo(() => {
     if (!data?.manifest.generated_at) return false;
-    const ageMs = Date.now() - new Date(data.manifest.generated_at).getTime();
+    const ageMs = now.getTime() - new Date(data.manifest.generated_at).getTime();
     return ageMs > 36 * 60 * 60 * 1000;
-  }, [data?.manifest.generated_at]);
+  }, [data?.manifest.generated_at, now]);
 
   // Easter Egg #2: Random subtle margin note (Useless Fact or Joke)
   const marginNote = useMemo(() => {
@@ -144,11 +158,26 @@ export function App() {
                 <span>بریف صبحگاهی</span>
               </button>
             </Tooltip>
-            {data && (
-              <Tooltip title={isStale ? 'داده قدیمی‌تر از ۳۶ ساعت است' : 'به‌روز و اعتبارسنجی‌شده'}>
-                <span className="masthead-date">
+            <Tooltip title={`ساعت زندهٔ سایت (${siteTz}) · ${liveClock.gregorianDate}`}>
+              <span className="masthead-date">
+                <strong>{liveClock.weekday}، {liveClock.jalaliDate}</strong>
+                <span>·</span>
+                <span>{liveClock.clock}</span>
+              </span>
+            </Tooltip>
+            {data && updateMeta && (
+              <Tooltip
+                title={
+                  isStale
+                    ? `آخرین به‌روزرسانی اخبار و داده‌ها: ${data.manifest.local_stamp} (قدیمی‌تر از ۳۶ ساعت)`
+                    : `آخرین به‌روزرسانی اخبار و داده‌ها: ${data.manifest.local_stamp}`
+                }
+              >
+                <span className="masthead-date" style={{ fontSize: '0.76rem' }}>
                   <span className={`status-dot ${isStale ? 'stale' : 'fresh'}`} />
-                  <span>{data.manifest.local_stamp || data.calendar?.data.date_jalali}</span>
+                  <span>
+                    به‌روزرسانی اخبار: {updateMeta.timeText} ({updateMeta.relativeText})
+                  </span>
                 </span>
               </Tooltip>
             )}
