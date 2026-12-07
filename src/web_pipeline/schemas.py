@@ -409,16 +409,21 @@ def _validate_media_hub_data(data, errors):
 
 
 def _validate_markets_data(data, errors):
-    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
-        errors.append("markets.items must be a non-empty list")
+    if not isinstance(data, dict):
+        errors.append("markets.data must be an object")
         return
-    for i, item in enumerate(data["items"]):
+    items = data.get("items") or []
+    crypto = data.get("crypto") or []
+    if not isinstance(items, list) or not isinstance(crypto, list) or (not items and not crypto):
+        errors.append("markets must contain at least one item or crypto entry")
+        return
+    for i, item in enumerate(items + crypto):
         if (not isinstance(item, dict)
                 or not _is_nonempty_str(item.get("name"), 80)
                 or not _is_number(item.get("price"))
                 or not isinstance(item.get("history"), list)
                 or not item["history"]):
-            errors.append(f"markets.items[{i}] is invalid")
+            errors.append(f"markets entry[{i}] is invalid")
 
 
 _SECTION_VALIDATORS = {

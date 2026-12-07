@@ -155,6 +155,10 @@ flowchart LR
 
 Alongside Telegram delivery, this repository builds and publishes a zero-server **6-room static web edition** from [`web/`](web/) (React 19, TypeScript, Ant Design RTL, Zod, and Vite), deployed atomically to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml) with `<meta name="robots" content="noindex, nofollow" />`.
 
+| Dark mode (`Space Retro`) | Light mode (`Space Retro`) |
+| :---: | :---: |
+| ![Dark mode dashboard](docs/screenshots/web-dark.png) | ![Light mode dashboard](docs/screenshots/web-light.png) |
+
 ```mermaid
 flowchart LR
     A[Shared raw collectors<br/>17 sections] --> B[Compact Telegram brief<br/>6-7 cards + inline buttons]

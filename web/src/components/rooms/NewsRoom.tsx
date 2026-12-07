@@ -62,56 +62,69 @@ export function NewsRoom({
 
   return (
     <div className="room-stack">
-      {/* Iran Gold, Silver & USD Market Charts Strip */}
-      {markets && markets.data.items.length > 0 && (
-        <section className="room-section" aria-label="نمودار قیمت بازار ایران">
+      {/* Iran Gold, Silver, USD + Crypto Market Charts Strip */}
+      {markets && (markets.data.items.length > 0 || (markets.data.crypto && markets.data.crypto.length > 0)) && (
+        <section className="room-section" aria-label="نمودار قیمت بازار ایران و رمزارزها">
           <div className="room-section-head">
             <div className="room-head-stack">
-              <span className="kicker-tag">IRAN MARKETS · روند ۱۰ روزه طلا، نقره و دلار</span>
+              <span className="kicker-tag">IRAN MARKETS & CRYPTO · روند نموداری</span>
               <h2 className="room-heading">
-                <TrendingUp size={20} /> نبض بازار ارز و فلزات
+                <TrendingUp size={20} /> نبض بازار ارز، طلا و رمزارزها
               </h2>
             </div>
             <span className="source-pill">{markets.data.source}</span>
           </div>
-          <div className="markets-grid-4">
-            {markets.data.items.map((item) => {
-              const isUp = item.direction === 'up';
-              const isDown = item.direction === 'down';
-              const strokeColor = isUp ? '#4ADE80' : isDown ? '#F87171' : 'var(--accent-mark)';
-              const formattedPrice =
-                item.unit === 'دلار'
-                  ? `$${item.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                  : item.price.toLocaleString('fa-IR');
-              const chartPoints = item.history.map((pt) => ({
-                label: pt.date.slice(5),
-                value: pt.value,
-              }));
-              return (
-                <article key={item.id} className="intel-card market-card">
-                  <div className="intel-card-top">
-                    <span className="market-name">{item.name}</span>
-                    <span className={`market-delta ${isUp ? 'up' : isDown ? 'down' : ''}`}>
-                      {isUp ? <TrendingUp size={12} /> : isDown ? <TrendingDown size={12} /> : null}
-                      <span className="mono">
-                        {item.change_pct > 0 ? '+' : ''}
-                        {item.change_pct}%
-                      </span>
-                    </span>
-                  </div>
-                  <div className="market-price-row">
-                    <strong className="market-price">{formattedPrice}</strong>
-                    {item.unit !== 'دلار' && <span className="market-unit">{item.unit}</span>}
-                  </div>
-                  <MiniChart points={chartPoints} color={strokeColor} height={54} />
-                  <div className="market-foot">
-                    <span>به‌روزرسانی: {item.updated_jalali}</span>
-                    <span>{item.history.length} روز اخیر</span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          {[
+            { title: 'بازار ایران (دلار، طلا، سکه، نقره)', list: markets.data.items },
+            { title: 'بازار رمزارزها (۷ روز اخیر · USD)', list: markets.data.crypto || [] },
+          ]
+            .filter((g) => g.list.length > 0)
+            .map((group) => (
+              <div key={group.title} style={{ marginBottom: '1.1rem' }}>
+                <h3 className="sub-kicker">{group.title}</h3>
+                <div className="markets-grid-4">
+                  {group.list.map((item) => {
+                    const isUp = item.direction === 'up';
+                    const isDown = item.direction === 'down';
+                    const strokeColor = isUp ? '#4ADE80' : isDown ? '#F87171' : 'var(--accent-mark)';
+                    const formattedPrice =
+                      item.unit === 'دلار'
+                        ? `$${item.price.toLocaleString('en-US', {
+                            minimumFractionDigits: item.price < 10 ? 3 : 2,
+                            maximumFractionDigits: item.price < 10 ? 3 : 2,
+                          })}`
+                        : item.price.toLocaleString('fa-IR');
+                    const chartPoints = item.history.map((pt) => ({
+                      label: pt.date.slice(5),
+                      value: pt.value,
+                    }));
+                    return (
+                      <article key={`${group.title}-${item.id}`} className="intel-card market-card">
+                        <div className="intel-card-top">
+                          <span className="market-name">{item.name}</span>
+                          <span className={`market-delta ${isUp ? 'up' : isDown ? 'down' : ''}`}>
+                            {isUp ? <TrendingUp size={12} /> : isDown ? <TrendingDown size={12} /> : null}
+                            <span className="mono">
+                              {item.change_pct > 0 ? '+' : ''}
+                              {item.change_pct}%
+                            </span>
+                          </span>
+                        </div>
+                        <div className="market-price-row">
+                          <strong className="market-price">{formattedPrice}</strong>
+                          {item.unit !== 'دلار' && <span className="market-unit">{item.unit}</span>}
+                        </div>
+                        <MiniChart points={chartPoints} color={strokeColor} height={50} />
+                        <div className="market-foot">
+                          <span>{item.updated_jalali}</span>
+                          <span>{item.source}</span>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
         </section>
       )}
 

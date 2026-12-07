@@ -158,11 +158,13 @@ def enrich_news_and_hn(raw_news, raw_hn):
         for key, (_, category, item) in originals.items()
         if item.get("lang", "en") != "fa"
     ]
-    raw_records = (
-        _call_groq_web(WEB_NEWS_PROMPT + json.dumps(prompt_items, ensure_ascii=False))
-        if prompt_items
-        else []
-    )
+    raw_records = []
+    # Batch in chunks of 8 so Groq never truncates JSON output when BBC + HN exceed 10 items
+    for start in range(0, len(prompt_items), 8):
+        chunk = prompt_items[start : start + 8]
+        chunk_records = _call_groq_web(WEB_NEWS_PROMPT + json.dumps(chunk, ensure_ascii=False))
+        if chunk_records:
+            raw_records.extend(chunk_records)
     by_id = {}
     for rec in raw_records or []:
         if not isinstance(rec, dict):

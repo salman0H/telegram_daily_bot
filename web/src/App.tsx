@@ -311,7 +311,7 @@ export function App() {
             })}
           </div>
           {(activeRoom !== 'brief' || showScrollTop) && (
-            <div className="ios-dock-utils">
+            <div className="ios-dock-utils ios-dock-utils--desktop">
               {activeRoom !== 'brief' && (
                 <>
                   <ThemePicker
@@ -340,6 +340,35 @@ export function App() {
           )}
         </nav>
       </div>
+
+      {/* Mobile-only floating utility pill (outside dock so it never overlaps tabs) */}
+      {(activeRoom !== 'brief' || showScrollTop) && (
+        <div className="ios-mobile-utils">
+          {activeRoom !== 'brief' && (
+            <>
+              <ThemePicker
+                palette={palette}
+                mode={theme}
+                onPaletteChange={setPalette}
+                onModeToggle={toggleTheme}
+              />
+              <button type="button" className="btn-ghost" onClick={() => setBookmarksOpen(true)}>
+                <Bookmark size={14} /> {bookmarks.length}
+              </button>
+            </>
+          )}
+          {showScrollTop && (
+            <button
+              type="button"
+              className="btn-icon ios-dock-top-btn"
+              aria-label="بازگشت به بالای صفحه"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
+              <ArrowUp size={15} />
+            </button>
+          )}
+        </div>
+      )}
     </ConfigProvider>
   );
 }

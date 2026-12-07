@@ -86,16 +86,84 @@ def _fetch_tgju_indicator(item_id, name, unit, slug, divisor, length=10):
         return None
 
 
+_CRYPTO_LABELS = {
+    "bitcoin": ("btc", "بیت‌کوین (BTC)"),
+    "ethereum": ("eth", "اتریوم (ETH)"),
+    "solana": ("sol", "سولانا (SOL)"),
+    "the-open-network": ("ton", "تون‌کوین (TON)"),
+}
+
+
+def get_crypto_markets():
+    """Fetch top crypto prices & 7-day sparkline from CoinGecko free public API."""
+    url = (
+        "https://api.coingecko.com/api/v3/coins/markets"
+        "?vs_currency=usd&ids=bitcoin,ethereum,solana,the-open-network"
+        "&sparkline=true&price_change_percentage=24h"
+    )
+    try:
+        data = request_json(
+            url,
+            headers={"User-Agent": "MorningBot/2.0"},
+            timeout=12,
+            attempts=2,
+        )
+        if not isinstance(data, list):
+            return []
+        crypto = []
+        for coin in data:
+            if not isinstance(coin, dict):
+                continue
+            cid = str(coin.get("id") or "")
+            price = coin.get("current_price")
+            if cid not in _CRYPTO_LABELS or not isinstance(price, (int, float)):
+                continue
+            short_id, label = _CRYPTO_LABELS[cid]
+            pct = round(float(coin.get("price_change_percentage_24h") or 0.0), 2)
+            direction = "up" if pct > 0 else "down" if pct < 0 else "flat"
+            raw_spark = ((coin.get("sparkline_in_7d") or {}).get("price")) or []
+            # Downsample 168 hourly points to ~14 crisp points for SVG rendering
+            if len(raw_spark) > 14:
+                step = max(1, len(raw_spark) // 14)
+                sampled = raw_spark[::step][-14:]
+            else:
+                sampled = raw_spark
+            history = [
+                {"date": f"D{i + 1}", "value": round(float(v), 4 if price < 10 else 2)}
+                for i, v in enumerate(sampled)
+                if isinstance(v, (int, float))
+            ]
+            if not history:
+                history = [{"date": "Now", "value": float(price)}]
+            crypto.append({
+                "id": short_id,
+                "name": label,
+                "unit": "دلار",
+                "price": round(float(price), 3 if price < 10 else 2),
+                "change_pct": pct,
+                "direction": direction,
+                "updated_jalali": "۷ روز اخیر",
+                "history": history,
+                "source": "CoinGecko",
+            })
+        return crypto
+    except Exception as exc:
+        LOGGER.warning("Crypto markets unavailable (%s)", type(exc).__name__)
+        return []
+
+
 def get_markets_data():
-    """Collect USD, Gold 18K, Emami Coin, and Silver prices with multi-day history."""
+    """Collect Iran USD/Gold/Coin/Silver + top Crypto prices with sparkline history."""
     items = []
     for item_id, name, unit, slug, divisor in _INDICATORS:
         entry = _fetch_tgju_indicator(item_id, name, unit, slug, divisor)
         if entry:
             items.append(entry)
-    if not items:
+    crypto = get_crypto_markets()
+    if not items and not crypto:
         return None
     return {
-        "source": "شبکه اطلاع‌رسانی طلا و ارز (TGJU)",
+        "source": "TGJU · CoinGecko",
         "items": items,
+        "crypto": crypto,
     }

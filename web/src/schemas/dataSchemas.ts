@@ -513,31 +513,30 @@ export const MediaHubEnvelopeSchema = makeEnvelope(
   }),
 );
 
+const MarketEntrySchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  unit: z.string().optional().default('تومان'),
+  price: z.number(),
+  change_pct: z.number().optional().default(0),
+  direction: z.enum(['up', 'down', 'flat']).optional().default('flat'),
+  updated_jalali: z.string().optional().default(''),
+  history: z
+    .array(
+      z.object({
+        date: z.string(),
+        value: z.number(),
+      }),
+    )
+    .min(1),
+  source: z.string().optional().default('TGJU'),
+});
+
 export const MarketsEnvelopeSchema = makeEnvelope(
   z.object({
     source: z.string().optional().default('TGJU'),
-    items: z
-      .array(
-        z.object({
-          id: z.string().min(1),
-          name: z.string().min(1),
-          unit: z.string().optional().default('تومان'),
-          price: z.number(),
-          change_pct: z.number().optional().default(0),
-          direction: z.enum(['up', 'down', 'flat']).optional().default('flat'),
-          updated_jalali: z.string().optional().default(''),
-          history: z
-            .array(
-              z.object({
-                date: z.string(),
-                value: z.number(),
-              }),
-            )
-            .min(1),
-          source: z.string().optional().default('TGJU'),
-        }),
-      )
-      .min(1),
+    items: z.array(MarketEntrySchema).default([]),
+    crypto: z.array(MarketEntrySchema).optional().default([]),
   }),
 );
 
