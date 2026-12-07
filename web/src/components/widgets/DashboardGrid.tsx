@@ -15,7 +15,7 @@ interface Props {
 export function DashboardGrid({ data, profile }: Props) {
   const topWidgets: Array<{ key: string; node: React.ReactNode }> = [];
   if (data.calendar) topWidgets.push({ key: 'calendar', node: <CalendarWidget calendar={data.calendar} /> });
-  if (data.weather) topWidgets.push({ key: 'weather', node: <WeatherWidget weather={data.weather} /> });
+  topWidgets.push({ key: 'weather', node: <WeatherWidget weather={data.weather} /> });
   if (data.music) topWidgets.push({ key: 'music', node: <MusicWidget music={data.music} /> });
   if (data.nasa) topWidgets.push({ key: 'nasa', node: <NasaWidget nasa={data.nasa} /> });
 

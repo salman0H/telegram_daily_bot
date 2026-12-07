@@ -232,6 +232,14 @@ export const VocabularyEnvelopeSchema = makeEnvelope(
   }),
 );
 
+const CalendarDaySchema = z.object({
+  date_gregorian: z.string(),
+  date_jalali: z.string(),
+  is_holiday: z.boolean().nullable().optional(),
+  events: z.array(z.string()).default([]),
+  available: z.boolean().default(false),
+});
+
 export const CalendarEnvelopeSchema = makeEnvelope(
   z.object({
     date_gregorian: z.string(),
@@ -243,6 +251,7 @@ export const CalendarEnvelopeSchema = makeEnvelope(
     available: z.boolean().default(false),
     source: z.string().optional().default('holidayapi.ir'),
     source_url: SafeUrlSchema.optional().default(''),
+    days: z.record(CalendarDaySchema).optional(),
   }),
 );
 

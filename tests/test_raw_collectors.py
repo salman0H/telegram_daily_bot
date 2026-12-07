@@ -77,9 +77,13 @@ class RawCollectorsTests(unittest.TestCase):
         cal_payload = {"is_holiday": True, "events": [{"description": "مناسبت نمونه"}]}
         with patch("src.persian_content.request_json", return_value=cal_payload):
             cal = persian_content.get_calendar_data(NOW)
+            window = persian_content.get_calendar_window(NOW, days=3)
         self.assertTrue(cal["available"])
         self.assertTrue(cal["is_holiday"])
         self.assertEqual(cal["events"], ["مناسبت نمونه"])
+        self.assertEqual(len(window["days"]), 3)
+        self.assertIn("2026-12-05", window["days"])
+        self.assertIn("2026-12-07", window["days"])
 
         expected_path = persian_content.daily_hafez_path(NOW)
         poem_payload = {
@@ -142,7 +146,7 @@ class RawCollectorsTests(unittest.TestCase):
              patch("src.main.nasa.get_raw_apod", return_value=None), \
              patch("src.main.writer.select_daily_insights", return_value=[]), \
              patch("src.main.vocabulary.get_vocabulary_data", return_value=[]), \
-             patch("src.main.persian_content.get_calendar_data", return_value=None), \
+             patch("src.main.persian_content.get_calendar_window", return_value=None), \
              patch("src.main.persian_content.get_poetry_data", return_value=None), \
              patch("src.main.fun.get_fun_data", return_value={"memes": [], "xkcd": None, "fact": None, "jokes": []}):
             snap = main.collect_raw_snapshot(NOW)

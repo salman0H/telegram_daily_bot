@@ -1,5 +1,5 @@
 """Optional, no-key Iranian APIs discovered through the supplied resource lists."""
-from datetime import datetime
+from datetime import datetime, timedelta
 import logging
 from urllib.parse import urlencode
 from src import config
@@ -71,6 +71,37 @@ def format_calendar_card(calendar_data):
 
 def get_calendar_card(now=None):
     return format_calendar_card(get_calendar_data(now))
+
+
+def get_calendar_window(now=None, days=7):
+    """Return today's calendar data plus a multi-day rolling lookup keyed by YYYY-MM-DD."""
+    if not config.ENABLE_PERSIAN_CALENDAR:
+        return None
+    base_now = (now or datetime.now(config.LOCAL_TZ)).astimezone(config.LOCAL_TZ)
+    today_data = get_calendar_data(base_now)
+    if not today_data:
+        return None
+    window = {
+        today_data["date_gregorian"]: {
+            "date_gregorian": today_data["date_gregorian"],
+            "date_jalali": today_data["date_jalali"],
+            "is_holiday": today_data["is_holiday"],
+            "events": today_data["events"],
+            "available": today_data["available"],
+        }
+    }
+    for offset in range(1, max(1, min(days, 10))):
+        target = base_now + timedelta(days=offset)
+        entry = get_calendar_data(target)
+        if entry:
+            window[entry["date_gregorian"]] = {
+                "date_gregorian": entry["date_gregorian"],
+                "date_jalali": entry["date_jalali"],
+                "is_holiday": entry["is_holiday"],
+                "events": entry["events"],
+                "available": entry["available"],
+            }
+    return {**today_data, "days": window}
 
 
 def daily_hafez_path(now=None):

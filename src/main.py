@@ -35,7 +35,7 @@ def collect_raw_snapshot(now=None):
         "nasa": nasa.get_raw_apod,
         "insights": lambda: writer.select_daily_insights(now),
         "vocabulary": lambda: vocabulary.get_vocabulary_data(now),
-        "calendar": lambda: persian_content.get_calendar_data(now),
+        "calendar": lambda: persian_content.get_calendar_window(now, days=7),
         "poetry": lambda: persian_content.get_poetry_data(now),
         "fun": lambda: fun.get_fun_data(now),
     }
