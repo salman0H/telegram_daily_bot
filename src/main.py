@@ -9,6 +9,7 @@ from src import config, news, song, sports, telegram_sender, weather, writer
 from src.report_store import save_report
 from src.persian import local_stamp
 from src import persian_content, vocabulary, hacker_news, nasa, fun
+from src import youtube, telegram_channels, dev_desk, jobs, games, media_hub, markets, brief_formatter
 
 LOGGER = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ def _collect(name, function):
 
 
 def collect_raw_snapshot(now=None):
-    """Collect normalized raw data for all 11 sections concurrently without LLM or Telegram formatting."""
+    """Collect normalized raw data for all sections concurrently without LLM or Telegram formatting."""
     now = now or datetime.now(config.LOCAL_TZ)
     collectors = {
         "weather": weather.get_weather_data,
@@ -38,10 +39,19 @@ def collect_raw_snapshot(now=None):
         "calendar": lambda: persian_content.get_calendar_window(now, days=7),
         "poetry": lambda: persian_content.get_poetry_data(now),
         "fun": lambda: fun.get_fun_data(now),
+        "youtube": lambda: youtube.get_youtube_data(now),
+        "telegram": lambda: telegram_channels.get_telegram_channels_data(now),
+        "dev_desk": lambda: dev_desk.get_dev_desk_data(now),
+        "games": games.get_games_data,
+        "media_hub": lambda: media_hub.get_media_hub_data(now),
+        "markets": markets.get_markets_data,
     }
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {name: pool.submit(_collect, name, function) for name, function in collectors.items()}
         sections = {name: future.result() for name, future in futures.items()}
+
+    # Jobs collector reuses collected Telegram job channel posts to avoid duplicate scraping.
+    sections["jobs"] = _collect("jobs", lambda: jobs.get_jobs_data(telegram_data=sections.get("telegram")))
 
     # Deduplicate HN links against BBC news links and new releases against featured music.
     news_links = {item["link"] for items in (sections["news"] or {}).values() for item in items}
@@ -62,6 +72,14 @@ def collect_raw_snapshot(now=None):
         "timezone": config.TIMEZONE,
         "sections": sections,
     }
+
+
+def build_compact_report(now=None):
+    """Build a compact 6-7 card Telegram digest reusing collect_raw_snapshot()."""
+    raw = collect_raw_snapshot(now=now)
+    messages = brief_formatter.build_compact_messages(raw)
+    track = (raw.get("sections") or {}).get("spotify_track")
+    return {"version": 1, "generated_at": raw["collected_at"], "messages": messages}, track
 
 
 def build_report():
@@ -164,7 +182,7 @@ def run(dry_run=False, *, export_report=None, export_web_data=None, previous_web
         )
         return 0
     config.validate(for_delivery=not dry_run)
-    snapshot, track = build_report()
+    snapshot, track = build_compact_report() if config.COMPACT_DIGEST else build_report()
     if export_report:
         save_report(export_report, snapshot)
     if export_web_data:
@@ -191,7 +209,11 @@ def run(dry_run=False, *, export_report=None, export_web_data=None, previous_web
             print("\n──────────\n")
             continue
         try:
-            telegram_sender.send_illustrated_message(message["text"], message["image_url"])
+            telegram_sender.send_illustrated_message(
+                message["text"],
+                message["image_url"],
+                reply_markup=message.get("reply_markup"),
+            )
             telegram_sender.send_original(message)
         except telegram_sender.RecipientUnavailableError as exc:
             LOGGER.warning("Daily destination unavailable; remaining delivery skipped: %s", exc)

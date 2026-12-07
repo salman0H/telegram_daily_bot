@@ -17,11 +17,18 @@ SECTION_NAMES = (
     "calendar",
     "poetry",
     "fun",
+    "youtube",
+    "telegram",
+    "dev_desk",
+    "jobs",
+    "games",
+    "media_hub",
+    "markets",
 )
 
 SECTION_PROVIDERS = {
     "weather": "OpenWeather",
-    "news": "BBC RSS",
+    "news": "BBC RSS / Iranian News RSS & Zoomit",
     "hacker_news": "Hacker News API",
     "sports": "Sportradar",
     "music": "Spotify / iTunes US",
@@ -31,6 +38,13 @@ SECTION_PROVIDERS = {
     "calendar": "holidayapi.ir / PersianTools",
     "poetry": "Ganjoor (Hafez)",
     "fun": "meme-api.com / xkcd / Useless Facts / JokeAPI",
+    "youtube": "YouTube Atom Feeds",
+    "telegram": "Public Telegram Channels (t.me/s)",
+    "dev_desk": "GitHub API / Hugging Face API",
+    "jobs": "Jobinja / Telegram Jobs / Career Profile",
+    "games": "Epic Games Store / GamerPower",
+    "media_hub": "Open Library / iTunes Movies / TVMaze / Ganjoor",
+    "markets": "TGJU Iran Markets",
 }
 
 
@@ -277,6 +291,136 @@ def _validate_fun_data(data, errors):
             errors.append(f"fun.jokes[{i}] is invalid")
 
 
+def _validate_youtube_data(data, errors):
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        errors.append("youtube.items must be a non-empty list")
+        return
+    for i, item in enumerate(data["items"]):
+        if (not isinstance(item, dict)
+                or not _is_nonempty_str(item.get("id"), 60)
+                or not _is_nonempty_str(item.get("title"), 240)
+                or not safe_url(item.get("url", ""))):
+            errors.append(f"youtube.items[{i}] is invalid")
+        if not _is_optional_url(item.get("thumbnail_url", "")):
+            errors.append(f"youtube.items[{i}].thumbnail_url is invalid")
+
+
+def _validate_telegram_data(data, errors):
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        errors.append("telegram.items must be a non-empty list")
+        return
+    for i, item in enumerate(data["items"]):
+        if (not isinstance(item, dict)
+                or not _is_nonempty_str(item.get("username"), 60)
+                or not _is_nonempty_str(item.get("text"), 800)
+                or not safe_url(item.get("url", ""))):
+            errors.append(f"telegram.items[{i}] is invalid")
+        if not _is_optional_url(item.get("image_url", "")):
+            errors.append(f"telegram.items[{i}].image_url is invalid")
+
+
+def _validate_dev_desk_data(data, errors):
+    if not isinstance(data, dict):
+        errors.append("dev_desk.data must be an object")
+        return
+    repos = data.get("github_repos")
+    models = data.get("hf_models")
+    papers = data.get("hf_papers")
+    if not isinstance(repos, list) or not isinstance(models, list) or not isinstance(papers, list):
+        errors.append("dev_desk lists must be arrays")
+        return
+    if not repos and not models and not papers:
+        errors.append("dev_desk has no items")
+        return
+    for i, repo in enumerate(repos):
+        if not isinstance(repo, dict) or not _is_nonempty_str(repo.get("full_name"), 200) or not safe_url(repo.get("url", "")):
+            errors.append(f"dev_desk.github_repos[{i}] is invalid")
+    for i, model in enumerate(models):
+        if not isinstance(model, dict) or not _is_nonempty_str(model.get("id"), 200) or not safe_url(model.get("url", "")):
+            errors.append(f"dev_desk.hf_models[{i}] is invalid")
+    for i, paper in enumerate(papers):
+        if not isinstance(paper, dict) or not _is_nonempty_str(paper.get("title"), 300) or not safe_url(paper.get("url", "")):
+            errors.append(f"dev_desk.hf_papers[{i}] is invalid")
+
+
+def _validate_jobs_data(data, errors):
+    if not isinstance(data, dict):
+        errors.append("jobs.data must be an object")
+        return
+    jobs_list = data.get("jobs")
+    links = data.get("search_links")
+    if not isinstance(jobs_list, list) or not isinstance(links, list):
+        errors.append("jobs.jobs and jobs.search_links must be lists")
+        return
+    if not jobs_list and not links:
+        errors.append("jobs has no entries or search links")
+        return
+    for i, job in enumerate(jobs_list):
+        if not isinstance(job, dict) or not _is_nonempty_str(job.get("title"), 240) or not safe_url(job.get("url", "")):
+            errors.append(f"jobs.jobs[{i}] is invalid")
+    for i, link in enumerate(links):
+        if not isinstance(link, dict) or not _is_nonempty_str(link.get("name"), 160) or not safe_url(link.get("url", "")):
+            errors.append(f"jobs.search_links[{i}] is invalid")
+
+
+def _validate_games_data(data, errors):
+    if not isinstance(data, dict):
+        errors.append("games.data must be an object")
+        return
+    epic = data.get("epic_free")
+    giveaways = data.get("giveaways")
+    if not isinstance(epic, list) or not isinstance(giveaways, list):
+        errors.append("games.epic_free and games.giveaways must be lists")
+        return
+    if not epic and not giveaways:
+        errors.append("games has no items")
+        return
+    for i, g in enumerate(epic + giveaways):
+        if not isinstance(g, dict) or not _is_nonempty_str(g.get("title"), 220) or not safe_url(g.get("url", "")):
+            errors.append(f"games item[{i}] is invalid")
+        if not _is_optional_url(g.get("image_url", "")):
+            errors.append(f"games item[{i}].image_url is invalid")
+
+
+def _validate_media_hub_data(data, errors):
+    if not isinstance(data, dict):
+        errors.append("media_hub.data must be an object")
+        return
+    books = data.get("books")
+    movies = data.get("movies")
+    series = data.get("series")
+    poem = data.get("daily_poem")
+    if not isinstance(books, list) or not isinstance(movies, list) or not isinstance(series, list):
+        errors.append("media_hub collections must be lists")
+        return
+    if not books and not movies and not series and not poem:
+        errors.append("media_hub has no items")
+        return
+    for i, item in enumerate(books + movies + series):
+        if not isinstance(item, dict) or not _is_nonempty_str(item.get("title"), 220) or not safe_url(item.get("url", "")):
+            errors.append(f"media_hub item[{i}] is invalid")
+    if poem is not None:
+        if (not isinstance(poem, dict)
+                or not _is_nonempty_str(poem.get("title"), 220)
+                or not isinstance(poem.get("lines"), list)
+                or not poem["lines"]
+                or not safe_url(poem.get("source_url", ""))):
+            errors.append("media_hub.daily_poem is invalid")
+
+
+def _validate_markets_data(data, errors):
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        errors.append("markets.items must be a non-empty list")
+        return
+    for i, item in enumerate(data["items"]):
+        if (not isinstance(item, dict)
+                or not _is_nonempty_str(item.get("name"), 80)
+                or not _is_number(item.get("price"))
+                or not isinstance(item.get("history"), list)
+                or not item["history"]):
+            errors.append(f"markets.items[{i}] is invalid")
+
+
 _SECTION_VALIDATORS = {
     "weather": _validate_weather_data,
     "news": _validate_news_data,
@@ -289,6 +433,13 @@ _SECTION_VALIDATORS = {
     "calendar": _validate_calendar_data,
     "poetry": _validate_poetry_data,
     "fun": _validate_fun_data,
+    "youtube": _validate_youtube_data,
+    "telegram": _validate_telegram_data,
+    "dev_desk": _validate_dev_desk_data,
+    "jobs": _validate_jobs_data,
+    "games": _validate_games_data,
+    "media_hub": _validate_media_hub_data,
+    "markets": _validate_markets_data,
 }
 
 

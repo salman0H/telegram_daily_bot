@@ -1052,3 +1052,1861 @@
     gap: 0.5rem;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   Phase 4: 4-Room Dashboard Navigation, Telemetry Strip & Room Cards
+   ═══════════════════════════════════════════════════════════════ */
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.room-nav {
+  border-top: 1px solid var(--rule);
+  background: var(--bg-surface);
+}
+
+.room-nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.room-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.room-tab:hover {
+  color: var(--ink-primary);
+}
+
+.room-tab.active {
+  color: var(--ink-primary);
+}
+
+.room-tab.active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent-mark);
+  border-radius: 2px 2px 0 0;
+}
+
+.room-tab-short {
+  display: none;
+}
+
+/* Telemetry Pulse Strip */
+.telemetry-strip {
+  margin: 1.25rem 0 1.4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent-mark);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.telemetry-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.telemetry-clock-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.telemetry-time {
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.telemetry-date {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.telemetry-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.telemetry-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 82px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-alt);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.telemetry-metric:hover {
+  border-color: var(--accent-mark);
+  transform: translateY(-1px);
+}
+
+.telemetry-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.telemetry-lbl {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.telemetry-pill {
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+/* Rooms & Cards */
+.room-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.room-loading {
+  padding: 3.5rem 1rem;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.room-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.room-heading {
+  margin: 0.2rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-primary);
+}
+
+.sub-kicker {
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quick-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.quick-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.quick-link-pill:hover {
+  border-color: var(--accent-mark);
+  background: var(--bg-accent-soft);
+  color: var(--ink-primary);
+}
+
+.editorial-grid-3,
+.media-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.intel-card {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.16s ease;
+}
+
+.intel-card:hover {
+  border-color: var(--accent-mark);
+}
+
+.intel-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.intel-card-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.intel-card-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  unicode-bidi: plaintext;
+}
+
+.intel-card-title a:hover {
+  text-decoration: underline;
+}
+
+.intel-card-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  unicode-bidi: plaintext;
+}
+
+.intel-card-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  unicode-bidi: plaintext;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--rule);
+  font-size: 0.74rem;
+  color: var(--ink-primary);
+}
+
+.source-pill {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  background: var(--bg-surface-alt);
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+}
+
+.views-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.mini-tag {
+  font-size: 0.7rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-accent-soft);
+  color: var(--ink-primary);
+}
+
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.bookmark-btn:hover,
+.bookmark-btn.saved {
+  border-color: var(--accent-mark);
+  color: var(--accent-strong);
+  background: var(--bg-accent-soft);
+}
+
+/* HF Split & Compact Lists */
+.hf-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.compact-row-card {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hf-model-row:hover {
+  border-color: var(--accent-mark);
+}
+
+.hf-model-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* YouTube & Games Cards */
+.video-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-surface-alt);
+  overflow: hidden;
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-new-badge {
+  position: absolute;
+  top: 0.55rem;
+  inset-inline-start: 0.55rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.video-body {
+  padding: 0.85rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+/* Media Trio & Poem Feature */
+.media-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.media-mini-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mini-poster {
+  width: 44px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+}
+
+.poem-feature-card {
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent-mark);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.poem-feature-title {
+  margin: 0.45rem 0 0.85rem;
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.poem-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.5rem;
+}
+
+.poem-lines p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+/* Telegram Feed Cards */
+.tg-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+}
+
+.tg-post-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tg-open-link {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .editorial-grid-3,
+  .media-grid-3,
+  .media-trio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hf-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .editorial-grid-3,
+  .media-grid-3,
+  .media-trio-grid,
+  .poem-lines {
+    grid-template-columns: 1fr;
+  }
+  .room-tab-full {
+    display: none;
+  }
+  .room-tab-short {
+    display: inline;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v2 Polish: Full-Screen Bento Dashboard, 5-Theme Picker, Cinema Posters & Clean RTL
+   ═══════════════════════════════════════════════════════════════ */
+
+.brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.brand-sub {
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.clock-clean {
+  font-family: var(--font-fa);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Modern Pill Navigation (Cognify / Crextio inspired) */
+.room-nav {
+  padding: 0.55rem 0;
+  background: transparent;
+}
+
+.room-pill-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.room-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.room-tab-pill:hover {
+  color: var(--ink-primary);
+}
+
+.room-tab-pill.active {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+/* Theme Picker Popover */
+.theme-picker-panel {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.theme-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.theme-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.theme-palette-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+  text-align: start;
+  transition: border-color 0.15s ease;
+}
+
+.theme-palette-opt:hover,
+.theme-palette-opt.active {
+  border-color: var(--accent-mark);
+}
+
+.theme-swatch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.theme-palette-labels {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  flex: 1;
+}
+
+.theme-palette-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.theme-palette-en {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.theme-check {
+  color: var(--accent-mark);
+}
+
+/* Fix kicker spacing globally (addresses image-6.png) */
+.room-head-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+/* Full-Viewport Bento Dashboard (Row 1 + Row 2) */
+.bento-dashboard {
+  margin: 1.4rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.bento-row-top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.bento-row-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+.bento-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--accent-mark);
+  box-shadow: var(--shadow-hover);
+}
+
+.bento-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bento-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.bento-status-pill,
+.bento-live-pill {
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-accent-soft);
+  color: var(--ink-primary);
+}
+
+.bento-live-pill {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+}
+
+.bento-date-hero {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.bento-muted-line {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.bento-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.bento-kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.bento-kpi:not(.static):hover {
+  border-color: var(--accent-mark);
+  color: var(--ink-primary);
+}
+
+/* Weather Bento */
+.bento-weather-main {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.bento-temp {
+  font-size: 2.85rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-weather-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bento-weather-desc {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.bento-weather-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.bento-weather-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bento-forecast-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.bento-forecast-chip {
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.bento-forecast-chip strong {
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+/* Music Bento (Large Readable Album Cover) */
+.bento-music-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.bento-music-art {
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.bento-music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.bento-music-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.bento-music-artist {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.bento-action-link {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Featured Story Bento */
+.bento-hero-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 1.25rem;
+  padding: 1.15rem;
+  align-items: stretch;
+}
+
+.bento-hero-media {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  height: 290px;
+  max-height: 290px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+}
+
+.bento-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bento-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.bento-hero-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.bento-hero-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.bento-hero-summary {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+
+.bento-hero-footer {
+  margin-top: 0.35rem;
+}
+
+/* NASA Visible Spotlight Card */
+.bento-nasa-spotlight {
+  padding: 0;
+  overflow: hidden;
+  min-height: 265px;
+}
+
+.bento-nasa-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 265px;
+  display: block;
+}
+
+.bento-nasa-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 2.5rem 1.15rem 1rem;
+  background: linear-gradient(to top, rgba(10, 14, 22, 0.92), rgba(10, 14, 22, 0.45) 55%, transparent);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bento-nasa-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  opacity: 0.88;
+}
+
+.bento-nasa-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Text-only news cards without grey dead boxes */
+.story-item--text {
+  padding: 1.15rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent-mark);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Meme & Telegram full-image contain framing (no cropping!) */
+.meme-media-contain {
+  aspect-ratio: auto;
+  min-height: 220px;
+  max-height: 360px;
+  background: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.safe-img-contain,
+.tg-thumb-contain {
+  width: 100%;
+  height: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.tg-media-frame {
+  width: 100%;
+  max-height: 240px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--rule);
+  background: var(--bg-canvas);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Segmented Language Toggle (YouTube Persian vs Foreign) */
+.segmented-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.seg-btn.active {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+}
+
+/* Cinema-Style Large Poster Showcase (Movies, Series, Books) */
+.cinema-hero {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.75rem;
+  align-items: center;
+}
+
+.cinema-hero-poster {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cinema-hero-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cinema-hero-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.cinema-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  max-width: 65ch;
+}
+
+.poster-group {
+  margin-bottom: 1.85rem;
+}
+
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.poster-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.18s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-4px);
+}
+
+.poster-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+  box-shadow: var(--shadow-card);
+}
+
+.poster-rating {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.15rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(15, 20, 30, 0.82);
+  color: #FCE08B;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.poster-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.poster-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poster-sub {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1080px) {
+  .bento-row-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento-row-bottom {
+    grid-template-columns: 1fr;
+  }
+  .poster-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .bento-row-top,
+  .bento-hero-story,
+  .cinema-hero {
+    grid-template-columns: 1fr;
+  }
+  .poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cinema-hero-poster {
+    max-width: 220px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v3 Polish: Full-Width 6-Room Nav, 4-Card Zero-Hole Bento,
+   Spotlight Slider & Music Horizontal Slider
+   ═══════════════════════════════════════════════════════════════ */
+
+.top-nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 0.75rem 0;
+  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.room-nav-full {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.room-pill-track-full {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.room-pill-track-full .room-tab-pill {
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+}
+
+.nav-quick-utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* 4-Card Symmetric Top Bento Row (4 -> 2x2 -> 1x4: ZERO empty holes!) */
+.bento-row-quad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.command-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.command-clock-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.command-clock {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.command-freshness {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.command-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* Spotlight Slider Controls & Dots */
+.slider-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bento-hero-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 99px;
+  background: var(--rule);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.slider-dot.active {
+  width: 24px;
+  background: var(--accent-mark);
+}
+
+/* Horizontal Music Releases Slider in MediaRoom */
+.music-slider-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.65rem;
+  scrollbar-width: thin;
+}
+
+.music-slide-card {
+  flex: 0 0 185px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.music-slide-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-mark);
+}
+
+.music-slide-art {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--bg-surface-alt);
+}
+
+.music-slide-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-slide-artist {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news-text-card {
+  border-top: 3px solid var(--accent-mark);
+}
+
+@media (max-width: 1120px) {
+  .bento-row-quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .room-pill-track-full .room-tab-full {
+    display: none;
+  }
+  .room-pill-track-full .room-tab-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-row-quad {
+    grid-template-columns: 1fr;
+  }
+  .room-nav-full {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .room-pill-track-full {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: var(--radius-md);
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v4 Final Polish: Apple/iOS Liquid Glass Bottom Dock,
+   Illustrated SafeImage Templates, Literary Poetry Diwan & Generous Text Spacing
+   ═══════════════════════════════════════════════════════════════ */
+
+.page-shell--docked {
+  padding-top: 1.5rem;
+  padding-bottom: 6.8rem;
+}
+
+.room-stack {
+  padding-top: 0.4rem;
+}
+
+.room-section-head {
+  padding-inline: 0.25rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.9rem;
+}
+
+.kicker-tag {
+  padding: 0.26rem 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+/* Apple / iOS Liquid Glass Floating Bottom Dock */
+.ios-dock-wrap {
+  position: fixed;
+  bottom: 18px;
+  inset-inline: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+
+.ios-glass-dock {
+  pointer-events: auto;
+  width: min(var(--container-max), 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-surface) 74%, transparent);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 15%, transparent);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent);
+}
+
+.ios-dock-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.ios-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.56rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.ios-dock-btn:hover {
+  background: color-mix(in srgb, var(--ink-primary) 8%, transparent);
+  color: var(--ink-primary);
+}
+
+.ios-dock-btn.active {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+.ios-dock-utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--ink-primary) 14%, transparent);
+  flex-shrink: 0;
+}
+
+/* Illustrated Category-Aware SafeImage Fallback Templates */
+.img-template {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--bg-surface-alt) 0%, var(--bg-accent-soft) 100%);
+  color: var(--ink-primary);
+  padding: 1rem;
+  text-align: center;
+}
+
+.img-template-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.img-template-badge {
+  position: relative;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.img-template-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+}
+
+/* Literary Diwan Persian Poetry Card */
+.poem-manuscript {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--accent-mark);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.poem-manuscript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.poem-manuscript-title-block {
+  text-align: center;
+  margin-bottom: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.poem-manuscript-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.poem-manuscript-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.poem-ornament {
+  font-size: 0.8rem;
+  color: var(--accent-mark);
+  letter-spacing: 0.15em;
+  margin-top: 0.25rem;
+}
+
+.poem-couplets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.poem-couplet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed color-mix(in srgb, var(--rule) 75%, transparent);
+}
+
+.poem-couplet-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.poem-hemistich {
+  font-size: 1.02rem;
+  line-height: 2.15;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.poem-dot {
+  font-size: 0.7rem;
+  color: var(--accent-mark);
+  opacity: 0.75;
+}
+
+@media (max-width: 1120px) {
+  .ios-dock-btn .room-tab-full {
+    display: none;
+  }
+  .ios-dock-btn .room-tab-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 720px) {
+  .ios-dock-wrap {
+    bottom: 10px;
+  }
+  .ios-glass-dock {
+    border-radius: 22px;
+    padding: 0.35rem;
+    flex-direction: column;
+  }
+  .ios-dock-tabs {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ios-dock-utils {
+    border-inline-start: none;
+    padding-inline-start: 0;
+  }
+  .poem-couplet-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .poem-dot {
+    display: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v5 Glassmorphic Cards, Independent Learning Grid Heights & Scroll-to-Top FAB
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Prevent sibling card stretching when expanding a knowledge note */
+.learning-grid {
+  align-items: start;
+}
+
+/* Unified Liquid Glass surface across cards (matching the iOS bottom dock) */
+.bento-card,
+.intel-card,
+.video-card,
+.insight-block,
+.vocab-card,
+.compact-row-card,
+.cinema-hero,
+.music-slide-card,
+.poem-manuscript {
+  background: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid color-mix(in srgb, var(--ink-primary) 13%, transparent);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent);
+}
+
+/* Dock-integrated Scroll-to-Top button (zero card overlap!) */
+.ios-dock-top-btn {
+  border-radius: 999px;
+}
+
+.ios-dock-top-btn:hover {
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  border-color: var(--accent-mark);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   Mini SVG Sparkline Charts & Iran Markets 4-Card Strip
+   ═══════════════════════════════════════════════════════════════ */
+
+.mini-chart-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mini-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mini-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.markets-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.market-card {
+  gap: 0.55rem;
+}
+
+.market-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.market-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-surface-alt);
+  color: var(--ink-muted);
+}
+
+.market-delta.up {
+  background: rgba(74, 222, 128, 0.16);
+  color: #22C55E;
+}
+
+.market-delta.down {
+  background: rgba(248, 113, 113, 0.16);
+  color: #EF4444;
+}
+
+.market-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.market-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.market-unit {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.market-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  padding-top: 0.2rem;
+  border-top: 1px dashed var(--rule);
+}
+
+@media (max-width: 1024px) {
+  .markets-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .markets-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

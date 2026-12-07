@@ -260,6 +260,7 @@ class ReportStoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report_store.load_report(path)
 
+    @patch.object(config, "COMPACT_DIGEST", False)
     @patch.object(config, "TELEGRAM_BOT_TOKEN", "")
     @patch("src.main.build_report")
     @patch("src.main.telegram_sender.send_illustrated_message")

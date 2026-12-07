@@ -72,6 +72,7 @@ class RecipientFailureTests(unittest.TestCase):
         self.assertEqual(post.call_count, 1)
         self.assertEqual(post.call_args.args[0], "sendPhoto")
 
+    @patch.object(config, "COMPACT_DIGEST", False)
     @patch.object(config, "BOT_ENABLED", True)
     @patch.object(config, "TELEGRAM_BOT_TOKEN", "test")
     @patch.object(config, "TELEGRAM_USER_ID", "42")

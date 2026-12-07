@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "candidate": {
+    "name": "Seyed Salman Hashemi",
+    "headline": "Frontend Developer | React & TypeScript",
+    "location": "Mashhad, Iran",
+    "preferred_locations": [
+      "Mashhad",
+      "مشهد",
+      "Remote",
+      "دورکاری",
+      "Tehran",
+      "تهران"
+    ],
+    "seniority": [
+      "Junior",
+      "Mid-Level",
+      "جونیور",
+      "میدلول"
+    ],
+    "education": "B.Sc. Computer Engineering, University of Birjand (2022–2026)"
+  },
+  "target_roles": [
+    "Frontend Developer",
+    "React Developer",
+    "TypeScript Developer",
+    "Next.js Developer",
+    "UI Engineer",
+    "Junior AI / Python Automation Engineer",
+    "برنامه‌نویس فرانت‌اند",
+    "توسعه‌دهنده ری‌اکت"
+  ],
+  "core_skills": [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Next.js",
+    "Tailwind CSS",
+    "Vite",
+    "Astro",
+    "TanStack Query",
+    "Zustand",
+    "React Router",
+    "React Hook Form",
+    "Zod",
+    "AG Grid",
+    "React Flow",
+    "REST API",
+    "HTML",
+    "CSS"
+  ],
+  "secondary_skills": [
+    "Python",
+    "PyTorch",
+    "Hugging Face",
+    "scikit-learn",
+    "pandas",
+    "Streamlit",
+    "LLM",
+    "NLP",
+    "Git",
+    "GitHub Actions",
+    "Linux"
+  ],
+  "scoring": {
+    "must_match_any": [
+      "react",
+      "frontend",
+      "front-end",
+      "typescript",
+      "next.js",
+      "nextjs",
+      "فرانت",
+      "ری‌اکت",
+      "ری اکت",
+      "تایپ‌اسکریپت"
+    ],
+    "bonus_keywords": [
+      "mashhad",
+      "مشهد",
+      "remote",
+      "دورکاری",
+      "tailwind",
+      "tanstack",
+      "zustand",
+      "vite",
+      "astro",
+      "zod",
+      "python",
+      "ai",
+      "llm",
+      "هوش مصنوعی"
+    ],
+    "exclude_keywords": [
+      "php",
+      "wordpress",
+      "وردپرس",
+      "laravel",
+      "angular only",
+      "vue only",
+      "flutter",
+      "android",
+      "ios",
+      "swift",
+      "kotlin",
+      "c#",
+      ".net",
+      "java spring",
+      "senior 7+",
+      "principal",
+      "staff engineer"
+    ]
+  },
+  "job_boards": [
+    {
+      "id": "jobinja_react_mashhad",
+      "name": "Jobinja — React / Frontend (Mashhad & Remote)",
+      "provider": "jobinja",
+      "mode": "scrape_html",
+      "url": "https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B0%5D=react",
+      "enabled": true
+    },
+    {
+      "id": "jobinja_frontend",
+      "name": "Jobinja — Frontend Developer",
+      "provider": "jobinja",
+      "mode": "scrape_html",
+      "url": "https://jobinja.ir/jobs?filters%5Bkeywords%5D%5B0%5D=frontend",
+      "enabled": true
+    },
+    {
+      "id": "jobvision_frontend",
+      "name": "JobVision — React & TypeScript (Direct Search)",
+      "provider": "jobvision",
+      "mode": "search_link",
+      "url": "https://jobvision.ir/jobs?keyword=react",
+      "enabled": true
+    },
+    {
+      "id": "linkedin_frontend_iran",
+      "name": "LinkedIn — React / Frontend (Iran & Remote)",
+      "provider": "linkedin",
+      "mode": "search_link",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=React%20TypeScript%20Frontend&location=Iran&f_TPR=r604800",
+      "enabled": true
+    },
+    {
+      "id": "linkedin_frontend_remote",
+      "name": "LinkedIn — React / TypeScript (Worldwide Remote)",
+      "provider": "linkedin",
+      "mode": "search_link",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=React%20TypeScript%20Frontend&f_WT=2&f_TPR=r604800",
+      "enabled": true
+    }
+  ]
+}

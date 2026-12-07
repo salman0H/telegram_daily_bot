@@ -131,6 +131,58 @@ def _sample_raw_snapshot():
                 "fact": {"id": "f1", "text": "Honey never spoils.", "source": "djtech.net", "source_url": "", "permalink": ""},
                 "jokes": [{"id": "j1", "type": "single", "category": "Programming", "text": "Why dark mode?", "setup": "", "delivery": "", "source": "JokeAPI"}],
             },
+            "youtube": {
+                "channels_checked": 37,
+                "new_today_count": 1,
+                "categories": ["tech_ai"],
+                "items": [{
+                    "id": "vid123", "title": "React 19", "description": "Deep dive",
+                    "url": "https://www.youtube.com/watch?v=vid123",
+                    "thumbnail_url": "https://i.ytimg.com/vi/vid123/hqdefault.jpg",
+                    "channel_name": "Fireship", "channel_handle": "@Fireship",
+                    "category": "tech_ai", "published_at": NOW.isoformat(),
+                    "is_new_today": True, "views": 1000,
+                }],
+            },
+            "telegram": {
+                "channels_checked": 18,
+                "categories": ["dev"],
+                "items": [{
+                    "id": "jadivarlog-1", "username": "jadivarlog", "channel_name": "جادی",
+                    "category": "dev", "title": "لینوکس", "text": "انتشار نسخه جدید کرنل لینوکس با بهبودهای شبکه و امنیت",
+                    "url": "https://t.me/jadivarlog/1", "image_url": "", "views": "5K", "published_at": NOW.isoformat(),
+                }],
+            },
+            "dev_desk": {
+                "github_repos": [{"name": "ui", "full_name": "org/ui", "description": "Fast UI", "url": "https://github.com/org/ui", "stars": 500, "language": "TypeScript", "topics": ["react"], "created_at": NOW.isoformat()}],
+                "hf_models": [{"id": "org/m1", "pipeline_tag": "text-generation", "likes": 50, "downloads": 1000, "url": "https://huggingface.co/org/m1"}],
+                "hf_papers": [{"id": "2612.1", "title": "Fast LLM", "summary": "Short", "upvotes": 20, "published_at": NOW.isoformat(), "url": "https://huggingface.co/papers/2612.1"}],
+            },
+            "jobs": {
+                "candidate_headline": "Frontend Developer | React & TypeScript",
+                "preferred_locations": ["Mashhad"],
+                "jobs": [{"title": "React Dev", "company": "Acme", "location": "مشهد", "summary": "React", "url": "https://jobinja.ir/companies/acme/jobs/1", "source": "Jobinja", "match_score": 85, "matched_skills": ["React"]}],
+                "search_links": [{"id": "linkedin", "name": "LinkedIn", "provider": "linkedin", "url": "https://www.linkedin.com/jobs/search/?keywords=React"}],
+            },
+            "games": {
+                "epic_free": [{"title": "Space Quest", "description": "Free", "platform": "Epic", "status": "free_now", "worth": "Free", "image_url": "", "url": "https://store.epicgames.com/en-US/p/space"}],
+                "giveaways": [],
+            },
+            "media_hub": {
+                "books": [{"title": "Dune", "author": "Frank Herbert", "year": 1965, "cover_url": "", "url": "https://openlibrary.org/works/OL1W", "source": "Open Library"}],
+                "movies": [],
+                "series": [],
+                "daily_poem": {"poet": "سعدی", "title": "سعدی » غزل ۱", "lines": ["اول دفتر به نام ایزد دانا"], "source": "گنجور", "source_url": "https://ganjoor.net/saadi/divan/ghazals/sh1"},
+            },
+            "markets": {
+                "source": "TGJU",
+                "items": [{
+                    "id": "usd", "name": "دلار آزاد", "unit": "تومان", "price": 292500,
+                    "change_pct": -0.51, "direction": "down", "updated_jalali": "1405/09/15",
+                    "history": [{"date": "1405/09/14", "value": 294000}, {"date": "1405/09/15", "value": 292500}],
+                    "source": "TGJU",
+                }],
+            },
         },
     }
 
@@ -165,7 +217,7 @@ class WebPipelineTests(unittest.TestCase):
              patch("src.web_pipeline.enricher._call_groq_web", side_effect=[news_ai, extras_ai]):
             out_dir = Path(tmpdir) / "data"
             summary = export_web_data(_sample_raw_snapshot(), out_dir, now=NOW)
-            self.assertEqual(len(summary["valid_sections"]), 11)
+            self.assertEqual(len(summary["valid_sections"]), 18)
             self.assertEqual(summary["fallback_sections"], [])
             self.assertEqual(summary["missing_sections"], [])
 

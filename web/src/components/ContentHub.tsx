@@ -129,9 +129,10 @@ export function ContentHub({ data, profile, activeCategory, searchQuery, onReset
           <div className="news-grid">
             {filteredNews.map((item) => {
               const isOpen = !!expandedIds[item.id];
+              const hasImg = Boolean(item.image?.url);
               return (
-                <article key={item.id} className="story-item">
-                  {item.image?.url && (
+                <article key={item.id} className={`story-item ${hasImg ? '' : 'story-item--text'}`}>
+                  {hasImg && item.image?.url && (
                     <div className="story-media">
                       <SafeImage
                         url={item.image.url}
@@ -145,8 +146,8 @@ export function ContentHub({ data, profile, activeCategory, searchQuery, onReset
                     <span className="kicker-tag">{item.category}</span>
                     {item._matched.length > 0 && <span>• {item._matched[0]}</span>}
                   </div>
-                  <h3 className="story-title">{item.title}</h3>
-                  <p className="story-summary">{item.summary}</p>
+                  <h3 className="story-title" dir="auto">{item.title}</h3>
+                  <p className="story-summary" dir="auto">{item.summary}</p>
 
                   {item.key_points.length > 0 && (
                     <>
@@ -513,16 +514,15 @@ export function ContentHub({ data, profile, activeCategory, searchQuery, onReset
         <section id="section-fun" className="hub-section">
           <div className="section-header">
             <h2 className="section-title">زنگ تفریح</h2>
-            <span className="section-meta">میانبر مخفی: کلید M روی کیبورد</span>
           </div>
 
           <div className="fun-grid">
             {data.fun.data.memes.map((m) => (
               <article key={m.id} className="meme-card">
-                <div className="meme-media">
-                  <SafeImage url={m.image_url} alt={m.title} source={m.source} />
+                <div className="meme-media meme-media-contain">
+                  <SafeImage url={m.image_url} alt={m.title} source={m.source} className="safe-img-contain" />
                 </div>
-                <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <div style={{ padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div className="ltr" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
                     {m.title}
                   </div>
@@ -539,15 +539,15 @@ export function ContentHub({ data, profile, activeCategory, searchQuery, onReset
             ))}
             {data.fun.data.xkcd && (
               <article className="meme-card">
-                <div className="meme-media">
-                  <SafeImage url={data.fun.data.xkcd.image_url} alt={data.fun.data.xkcd.title} source="xkcd" />
+                <div className="meme-media meme-media-contain">
+                  <SafeImage url={data.fun.data.xkcd.image_url} alt={data.fun.data.xkcd.title} source="xkcd" className="safe-img-contain" />
                 </div>
-                <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <div style={{ padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div className="ltr" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
                     XKCD #{data.fun.data.xkcd.num} · {data.fun.data.xkcd.title}
                   </div>
                   {(data.fun.data.xkcd.alt_fa || data.fun.data.xkcd.alt) && (
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
+                    <p dir="auto" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-secondary)' }}>
                       {data.fun.data.xkcd.alt_fa || data.fun.data.xkcd.alt}
                     </p>
                   )}

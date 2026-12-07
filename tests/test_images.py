@@ -153,6 +153,7 @@ class ReportImageTests(unittest.TestCase):
     def setUp(self):
         self.stack = contextlib.ExitStack()
         self.addCleanup(self.stack.close)
+        self.stack.enter_context(patch.object(config, "COMPACT_DIGEST", False))
         self.stack.enter_context(patch("src.main.nasa.get_card", return_value=None))
         self.stack.enter_context(patch("src.main.fun.get_telegram_card", return_value=None))
         self.stack.enter_context(patch("src.main.hacker_news.get_stories", return_value=[]))

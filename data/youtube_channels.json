@@ -1,0 +1,6799 @@
+{
+  "version": 1,
+  "description": "User-editable YouTube channel database. Toggle 'enabled' to true/false to include channels in the daily digest. Resolved 'channel_id' values use YouTube's free Atom RSS feed with zero API key.",
+  "categories": {
+    "tech_ai": "برنامه‌نویسی، لینوکس و هوش مصنوعی",
+    "tech_reviews": "تکنولوژی و بررسی گجت",
+    "podcasts_culture": "پادکست، علم، تاریخ و فرهنگ",
+    "sports": "ورزش و کاراته",
+    "cinema_gaming": "سینما، سریال و بازی",
+    "books_learning": "کتاب و یادگیری زبان",
+    "music": "موسیقی",
+    "general": "عمومی و سرگرمی"
+  },
+  "channels": [
+    {
+      "handle": "@Fireship",
+      "name": "Fireship",
+      "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@TraversyMedia",
+      "name": "TraversyMedia",
+      "channel_id": "UC29ju8bIPH5as8OGnQzwJyA",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@NeetCodeIO",
+      "name": "NeetCodeIO",
+      "channel_id": "UCevUmOfLTUX9MNGJQKsPdIA",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@JadiMirmirani",
+      "name": "JadiMirmirani",
+      "channel_id": "UCgKePkWtPuF36bJy0n2cEMQ",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@geekingjadi",
+      "name": "geekingjadi",
+      "channel_id": "UCttMga1SHNmuljiqOSfWlhQ",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@Tabaghe16",
+      "name": "Tabaghe16",
+      "channel_id": "UCkQHRufVtt7tchYqo5_mwww",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@Pytopia",
+      "name": "Pytopia",
+      "channel_id": "UC3fECFdck7LzyIp4AUT3Oeg",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@SharifiZarchi",
+      "name": "SharifiZarchi",
+      "channel_id": "UC4sf8lUvn84BtdF8Frn4IIA",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@3blue1brown",
+      "name": "3blue1brown",
+      "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@TheLinuxEXP",
+      "name": "TheLinuxEXP",
+      "channel_id": "UC5UAwBUum7CPN5buc-_N1Fw",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@LearnLinuxTV",
+      "name": "LearnLinuxTV",
+      "channel_id": "UCxQKHvKbmSzGMvUrVtJYnUA",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@NetworkChuck",
+      "name": "NetworkChuck",
+      "channel_id": "UC9x0AN7BWHpCDHSm9NiJFJQ",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@HardwareHaven",
+      "name": "HardwareHaven",
+      "channel_id": "UCgdTVe88YVSrOZ9qKumhULQ",
+      "category": "tech_ai",
+      "enabled": true
+    },
+    {
+      "handle": "@mkbhd",
+      "name": "mkbhd",
+      "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+      "category": "tech_reviews",
+      "enabled": true
+    },
+    {
+      "handle": "@Mrwhosetheboss",
+      "name": "Mrwhosetheboss",
+      "channel_id": "UCMiJRAwDNSNzuYeN2uWa0pA",
+      "category": "tech_reviews",
+      "enabled": true
+    },
+    {
+      "handle": "@DigiatoOfficial",
+      "name": "DigiatoOfficial",
+      "channel_id": "UCCiqMGlSWHNmFZDJA4Thc1Q",
+      "category": "tech_reviews",
+      "enabled": true
+    },
+    {
+      "handle": "@ZoomitTV",
+      "name": "ZoomitTV",
+      "channel_id": "UCJNb9g5cwEzDV6syWZ0eK9Q",
+      "category": "tech_reviews",
+      "enabled": true
+    },
+    {
+      "handle": "@MoboNewsChannel",
+      "name": "MoboNewsChannel",
+      "channel_id": "UCal5H0vgmsKcwMKiUflVpEw",
+      "category": "tech_reviews",
+      "enabled": true
+    },
+    {
+      "handle": "@BplusPodcast",
+      "name": "BplusPodcast",
+      "channel_id": "UChWB95_-n9rUc3H9srsn9bQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@Adamizadpodcast",
+      "name": "Adamizadpodcast",
+      "channel_id": "UC0Cy7MhiYv0M0ygBTs-9jIQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@MojtabaShakoori",
+      "name": "MojtabaShakoori",
+      "channel_id": "UCDFQwxd5HtjIS9IS7sLw3hw",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@movarekhpodcast",
+      "name": "movarekhpodcast",
+      "channel_id": "UC36Lu8eWcnhmhfYrbMdQHNQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@eranshahr_project",
+      "name": "eranshahr_project",
+      "channel_id": "UCjhj65wFT2hbeMnscDDjmlQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@StarTalk",
+      "name": "StarTalk",
+      "channel_id": "UCqoAEDirJPjEUFcF2FklnBA",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@hubermanlab",
+      "name": "hubermanlab",
+      "channel_id": "UC2D2CMWXMOVWx7giW1n3LIg",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@Biophilia2023",
+      "name": "Biophilia2023",
+      "channel_id": "UCXQw_sc1YPeVZUEmT-MZUzQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@LocomotivePodcast",
+      "name": "LocomotivePodcast",
+      "channel_id": "UCvVCIAL8ICdW12ugA7E5_2w",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@LocoTeamStudio",
+      "name": "LocoTeamStudio",
+      "channel_id": "UCpCvUJqjQ4YVYotTiG0xikQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@cherrycommentary",
+      "name": "cherrycommentary",
+      "channel_id": "UCJ9Cu6BRd6R5HJQLIkfRxPQ",
+      "category": "podcasts_culture",
+      "enabled": true
+    },
+    {
+      "handle": "@KarateCombat",
+      "name": "KarateCombat",
+      "channel_id": "UCrx0XRJeIhstGD8H60kLYYA",
+      "category": "sports",
+      "enabled": true
+    },
+    {
+      "handle": "@KARATEbyJesse",
+      "name": "KARATEbyJesse",
+      "channel_id": "UCRIeMHsEdzA9RroG19kXdYg",
+      "category": "sports",
+      "enabled": true
+    },
+    {
+      "handle": "@WKFKarateWorldChamps",
+      "name": "WKFKarateWorldChamps",
+      "channel_id": "UCbcNH3k6L3wG9VWD5t05M1g",
+      "category": "sports",
+      "enabled": true
+    },
+    {
+      "handle": "@NBA",
+      "name": "NBA",
+      "channel_id": "UCWJ2lWNubArHWmf3FIHbfcQ",
+      "category": "sports",
+      "enabled": true
+    },
+    {
+      "handle": "@Filmbaz",
+      "name": "Filmbaz",
+      "channel_id": "UC-nMGguUrzd6pYfZ37zQgPw",
+      "category": "cinema_gaming",
+      "enabled": true
+    },
+    {
+      "handle": "@Baziya",
+      "name": "Baziya",
+      "channel_id": "UC8LVufbnNQkU20_fyycIL7A",
+      "category": "cinema_gaming",
+      "enabled": true
+    },
+    {
+      "handle": "@ketabbaz",
+      "name": "ketabbaz",
+      "channel_id": "UC5HP2dpYw4Lbaxpc6bJ1jMQ",
+      "category": "books_learning",
+      "enabled": true
+    },
+    {
+      "handle": "@Saman_English",
+      "name": "Saman_English",
+      "channel_id": "UC2tRg5zI16vkj0LLv_KU3Mg",
+      "category": "books_learning",
+      "enabled": true
+    },
+    {
+      "handle": "@MohammadAliAnsari",
+      "name": "MohammadAliAnsari",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Matarzak",
+      "name": "Matarzak",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Masooli",
+      "name": "Masooli",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Dialogeirann",
+      "name": "Dialogeirann",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@mrpopee1",
+      "name": "mrpopee1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thecabare",
+      "name": "thecabare",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Fobia22",
+      "name": "Fobia22",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bynightandfog",
+      "name": "bynightandfog",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Vinyvidz",
+      "name": "Vinyvidz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ErfanPaydar",
+      "name": "ErfanPaydar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SirNarutoLive",
+      "name": "SirNarutoLive",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@afshartik",
+      "name": "afshartik",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rezious1",
+      "name": "rezious1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MehradHidden1",
+      "name": "MehradHidden1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PapaZak",
+      "name": "PapaZak",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RezaGen1us",
+      "name": "RezaGen1us",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@maryamsadeghi-ai",
+      "name": "maryamsadeghi-ai",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@WifeysCloset",
+      "name": "WifeysCloset",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@maslak021",
+      "name": "maslak021",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Iran_Havashi",
+      "name": "Iran_Havashi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SharheComics",
+      "name": "SharheComics",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@emJavadi",
+      "name": "emJavadi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Psychofofo",
+      "name": "Psychofofo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PashaMajlesi",
+      "name": "PashaMajlesi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@eliva_fun",
+      "name": "eliva_fun",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ehsanmansoori",
+      "name": "ehsanmansoori",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Big-Shaggy1",
+      "name": "Big-Shaggy1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@pallettmusic",
+      "name": "pallettmusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@mehdijahaan",
+      "name": "mehdijahaan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@shiro_ai_jp",
+      "name": "shiro_ai_jp",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@akamersad",
+      "name": "akamersad",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AminEllenor",
+      "name": "AminEllenor",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@marvel",
+      "name": "marvel",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Sahelshowtime",
+      "name": "Sahelshowtime",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@zareisajad98",
+      "name": "zareisajad98",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Mathlovershadi",
+      "name": "Mathlovershadi",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Tokyo_Sims_yt",
+      "name": "Tokyo_Sims_yt",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ahooraniazi",
+      "name": "ahooraniazi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mahtabnbv",
+      "name": "mahtabnbv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@whoisalastair",
+      "name": "whoisalastair",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@sirvan_khosravi",
+      "name": "sirvan_khosravi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Littleblackfishstudio",
+      "name": "Littleblackfishstudio",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BiJavab",
+      "name": "BiJavab",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@khelghatmag",
+      "name": "khelghatmag",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@radiojavan",
+      "name": "radiojavan",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ParastooAhmadii",
+      "name": "ParastooAhmadii",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PooriaPutak",
+      "name": "PooriaPutak",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@60minutes",
+      "name": "60minutes",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Yellow-nn1zq",
+      "name": "Yellow-nn1zq",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@60MinutesAU",
+      "name": "60MinutesAU",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@fern-tv",
+      "name": "fern-tv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JeffNippard",
+      "name": "JeffNippard",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@pesarehajy",
+      "name": "pesarehajy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Fatemeazhir",
+      "name": "Fatemeazhir",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rezaayeene",
+      "name": "rezaayeene",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Digiatopro",
+      "name": "Digiatopro",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@mobzina",
+      "name": "mobzina",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KhashayarTalks",
+      "name": "KhashayarTalks",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@assala",
+      "name": "assala",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Netflix",
+      "name": "Netflix",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@VigilandTeam",
+      "name": "VigilandTeam",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@IMAYBEAKIDBUTATLEASTICANSEE",
+      "name": "IMAYBEAKIDBUTATLEASTICANSEE",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@amirhoseynghiasi",
+      "name": "amirhoseynghiasi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TunnelZaman",
+      "name": "TunnelZaman",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ufc",
+      "name": "ufc",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@Apple",
+      "name": "Apple",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AdMiRaLTideBringer",
+      "name": "AdMiRaLTideBringer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BenyaminBE",
+      "name": "BenyaminBE",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@biocastpodcast",
+      "name": "biocastpodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@bellaisaband",
+      "name": "bellaisaband",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@distortion_podcast",
+      "name": "distortion_podcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@Hiphopologist",
+      "name": "Hiphopologist",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@MEMENTOSTUDIOS",
+      "name": "MEMENTOSTUDIOS",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@animotionartz",
+      "name": "animotionartz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HeyHistorically",
+      "name": "HeyHistorically",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@omidlennon",
+      "name": "omidlennon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@stanfordonline",
+      "name": "stanfordonline",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@noiraeris",
+      "name": "noiraeris",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RossIELTSAcademy",
+      "name": "RossIELTSAcademy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@aradseyedin",
+      "name": "aradseyedin",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ComedyCentral",
+      "name": "ComedyCentral",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SullyoneHush",
+      "name": "SullyoneHush",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC4KS5cH9OLSXnUclbK_r46g",
+      "name": "UC4KS5cH9OLSXnUclbK_r46g",
+      "channel_id": "UC4KS5cH9OLSXnUclbK_r46g",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC-9-kyTW8ZkZNDHQJ6FgpwQ",
+      "name": "UC-9-kyTW8ZkZNDHQJ6FgpwQ",
+      "channel_id": "UC-9-kyTW8ZkZNDHQJ6FgpwQ",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC4R8DWoMoI7CAwX8_LjQHig",
+      "name": "UC4R8DWoMoI7CAwX8_LjQHig",
+      "channel_id": "UC4R8DWoMoI7CAwX8_LjQHig",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@farnoodseyedii",
+      "name": "farnoodseyedii",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCMYDSwqyReZfVUPM_Bx44JA",
+      "name": "UCMYDSwqyReZfVUPM_Bx44JA",
+      "channel_id": "UCMYDSwqyReZfVUPM_Bx44JA",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCaLUUekKXfik0NA_KlDN9dw",
+      "name": "UCaLUUekKXfik0NA_KlDN9dw",
+      "channel_id": "UCaLUUekKXfik0NA_KlDN9dw",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Ben_Ben_be",
+      "name": "Ben_Ben_be",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ericforfang8055",
+      "name": "ericforfang8055",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GorbzRadio",
+      "name": "GorbzRadio",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@Sina_Safaei",
+      "name": "Sina_Safaei",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheRezaMemar",
+      "name": "TheRezaMemar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ZirHokm",
+      "name": "ZirHokm",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Penguinmusicchannel",
+      "name": "Penguinmusicchannel",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@noghtekur",
+      "name": "noghtekur",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TubeTV-v4x",
+      "name": "TubeTV-v4x",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SystemEye",
+      "name": "SystemEye",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@alirexza",
+      "name": "alirexza",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jenniferkings02",
+      "name": "jenniferkings02",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HowItShouldHaveEnded",
+      "name": "HowItShouldHaveEnded",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@inemuifj",
+      "name": "inemuifj",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC8jilbu-zFcknaZ5ah3C8NA",
+      "name": "UC8jilbu-zFcknaZ5ah3C8NA",
+      "channel_id": "UC8jilbu-zFcknaZ5ah3C8NA",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SAMIT-Tech",
+      "name": "SAMIT-Tech",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@ElectroBOOM",
+      "name": "ElectroBOOM",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Amoo_Shahrooz",
+      "name": "Amoo_Shahrooz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCHCyX77xqN9OVjLzMpAZvXw",
+      "name": "UCHCyX77xqN9OVjLzMpAZvXw",
+      "channel_id": "UCHCyX77xqN9OVjLzMpAZvXw",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@9NewsAUS",
+      "name": "9NewsAUS",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BalareaSaint",
+      "name": "BalareaSaint",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Ahrome-tf3em",
+      "name": "Ahrome-tf3em",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheJapaneseTown-jt6fy",
+      "name": "TheJapaneseTown-jt6fy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Indently",
+      "name": "Indently",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Maktoobmedia",
+      "name": "Maktoobmedia",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Omidejavidan",
+      "name": "Omidejavidan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Zolven-y3m",
+      "name": "Zolven-y3m",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ThePowerOfYou",
+      "name": "ThePowerOfYou",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TOHOanimation",
+      "name": "TOHOanimation",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@BestPersianMusicChannel",
+      "name": "BestPersianMusicChannel",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@triplej",
+      "name": "triplej",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCo7TRj3cS-f_1D9ZDmuTsjw",
+      "name": "UCo7TRj3cS-f_1D9ZDmuTsjw",
+      "channel_id": "UCo7TRj3cS-f_1D9ZDmuTsjw",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Bodymind._",
+      "name": "Bodymind._",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MrBean",
+      "name": "MrBean",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheArtOfDialogue",
+      "name": "TheArtOfDialogue",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@sunnivassongs",
+      "name": "sunnivassongs",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Alexcom971",
+      "name": "Alexcom971",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCNWoZETI_wY_jT_TFuGHo6w",
+      "name": "UCNWoZETI_wY_jT_TFuGHo6w",
+      "channel_id": "UCNWoZETI_wY_jT_TFuGHo6w",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NetflixJP",
+      "name": "NetflixJP",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@vibemusic",
+      "name": "vibemusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@crunchyroll",
+      "name": "crunchyroll",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@UCOFrldzxeKGG8fTpN5_d75Q",
+      "name": "UCOFrldzxeKGG8fTpN5_d75Q",
+      "channel_id": "UCOFrldzxeKGG8fTpN5_d75Q",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@WagnersTechTalk",
+      "name": "WagnersTechTalk",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@anikihistory",
+      "name": "anikihistory",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@YoungPilgrimMusic",
+      "name": "YoungPilgrimMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Farshad4Life",
+      "name": "Farshad4Life",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PrimeVideo",
+      "name": "PrimeVideo",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@ToastyBros",
+      "name": "ToastyBros",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@televikacom",
+      "name": "televikacom",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CafeMediaCH",
+      "name": "CafeMediaCH",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SaturdayNightLive",
+      "name": "SaturdayNightLive",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCFHtCB_FWXQ8GpjgfYcD8-g",
+      "name": "UCFHtCB_FWXQ8GpjgfYcD8-g",
+      "channel_id": "UCFHtCB_FWXQ8GpjgfYcD8-g",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CinemaCrave24",
+      "name": "CinemaCrave24",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@UCoZd78hRUdxxsuGiABuHF_A",
+      "name": "UCoZd78hRUdxxsuGiABuHF_A",
+      "channel_id": "UCoZd78hRUdxxsuGiABuHF_A",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Shayea1",
+      "name": "Shayea1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@soundofphilosophy",
+      "name": "soundofphilosophy",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@voicesofphilosophy-en",
+      "name": "voicesofphilosophy-en",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@NetFilmaChannel",
+      "name": "NetFilmaChannel",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@10TaAz",
+      "name": "10TaAz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@yes24_official",
+      "name": "yes24_official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rashel1",
+      "name": "rashel1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCbeZGmb3seu3X5FK3bUoGog",
+      "name": "UCbeZGmb3seu3X5FK3bUoGog",
+      "channel_id": "UCbeZGmb3seu3X5FK3bUoGog",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LostinLoFiCity-vg8mx",
+      "name": "LostinLoFiCity-vg8mx",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@FaresKsebati",
+      "name": "FaresKsebati",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MachitaChima",
+      "name": "MachitaChima",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TUHS",
+      "name": "TUHS",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SajjadShoeib",
+      "name": "SajjadShoeib",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@drrachael",
+      "name": "drrachael",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hoseinaura1",
+      "name": "hoseinaura1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FadeevOfficial",
+      "name": "FadeevOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@estherabrami",
+      "name": "estherabrami",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@tyler-path",
+      "name": "tyler-path",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ShahreFarangs",
+      "name": "ShahreFarangs",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TeamCoco",
+      "name": "TeamCoco",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ElArmin",
+      "name": "ElArmin",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SwitchandClickOfficial",
+      "name": "SwitchandClickOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Parsaandsana",
+      "name": "Parsaandsana",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@citytutoring",
+      "name": "citytutoring",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@UC5HP2dpYw4Lbaxpc6bJ1jMQ",
+      "name": "UC5HP2dpYw4Lbaxpc6bJ1jMQ",
+      "channel_id": "UC5HP2dpYw4Lbaxpc6bJ1jMQ",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@passengermusic",
+      "name": "passengermusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@sahandthegoat",
+      "name": "sahandthegoat",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Sogandclips",
+      "name": "Sogandclips",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Cafezojain",
+      "name": "Cafezojain",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@TopPersianMusic",
+      "name": "TopPersianMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Gorillaz",
+      "name": "Gorillaz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Filimo1",
+      "name": "Filimo1",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@stevetures",
+      "name": "stevetures",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CBSSundayMorning",
+      "name": "CBSSundayMorning",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LinusTechTips",
+      "name": "LinusTechTips",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@dearvictorandvictoria",
+      "name": "dearvictorandvictoria",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheDeadSouth",
+      "name": "TheDeadSouth",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@cozycornershow",
+      "name": "cozycornershow",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MauriceMoves",
+      "name": "MauriceMoves",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@shahinnajafimusic",
+      "name": "shahinnajafimusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@DMITRYSRecapPlus",
+      "name": "DMITRYSRecapPlus",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@amywinehousevideo",
+      "name": "amywinehousevideo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@captainworkoutYT",
+      "name": "captainworkoutYT",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@TED",
+      "name": "TED",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ELECTRONOOBS",
+      "name": "ELECTRONOOBS",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@AmirHossein-Naei",
+      "name": "AmirHossein-Naei",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Saeed_Afrough",
+      "name": "Saeed_Afrough",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iboMotors-mp8hy",
+      "name": "iboMotors-mp8hy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ibocartricks-mp8hy",
+      "name": "ibocartricks-mp8hy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Vigiatonet",
+      "name": "Vigiatonet",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@rezasaadplus",
+      "name": "rezasaadplus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UFactor",
+      "name": "UFactor",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Jazz37999",
+      "name": "Jazz37999",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@mrkonkor",
+      "name": "mrkonkor",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Wham_Official",
+      "name": "Wham_Official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@calisthenicsnerd",
+      "name": "calisthenicsnerd",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@phonkclub99",
+      "name": "phonkclub99",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@animehighlightsreview",
+      "name": "animehighlightsreview",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@maktabkhooneh1423",
+      "name": "maktabkhooneh1423",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Showkade",
+      "name": "Showkade",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ArthurBlackOfficial",
+      "name": "ArthurBlackOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@VioletOrlandi",
+      "name": "VioletOrlandi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Tradecitypro",
+      "name": "Tradecitypro",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@caltexrecords",
+      "name": "caltexrecords",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@RahZehn",
+      "name": "RahZehn",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jspark8",
+      "name": "jspark8",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@pouyakhn",
+      "name": "pouyakhn",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iwatipis",
+      "name": "iwatipis",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@haku_circle",
+      "name": "haku_circle",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DoctorMikeDiamonds",
+      "name": "DoctorMikeDiamonds",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PNXP_TEAM",
+      "name": "PNXP_TEAM",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Mr.Tiny.Studio",
+      "name": "Mr.Tiny.Studio",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheBeatles",
+      "name": "TheBeatles",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sailencemusic",
+      "name": "sailencemusic",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@TheGreenOly",
+      "name": "TheGreenOly",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NaajiOfficial",
+      "name": "NaajiOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Vinyl.Beyond",
+      "name": "Vinyl.Beyond",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@YUURI__CHANNEL",
+      "name": "YUURI__CHANNEL",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HALIDONMUSIC",
+      "name": "HALIDONMUSIC",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@CRAZYBLUES-0829",
+      "name": "CRAZYBLUES-0829",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheoVon",
+      "name": "TheoVon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SkillsNT",
+      "name": "SkillsNT",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Cybotech",
+      "name": "Cybotech",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@NEJAT_PODCAST",
+      "name": "NEJAT_PODCAST",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@egor_trades",
+      "name": "egor_trades",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@drelahighomshei",
+      "name": "drelahighomshei",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iamvraell",
+      "name": "iamvraell",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bfe_talk",
+      "name": "bfe_talk",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@jafekri",
+      "name": "jafekri",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@OnTenTV",
+      "name": "OnTenTV",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PersianMediaGroup",
+      "name": "PersianMediaGroup",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@roses_are_rosie",
+      "name": "roses_are_rosie",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TaranehEnterprise",
+      "name": "TaranehEnterprise",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@poppiesstudios",
+      "name": "poppiesstudios",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AlexaRivera",
+      "name": "AlexaRivera",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Noooshinverse",
+      "name": "Noooshinverse",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Museband",
+      "name": "Museband",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@PraiserA",
+      "name": "PraiserA",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@PianoDeuss",
+      "name": "PianoDeuss",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Nilzjazz",
+      "name": "Nilzjazz",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@SherwinVakili",
+      "name": "SherwinVakili",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nostEvo",
+      "name": "nostEvo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@stickman_007-z6c",
+      "name": "stickman_007-z6c",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@masoudbyhimself",
+      "name": "masoudbyhimself",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@parsanvid",
+      "name": "parsanvid",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@scorpions",
+      "name": "scorpions",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@metallica",
+      "name": "metallica",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SaraHaghighat",
+      "name": "SaraHaghighat",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@maghze_to_2",
+      "name": "maghze_to_2",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DoctorRamani",
+      "name": "DoctorRamani",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@littlebitbetter7",
+      "name": "littlebitbetter7",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Hooman_3024",
+      "name": "Hooman_3024",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@techboystoys",
+      "name": "techboystoys",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@giggle77",
+      "name": "giggle77",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RickBeato",
+      "name": "RickBeato",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@tadayonTalks",
+      "name": "tadayonTalks",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@YouQuizTV",
+      "name": "YouQuizTV",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Shirrako",
+      "name": "Shirrako",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ClipCoveYT",
+      "name": "ClipCoveYT",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheGrowthParadoxYT",
+      "name": "TheGrowthParadoxYT",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@seyed-fury",
+      "name": "seyed-fury",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TinaHuang1",
+      "name": "TinaHuang1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rossfrenchacademy",
+      "name": "rossfrenchacademy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@ToxicDrunker_",
+      "name": "ToxicDrunker_",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Recapkun",
+      "name": "Recapkun",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AmirMoTube",
+      "name": "AmirMoTube",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kooroshirl",
+      "name": "Kooroshirl",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iotechnologyoi",
+      "name": "iotechnologyoi",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@YungLeanDoer96",
+      "name": "YungLeanDoer96",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ghiasiplus",
+      "name": "ghiasiplus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PoriaAzadi_official",
+      "name": "PoriaAzadi_official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sinaseniorsc",
+      "name": "sinaseniorsc",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AminFreeman",
+      "name": "AminFreeman",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PursuitofWonder",
+      "name": "PursuitofWonder",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@grindbuddy",
+      "name": "grindbuddy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@WIRED",
+      "name": "WIRED",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Statrys",
+      "name": "Statrys",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KennyYipCoding",
+      "name": "KennyYipCoding",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@devtiro",
+      "name": "devtiro",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@ravcast",
+      "name": "ravcast",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Realm26",
+      "name": "Realm26",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@6stringbassx",
+      "name": "6stringbassx",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@d4vd",
+      "name": "d4vd",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Josiahandsarah",
+      "name": "Josiahandsarah",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jazznavaaz",
+      "name": "jazznavaaz",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@manototv",
+      "name": "manototv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@azadsocial",
+      "name": "azadsocial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AshvanOfficial",
+      "name": "AshvanOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@realzenoxX",
+      "name": "realzenoxX",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheNBHD",
+      "name": "TheNBHD",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@lovelive_series",
+      "name": "lovelive_series",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Digikalaplus",
+      "name": "Digikalaplus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Maktabgram_ir",
+      "name": "Maktabgram_ir",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Hildegardvonblingin",
+      "name": "Hildegardvonblingin",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@arminatorr",
+      "name": "arminatorr",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ImagineVideoclips",
+      "name": "ImagineVideoclips",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TMBAX",
+      "name": "TMBAX",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HirschDaniel",
+      "name": "HirschDaniel",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TameImpala",
+      "name": "TameImpala",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nouvellestory",
+      "name": "nouvellestory",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ThomasStraiton",
+      "name": "ThomasStraiton",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@iSharePeace",
+      "name": "iSharePeace",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JmsKun",
+      "name": "JmsKun",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TokyoChillTracks",
+      "name": "TokyoChillTracks",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BenyaminJahromi",
+      "name": "BenyaminJahromi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JeremyEthier",
+      "name": "JeremyEthier",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DarkBlues-m6i",
+      "name": "DarkBlues-m6i",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GapTimePodcast",
+      "name": "GapTimePodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@MichaelSambol",
+      "name": "MichaelSambol",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MaxEuceda7",
+      "name": "MaxEuceda7",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@srthird",
+      "name": "srthird",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Rehashh",
+      "name": "Rehashh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@latenightkitchenofficial",
+      "name": "latenightkitchenofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@victorisaway",
+      "name": "victorisaway",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PixieowStream",
+      "name": "PixieowStream",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@keyhanDG",
+      "name": "keyhanDG",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CompYaar",
+      "name": "CompYaar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@organx",
+      "name": "organx",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mentaldisorders_",
+      "name": "mentaldisorders_",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@xythj3matt9",
+      "name": "xythj3matt9",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Tazzphonk",
+      "name": "Tazzphonk",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@808seoul",
+      "name": "808seoul",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@workoutdope",
+      "name": "workoutdope",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@cursedevilplaylists",
+      "name": "cursedevilplaylists",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@HonarAvalC",
+      "name": "HonarAvalC",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@inspiredByFlorian",
+      "name": "inspiredByFlorian",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@stanfordgsb",
+      "name": "stanfordgsb",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@zzshannon",
+      "name": "zzshannon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Rohan_Everest",
+      "name": "Rohan_Everest",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@zelihaakpinar",
+      "name": "zelihaakpinar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@forstford8036",
+      "name": "forstford8036",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Enlightened0ne",
+      "name": "Enlightened0ne",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FrierenGonzalezOk",
+      "name": "FrierenGonzalezOk",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@pianza",
+      "name": "pianza",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ShakeMusic",
+      "name": "ShakeMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@heisenbergofficial",
+      "name": "heisenbergofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@utopicdreamer",
+      "name": "utopicdreamer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@theFlowStateStudio",
+      "name": "theFlowStateStudio",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mundiopus",
+      "name": "mundiopus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bioforceman",
+      "name": "bioforceman",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sl9wed",
+      "name": "sl9wed",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sleepyKirbo",
+      "name": "sleepyKirbo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SAORI_ARAKI",
+      "name": "SAORI_ARAKI",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@manchesterorchestra",
+      "name": "manchesterorchestra",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FarsiJazz",
+      "name": "FarsiJazz",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@jujimufu",
+      "name": "jujimufu",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Codersara",
+      "name": "Codersara",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Cult_Signal-f9m",
+      "name": "Cult_Signal-f9m",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@turbofactebrahim",
+      "name": "turbofactebrahim",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PhoneRepairGuru",
+      "name": "PhoneRepairGuru",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@IntellectualChad",
+      "name": "IntellectualChad",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@motoringmasters",
+      "name": "motoringmasters",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Hidden_Influencee",
+      "name": "Hidden_Influencee",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TomHurls",
+      "name": "TomHurls",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MonkeyP3",
+      "name": "MonkeyP3",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ChaseEngerer",
+      "name": "ChaseEngerer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FeelGoodWithAli",
+      "name": "FeelGoodWithAli",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mtcbroadway",
+      "name": "mtcbroadway",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KARFFASHION",
+      "name": "KARFFASHION",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@tapo4k1",
+      "name": "tapo4k1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@akaVietTrap",
+      "name": "akaVietTrap",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Elecmake",
+      "name": "Elecmake",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HamechiRok",
+      "name": "HamechiRok",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JerryRegistre",
+      "name": "JerryRegistre",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ChillCityPop",
+      "name": "ChillCityPop",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TechJoyce",
+      "name": "TechJoyce",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@takashiifromjapan",
+      "name": "takashiifromjapan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@about_engineering",
+      "name": "about_engineering",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jitoazulito",
+      "name": "jitoazulito",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SomeGoodNews",
+      "name": "SomeGoodNews",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Liuss",
+      "name": "Liuss",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AmisimaLeather",
+      "name": "AmisimaLeather",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hobbybe",
+      "name": "hobbybe",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@lovelyartdiy",
+      "name": "lovelyartdiy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mmalfrs",
+      "name": "mmalfrs",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MehradMedia",
+      "name": "MehradMedia",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Jozztune",
+      "name": "Jozztune",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hamedhakimi7865",
+      "name": "hamedhakimi7865",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Mamad_Jahan",
+      "name": "Mamad_Jahan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@leepspvideo",
+      "name": "leepspvideo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JeffGeerling",
+      "name": "JeffGeerling",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@shonkywonkydonkey",
+      "name": "shonkywonkydonkey",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@8DFusion",
+      "name": "8DFusion",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@G0l_par1",
+      "name": "G0l_par1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@spicyspys",
+      "name": "spicyspys",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@megg_list",
+      "name": "megg_list",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@teheranais",
+      "name": "teheranais",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@ConquerThyself52",
+      "name": "ConquerThyself52",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@unihoosh",
+      "name": "unihoosh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FictionPodcast",
+      "name": "FictionPodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@The.realboyz",
+      "name": "The.realboyz",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Aboozaram",
+      "name": "Aboozaram",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@kisetsu_official",
+      "name": "kisetsu_official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ami8179a",
+      "name": "ami8179a",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PoyotAcademy",
+      "name": "PoyotAcademy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@InspiredFilm",
+      "name": "InspiredFilm",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@zoompods",
+      "name": "zoompods",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sitiosanguinem",
+      "name": "sitiosanguinem",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@engvidJames",
+      "name": "engvidJames",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@4rahecomputer",
+      "name": "4rahecomputer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@keanbean",
+      "name": "keanbean",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Aemiamusic",
+      "name": "Aemiamusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@flutterdev",
+      "name": "flutterdev",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@bootdotdev",
+      "name": "bootdotdev",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@hughlaurieletthemtalk",
+      "name": "hughlaurieletthemtalk",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@nuchoir",
+      "name": "nuchoir",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@garfunkelandoates",
+      "name": "garfunkelandoates",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BrandonHardesty",
+      "name": "BrandonHardesty",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@borgoursandfires",
+      "name": "borgoursandfires",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Goossaan",
+      "name": "Goossaan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RadioCoMusic",
+      "name": "RadioCoMusic",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@radiotragedy4009",
+      "name": "radiotragedy4009",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ravipodcasts",
+      "name": "ravipodcasts",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@RakhtkanBazandeha",
+      "name": "RakhtkanBazandeha",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@nmh0413",
+      "name": "nmh0413",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AbbeyGlover",
+      "name": "AbbeyGlover",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sepblog",
+      "name": "sepblog",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LyraEntertainment",
+      "name": "LyraEntertainment",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@thetake",
+      "name": "thetake",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SiaExplains",
+      "name": "SiaExplains",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@FreedominThought",
+      "name": "FreedominThought",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@adhdvision",
+      "name": "adhdvision",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bigthink",
+      "name": "bigthink",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@standoutwithantor",
+      "name": "standoutwithantor",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SitcomDose",
+      "name": "SitcomDose",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@riskambition",
+      "name": "riskambition",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BeehLimoo",
+      "name": "BeehLimoo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@batmankocholoo",
+      "name": "batmankocholoo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@matteofarsi",
+      "name": "matteofarsi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nouboudy",
+      "name": "nouboudy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@zedstandup",
+      "name": "zedstandup",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nifar6660",
+      "name": "nifar6660",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@roo-dar-roo",
+      "name": "roo-dar-roo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EpicOriginal_Soundtrack",
+      "name": "EpicOriginal_Soundtrack",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@joanjett",
+      "name": "joanjett",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NYTPodcasts",
+      "name": "NYTPodcasts",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@cengizsm",
+      "name": "cengizsm",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@codehead01",
+      "name": "codehead01",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@veriaamiri",
+      "name": "veriaamiri",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sadjadghanbarynasab1525",
+      "name": "sadjadghanbarynasab1525",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@greenleaph5145",
+      "name": "greenleaph5145",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Factorium_Farsi",
+      "name": "Factorium_Farsi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DOOPLEFY",
+      "name": "DOOPLEFY",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@amiremohamadi",
+      "name": "amiremohamadi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@gurutechnetworks",
+      "name": "gurutechnetworks",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@digidev7060",
+      "name": "digidev7060",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@sinfonianocturna888",
+      "name": "sinfonianocturna888",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@InTheWoods",
+      "name": "InTheWoods",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@QuietQuest",
+      "name": "QuietQuest",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RockstarGames",
+      "name": "RockstarGames",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@que_tourist",
+      "name": "que_tourist",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@amirzoyber",
+      "name": "amirzoyber",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BorhanBSA",
+      "name": "BorhanBSA",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@akujeje",
+      "name": "akujeje",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sugarbooii",
+      "name": "sugarbooii",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@vatefun",
+      "name": "vatefun",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GashaJamesDio",
+      "name": "GashaJamesDio",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@oasisinetofficial",
+      "name": "oasisinetofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mugcup_08",
+      "name": "mugcup_08",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Chilestan",
+      "name": "Chilestan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@arfn",
+      "name": "arfn",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FineFolkMusic",
+      "name": "FineFolkMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Brief.Eternity",
+      "name": "Brief.Eternity",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SoorajVids",
+      "name": "SoorajVids",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@waystronger",
+      "name": "waystronger",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@khaledosman9785",
+      "name": "khaledosman9785",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PeakImpactYT",
+      "name": "PeakImpactYT",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bazdaddy420",
+      "name": "bazdaddy420",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ThePsychicWisdom",
+      "name": "ThePsychicWisdom",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@falloutboy",
+      "name": "falloutboy",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ahmadiuce",
+      "name": "ahmadiuce",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@melancholysadmusic",
+      "name": "melancholysadmusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Kya-67",
+      "name": "Kya-67",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@heliy0m",
+      "name": "heliy0m",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BornaMissaghi",
+      "name": "BornaMissaghi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bornaplus",
+      "name": "bornaplus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@brianmalekiacademy",
+      "name": "brianmalekiacademy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@jaidenanimations",
+      "name": "jaidenanimations",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@hvhgkjnmlv",
+      "name": "hvhgkjnmlv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SoheilPrank",
+      "name": "SoheilPrank",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MatinAfzal",
+      "name": "MatinAfzal",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AlefBeMedia",
+      "name": "AlefBeMedia",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MehrshadHeidariPr",
+      "name": "MehrshadHeidariPr",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Sara-hagh",
+      "name": "Sara-hagh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SaliCanCode",
+      "name": "SaliCanCode",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@sali_hagh",
+      "name": "sali_hagh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@salar_hagh",
+      "name": "salar_hagh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DevDollar13",
+      "name": "DevDollar13",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@hasanxdev",
+      "name": "hasanxdev",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@pixieowo",
+      "name": "pixieowo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KingRaam",
+      "name": "KingRaam",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@olygucast",
+      "name": "olygucast",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MatchAtiPodcast",
+      "name": "MatchAtiPodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@Virtualgranddad",
+      "name": "Virtualgranddad",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@emceetes",
+      "name": "emceetes",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@xaniar",
+      "name": "xaniar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Ehaam",
+      "name": "Ehaam",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheStudio",
+      "name": "TheStudio",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ParnyanandtheBrain",
+      "name": "ParnyanandtheBrain",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@mazeofmindofficial",
+      "name": "mazeofmindofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HipHopCultureIran",
+      "name": "HipHopCultureIran",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@BehzadLeitoOfficial",
+      "name": "BehzadLeitoOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iDKHOW",
+      "name": "iDKHOW",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CadenceMusicMagazine",
+      "name": "CadenceMusicMagazine",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@SepehrKhalse3P",
+      "name": "SepehrKhalse3P",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MohsenLorestani",
+      "name": "MohsenLorestani",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AmirEyZed",
+      "name": "AmirEyZed",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@kakaabdol_",
+      "name": "kakaabdol_",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@The-Hacker-Academy",
+      "name": "The-Hacker-Academy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@88Frankyman",
+      "name": "88Frankyman",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@stuckinthesoundofficial",
+      "name": "stuckinthesoundofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thesamuelnam",
+      "name": "thesamuelnam",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@herosina_",
+      "name": "herosina_",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@_UniCode_",
+      "name": "_UniCode_",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@FarzadBayan",
+      "name": "FarzadBayan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@YASofficialPage",
+      "name": "YASofficialPage",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@moltaf",
+      "name": "moltaf",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sarahjanemusic",
+      "name": "sarahjanemusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@sinasadi",
+      "name": "sinasadi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@coreytaylorrock",
+      "name": "coreytaylorrock",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SleepStudy",
+      "name": "SleepStudy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@AlexTheAnalyst",
+      "name": "AlexTheAnalyst",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Howfinity",
+      "name": "Howfinity",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Omeleto",
+      "name": "Omeleto",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kimia.Rahmani",
+      "name": "Kimia.Rahmani",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SamSaberiGaming",
+      "name": "SamSaberiGaming",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@LukeBarousse",
+      "name": "LukeBarousse",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ITProjectManagers",
+      "name": "ITProjectManagers",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DenizSasal",
+      "name": "DenizSasal",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@estelle992",
+      "name": "estelle992",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AKAMAI_edits",
+      "name": "AKAMAI_edits",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@NNASRR",
+      "name": "NNASRR",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rebeldoc0133",
+      "name": "rebeldoc0133",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@pastemagazine",
+      "name": "pastemagazine",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MaryjaneReports",
+      "name": "MaryjaneReports",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Magictwinss",
+      "name": "Magictwinss",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Faharru",
+      "name": "Faharru",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LolaYounggg",
+      "name": "LolaYounggg",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rinduemusic",
+      "name": "rinduemusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@damianodavid_official",
+      "name": "damianodavid_official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DialogMedia_ir",
+      "name": "DialogMedia_ir",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@MichelleGurevichMusic",
+      "name": "MichelleGurevichMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@velvetafterdark",
+      "name": "velvetafterdark",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Neomathers",
+      "name": "Neomathers",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@AndreaVanzoComposer",
+      "name": "AndreaVanzoComposer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GibranAlcocerOfficial",
+      "name": "GibranAlcocerOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jordancritzmusic",
+      "name": "jordancritzmusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@existwithmusic",
+      "name": "existwithmusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@anaees1015",
+      "name": "anaees1015",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Mowak",
+      "name": "Mowak",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@tamino_amir",
+      "name": "tamino_amir",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@unboxtherapy",
+      "name": "unboxtherapy",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@RezaRohaniOfficial",
+      "name": "RezaRohaniOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Justsomefreeloader",
+      "name": "Justsomefreeloader",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@a_paradise_bird",
+      "name": "a_paradise_bird",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@education4uofficial",
+      "name": "education4uofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Lofi_BLOOMROOM",
+      "name": "Lofi_BLOOMROOM",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Mohsentech2024",
+      "name": "Mohsentech2024",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@GeeksforGeeksVideos",
+      "name": "GeeksforGeeksVideos",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@monsteramvs278",
+      "name": "monsteramvs278",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Reducible",
+      "name": "Reducible",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@abdul_bari",
+      "name": "abdul_bari",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UClgRkhTL3_hImCAmdLfDE4g",
+      "name": "UClgRkhTL3_hImCAmdLfDE4g",
+      "channel_id": "UClgRkhTL3_hImCAmdLfDE4g",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@amiracademy_cmp",
+      "name": "amiracademy_cmp",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@AwmirSt",
+      "name": "AwmirSt",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MilkyChance",
+      "name": "MilkyChance",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RenMakesMusic",
+      "name": "RenMakesMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@boywithukeofficial",
+      "name": "boywithukeofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DanielaAndrade",
+      "name": "DanielaAndrade",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheMacaronsProject",
+      "name": "TheMacaronsProject",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LydiatheBard",
+      "name": "LydiatheBard",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@leagueoflegends",
+      "name": "leagueoflegends",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ratpackaustria",
+      "name": "ratpackaustria",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@OLDTAPES",
+      "name": "OLDTAPES",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HeavyStonerDoomBlues",
+      "name": "HeavyStonerDoomBlues",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ShawnJamesSoul",
+      "name": "ShawnJamesSoul",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Weathersband",
+      "name": "Weathersband",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@valayarofficial",
+      "name": "valayarofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@digikala",
+      "name": "digikala",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HipHopColonyEvents",
+      "name": "HipHopColonyEvents",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@BlackGryph0n",
+      "name": "BlackGryph0n",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DariushEghbali",
+      "name": "DariushEghbali",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FaramarzAslaniChannel",
+      "name": "FaramarzAslaniChannel",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@xassaofficial",
+      "name": "xassaofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MohammadShakouri",
+      "name": "MohammadShakouri",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kalatik",
+      "name": "Kalatik",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AriaKeoXer",
+      "name": "AriaKeoXer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EyZedMoments",
+      "name": "EyZedMoments",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC_f2lV5-XwCln-BPLg77Vow",
+      "name": "UC_f2lV5-XwCln-BPLg77Vow",
+      "channel_id": "UC_f2lV5-XwCln-BPLg77Vow",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCUR2yKAhEOgxWUPSM0wEOPA",
+      "name": "UCUR2yKAhEOgxWUPSM0wEOPA",
+      "channel_id": "UCUR2yKAhEOgxWUPSM0wEOPA",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCmKxMIKqE4jxyHwpEPbObSg",
+      "name": "UCmKxMIKqE4jxyHwpEPbObSg",
+      "channel_id": "UCmKxMIKqE4jxyHwpEPbObSg",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MichaelKiwanukaOfficial",
+      "name": "MichaelKiwanukaOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JoyfulNoiseRecordings",
+      "name": "JoyfulNoiseRecordings",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@imcyborgbutthatsok",
+      "name": "imcyborgbutthatsok",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FirstToEleven",
+      "name": "FirstToEleven",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FarshadHiphop",
+      "name": "FarshadHiphop",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@electromamv6577",
+      "name": "electromamv6577",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@iamlpofficial",
+      "name": "iamlpofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@patrioticarchiveii9986",
+      "name": "patrioticarchiveii9986",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GoogleQuantumAI",
+      "name": "GoogleQuantumAI",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@mmdtondro",
+      "name": "mmdtondro",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@serenityarchive7",
+      "name": "serenityarchive7",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bonjovi",
+      "name": "bonjovi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@systemofadown",
+      "name": "systemofadown",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@banglyrics7",
+      "name": "banglyrics7",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@frammenti93",
+      "name": "frammenti93",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thestrokes",
+      "name": "thestrokes",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@aimtoheadmix1915",
+      "name": "aimtoheadmix1915",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@MrMoMoMusic",
+      "name": "MrMoMoMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@SkatingPolly",
+      "name": "SkatingPolly",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@conniepark",
+      "name": "conniepark",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hamioriginal",
+      "name": "hamioriginal",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@jasminenadya",
+      "name": "jasminenadya",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@tsuwundere",
+      "name": "tsuwundere",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@piot",
+      "name": "piot",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@unknown982",
+      "name": "unknown982",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ziaralston",
+      "name": "ziaralston",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Inspirophoria",
+      "name": "Inspirophoria",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@skyzar6661",
+      "name": "skyzar6661",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCWKr1J6YecYxRCTBwyl1fGg",
+      "name": "UCWKr1J6YecYxRCTBwyl1fGg",
+      "channel_id": "UCWKr1J6YecYxRCTBwyl1fGg",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thedonofficiall",
+      "name": "thedonofficiall",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Artaa",
+      "name": "Artaa",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BaranNikrahOfficial",
+      "name": "BaranNikrahOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BananBenBadr.persian",
+      "name": "BananBenBadr.persian",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@NogaErezMusic",
+      "name": "NogaErezMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@kexp",
+      "name": "kexp",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mhr_code",
+      "name": "mhr_code",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@missykitty",
+      "name": "missykitty",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rezapishrorail",
+      "name": "rezapishrorail",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@SimpleSnippets",
+      "name": "SimpleSnippets",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@shyshfa",
+      "name": "shyshfa",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@weezer",
+      "name": "weezer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@twentyonepilots",
+      "name": "twentyonepilots",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LinkinPark",
+      "name": "LinkinPark",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@error_loover",
+      "name": "error_loover",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UT_Design_MBA",
+      "name": "UT_Design_MBA",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TaraGrammy9",
+      "name": "TaraGrammy9",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RezaYazdaniOfficial",
+      "name": "RezaYazdaniOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCHAYFlqHUC5yRjSpSe-WtzA",
+      "name": "UCHAYFlqHUC5yRjSpSe-WtzA",
+      "channel_id": "UCHAYFlqHUC5yRjSpSe-WtzA",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@CursedBloodlines",
+      "name": "CursedBloodlines",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LewisCapaldi",
+      "name": "LewisCapaldi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HoobastankMusic",
+      "name": "HoobastankMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@RedHotChiliPeppers",
+      "name": "RedHotChiliPeppers",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PEACHPIT17",
+      "name": "PEACHPIT17",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@pacificabanda",
+      "name": "pacificabanda",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@SimonLeGarff",
+      "name": "SimonLeGarff",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Farshad-m1l",
+      "name": "Farshad-m1l",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Radiohead",
+      "name": "Radiohead",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ArmanMedia",
+      "name": "ArmanMedia",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@abutalebhosseini",
+      "name": "abutalebhosseini",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Evanescence",
+      "name": "Evanescence",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nirvana",
+      "name": "nirvana",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@linkedinlearning",
+      "name": "linkedinlearning",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@EngineeringFunda",
+      "name": "EngineeringFunda",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@setayeshsbooks",
+      "name": "setayeshsbooks",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@TheCherno",
+      "name": "TheCherno",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CodeWithHarry",
+      "name": "CodeWithHarry",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@CodeBeauty",
+      "name": "CodeBeauty",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@johnlennon",
+      "name": "johnlennon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@legend.animation01",
+      "name": "legend.animation01",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@chezile",
+      "name": "chezile",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iamyasha",
+      "name": "iamyasha",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheMathhew",
+      "name": "TheMathhew",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@mathwithelahe1706",
+      "name": "mathwithelahe1706",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@PointofUncertainty",
+      "name": "PointofUncertainty",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Renash30videos",
+      "name": "Renash30videos",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@alexlennen",
+      "name": "alexlennen",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@comictorian",
+      "name": "comictorian",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@ArmanGarshasbiOfficial",
+      "name": "ArmanGarshasbiOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TomsMucenieks",
+      "name": "TomsMucenieks",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PianoMusicBros",
+      "name": "PianoMusicBros",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@hanzhango",
+      "name": "hanzhango",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Memento_Plus",
+      "name": "Memento_Plus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Doctorriazi",
+      "name": "Doctorriazi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@owl.animation",
+      "name": "owl.animation",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Qazaal",
+      "name": "Qazaal",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@zara-dar",
+      "name": "zara-dar",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheArianBand",
+      "name": "TheArianBand",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@Voorivex",
+      "name": "Voorivex",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Shervinine",
+      "name": "Shervinine",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CSDojo",
+      "name": "CSDojo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Bogytvv",
+      "name": "Bogytvv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thebandGhost",
+      "name": "thebandGhost",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Blockvestor",
+      "name": "Blockvestor",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@damien66866",
+      "name": "damien66866",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mitocw",
+      "name": "mitocw",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@sec_hint",
+      "name": "sec_hint",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@adonisss1795",
+      "name": "adonisss1795",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TortillaDelta13",
+      "name": "TortillaDelta13",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BlackFeri",
+      "name": "BlackFeri",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Yalanboys",
+      "name": "Yalanboys",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kasrakt",
+      "name": "Kasrakt",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@navabebrahimiii",
+      "name": "navabebrahimiii",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MarkRober",
+      "name": "MarkRober",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KomputerKa",
+      "name": "KomputerKa",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@kradus4846",
+      "name": "kradus4846",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@avangmusic",
+      "name": "avangmusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@facts",
+      "name": "facts",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NeetCode",
+      "name": "NeetCode",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@MusicLabChill",
+      "name": "MusicLabChill",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@joji",
+      "name": "joji",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@areyouok_36868",
+      "name": "areyouok_36868",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sweetreve",
+      "name": "sweetreve",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@theguywhoedits7460",
+      "name": "theguywhoedits7460",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ElsaScola",
+      "name": "ElsaScola",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EmergentGarden",
+      "name": "EmergentGarden",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EaglesBand",
+      "name": "EaglesBand",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@coldplay",
+      "name": "coldplay",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@88rising",
+      "name": "88rising",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@RwinShow",
+      "name": "RwinShow",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SamsonZhangTheSalmon",
+      "name": "SamsonZhangTheSalmon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ArtemKirsanov",
+      "name": "ArtemKirsanov",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AssemblyAI",
+      "name": "AssemblyAI",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@GracieAbrams",
+      "name": "GracieAbrams",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Anahematie",
+      "name": "Anahematie",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DavidOndrej",
+      "name": "DavidOndrej",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheMarias",
+      "name": "TheMarias",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Green-Code",
+      "name": "Green-Code",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@EmoAnalysis",
+      "name": "EmoAnalysis",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JavaScriptKing",
+      "name": "JavaScriptKing",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@CoverNation",
+      "name": "CoverNation",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@envatotuts",
+      "name": "envatotuts",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@learnskillsdaily",
+      "name": "learnskillsdaily",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@thelofimoon1997",
+      "name": "thelofimoon1997",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@MyLesson007",
+      "name": "MyLesson007",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@landokmaiband",
+      "name": "landokmaiband",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Talkative_paint",
+      "name": "Talkative_paint",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@FaraZaban",
+      "name": "FaraZaban",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@PariaAkhavass",
+      "name": "PariaAkhavass",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TaajAcademy",
+      "name": "TaajAcademy",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@lofibeatz",
+      "name": "lofibeatz",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@emileegracef",
+      "name": "emileegracef",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@CC-Soge",
+      "name": "CC-Soge",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SakuraFujiwara",
+      "name": "SakuraFujiwara",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sambenwick",
+      "name": "sambenwick",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Sukoshi-des",
+      "name": "Sukoshi-des",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BillieEilish",
+      "name": "BillieEilish",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@KAMACHIPEACH",
+      "name": "KAMACHIPEACH",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mvsemusiq",
+      "name": "mvsemusiq",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@asefycom",
+      "name": "asefycom",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@bbiancadominguez",
+      "name": "bbiancadominguez",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@xooos",
+      "name": "xooos",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HLD202",
+      "name": "HLD202",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@laufey",
+      "name": "laufey",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@lianaflores",
+      "name": "lianaflores",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sproutsfarsi",
+      "name": "sproutsfarsi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@polarrana",
+      "name": "polarrana",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@okokok_1031",
+      "name": "okokok_1031",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NimaDW",
+      "name": "NimaDW",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ardavanhatami",
+      "name": "ardavanhatami",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Nancyajram",
+      "name": "Nancyajram",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@airrack",
+      "name": "airrack",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@YouTubeGeniuses",
+      "name": "YouTubeGeniuses",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@aliabdaal",
+      "name": "aliabdaal",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HowtoADHD",
+      "name": "HowtoADHD",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MikeDeeOfficial",
+      "name": "MikeDeeOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@BeastReacts",
+      "name": "BeastReacts",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TEDEd",
+      "name": "TEDEd",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@Motivation2Study",
+      "name": "Motivation2Study",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@wamyy5",
+      "name": "wamyy5",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@WRGplaylist",
+      "name": "WRGplaylist",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@countdowntime1",
+      "name": "countdowntime1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Fayefilms",
+      "name": "Fayefilms",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@jet.james.61",
+      "name": "jet.james.61",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Thuvu5",
+      "name": "Thuvu5",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@candlesan",
+      "name": "candlesan",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@borismeinardus",
+      "name": "borismeinardus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FidiasPanayiotou",
+      "name": "FidiasPanayiotou",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Karl",
+      "name": "Karl",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GholamRezaShow",
+      "name": "GholamRezaShow",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@VigiCity",
+      "name": "VigiCity",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@cheogallego",
+      "name": "cheogallego",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@afreehug1657",
+      "name": "afreehug1657",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Dollcis",
+      "name": "Dollcis",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@LucyEllis",
+      "name": "LucyEllis",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@nursenayenerr",
+      "name": "nursenayenerr",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Sadeghvahedi",
+      "name": "Sadeghvahedi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MohsenYeganehOfficial",
+      "name": "MohsenYeganehOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MuratKekilliBen",
+      "name": "MuratKekilliBen",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EEVblog",
+      "name": "EEVblog",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@UCkGvUEt8iQLmq3aJIMjT2qQ",
+      "name": "UCkGvUEt8iQLmq3aJIMjT2qQ",
+      "channel_id": "UCkGvUEt8iQLmq3aJIMjT2qQ",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SimplyEmbedded",
+      "name": "SimplyEmbedded",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Mehdisaheban",
+      "name": "Mehdisaheban",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Bomrani",
+      "name": "Bomrani",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@thepersianmag",
+      "name": "thepersianmag",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hmdtvkli",
+      "name": "hmdtvkli",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@2l-Challenging",
+      "name": "2l-Challenging",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Chaosvideocast",
+      "name": "Chaosvideocast",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Godpoori",
+      "name": "Godpoori",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@minorammusic",
+      "name": "minorammusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@MoodyMoussavi",
+      "name": "MoodyMoussavi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MajidEntezamiOfficial",
+      "name": "MajidEntezamiOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@eliseymysin",
+      "name": "eliseymysin",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@symphonyofthesaints",
+      "name": "symphonyofthesaints",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@kiuf2000",
+      "name": "kiuf2000",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GSMwebsiteChannel",
+      "name": "GSMwebsiteChannel",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@aerosmith",
+      "name": "aerosmith",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@alic_adventurer",
+      "name": "alic_adventurer",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Momayezi_official",
+      "name": "Momayezi_official",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TimHensonW6RST",
+      "name": "TimHensonW6RST",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@aliazimimusic",
+      "name": "aliazimimusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@NAJWAFAROUKOFFICIELLE",
+      "name": "NAJWAFAROUKOFFICIELLE",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC59iw_BuIBbBD4MAYKK5ryA",
+      "name": "UC59iw_BuIBbBD4MAYKK5ryA",
+      "channel_id": "UC59iw_BuIBbBD4MAYKK5ryA",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@kavehafagh5585",
+      "name": "kavehafagh5585",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@heydoo.hedayati",
+      "name": "heydoo.hedayati",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@theSystemOfADownLive",
+      "name": "theSystemOfADownLive",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@daalband",
+      "name": "daalband",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@AcousticTrench",
+      "name": "AcousticTrench",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MarcinGuitar",
+      "name": "MarcinGuitar",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@MarjanFarsadMusic",
+      "name": "MarjanFarsadMusic",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Raharecords",
+      "name": "Raharecords",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@YOUMUSICBR",
+      "name": "YOUMUSICBR",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@AlirezaAfkariOfficial",
+      "name": "AlirezaAfkariOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@rashidkakavand",
+      "name": "rashidkakavand",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Cinamah",
+      "name": "Cinamah",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@officialmohsennamjoo",
+      "name": "officialmohsennamjoo",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kootlass",
+      "name": "Kootlass",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kambizakhbari",
+      "name": "Kambizakhbari",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@discomix86",
+      "name": "discomix86",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@iran.warriors",
+      "name": "iran.warriors",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Musicsky1996",
+      "name": "Musicsky1996",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@KarateDojowaKu",
+      "name": "KarateDojowaKu",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@ZabanDot",
+      "name": "ZabanDot",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@AsmrProg",
+      "name": "AsmrProg",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@slayingthedragon",
+      "name": "slayingthedragon",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Dr_ahmadian1",
+      "name": "Dr_ahmadian1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SuperSimpleDev",
+      "name": "SuperSimpleDev",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@mitchkoko",
+      "name": "mitchkoko",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@TechWorldwithNana",
+      "name": "TechWorldwithNana",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@programmingwithmosh",
+      "name": "programmingwithmosh",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@BroCodez",
+      "name": "BroCodez",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@sahilandsarra",
+      "name": "sahilandsarra",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@poriyawest",
+      "name": "poriyawest",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@PoojaDutt",
+      "name": "PoojaDutt",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@InternetMadeCoder",
+      "name": "InternetMadeCoder",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@iHolyMary",
+      "name": "iHolyMary",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SooriLand",
+      "name": "SooriLand",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@AsatirNameh",
+      "name": "AsatirNameh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@amirkhalvatofficial",
+      "name": "amirkhalvatofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@edurekaIN",
+      "name": "edurekaIN",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@freecodecamp",
+      "name": "freecodecamp",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@codeeater21",
+      "name": "codeeater21",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@DrSana",
+      "name": "DrSana",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UC1KIaRhiow9mgawFC5qy0aw",
+      "name": "UC1KIaRhiow9mgawFC5qy0aw",
+      "channel_id": "UC1KIaRhiow9mgawFC5qy0aw",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@lili_tamim",
+      "name": "lili_tamim",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sarathechemist_yt",
+      "name": "sarathechemist_yt",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@VinamaTeam",
+      "name": "VinamaTeam",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kouman",
+      "name": "Kouman",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Chvrsi",
+      "name": "Chvrsi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@gorgi_tv",
+      "name": "gorgi_tv",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Matrix-Show",
+      "name": "Matrix-Show",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@magooli",
+      "name": "magooli",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SECSHOT",
+      "name": "SECSHOT",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sorenaofficial",
+      "name": "sorenaofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SinaSae",
+      "name": "SinaSae",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mihanenglish",
+      "name": "mihanenglish",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@nasim_brisaa",
+      "name": "nasim_brisaa",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EhsanExplains",
+      "name": "EhsanExplains",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@OpenCode",
+      "name": "OpenCode",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Aminoofsky",
+      "name": "Aminoofsky",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TopLearnGroup",
+      "name": "TopLearnGroup",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@hafezeh_tarikhi_irani",
+      "name": "hafezeh_tarikhi_irani",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@pump_vod",
+      "name": "pump_vod",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SuperSaf",
+      "name": "SuperSaf",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FarhangAdyani",
+      "name": "FarhangAdyani",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@hiananyaa",
+      "name": "hiananyaa",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mreflow",
+      "name": "mreflow",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@oktobernattband",
+      "name": "oktobernattband",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@Rend-ans",
+      "name": "Rend-ans",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MehranRowshanPersian",
+      "name": "MehranRowshanPersian",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@karnakon.podcast",
+      "name": "karnakon.podcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@MahyarOfficial",
+      "name": "MahyarOfficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kslkedhpwekjek",
+      "name": "Kslkedhpwekjek",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@sahelelmi",
+      "name": "sahelelmi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@DuCinema1",
+      "name": "DuCinema1",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@Ieltsadvantage",
+      "name": "Ieltsadvantage",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@ProfessorDaveExplains",
+      "name": "ProfessorDaveExplains",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@LearnEnglishWithTVSeries",
+      "name": "LearnEnglishWithTVSeries",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@LifeatGoogle",
+      "name": "LifeatGoogle",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Ritatravelvlog",
+      "name": "Ritatravelvlog",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Math39",
+      "name": "Math39",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@SECESTOON",
+      "name": "SECESTOON",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@MegaMathMind",
+      "name": "MegaMathMind",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@MITRoboticsSeminar",
+      "name": "MITRoboticsSeminar",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Kpapanin",
+      "name": "Kpapanin",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@UCrFKGy1WuRfRNFlVpnHgPvg",
+      "name": "UCrFKGy1WuRfRNFlVpnHgPvg",
+      "channel_id": "UCrFKGy1WuRfRNFlVpnHgPvg",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@football_360",
+      "name": "football_360",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@TheCodeBootcamp",
+      "name": "TheCodeBootcamp",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@Nerdstalgic",
+      "name": "Nerdstalgic",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@NerdstalgicGaming",
+      "name": "NerdstalgicGaming",
+      "channel_id": "",
+      "category": "cinema_gaming",
+      "enabled": false
+    },
+    {
+      "handle": "@Houshivarpodcast",
+      "name": "Houshivarpodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@The_FirstTake",
+      "name": "The_FirstTake",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@yebeibei",
+      "name": "yebeibei",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@itsniluu",
+      "name": "itsniluu",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SalarReviews",
+      "name": "SalarReviews",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@menshealthmag",
+      "name": "menshealthmag",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@GQVideos",
+      "name": "GQVideos",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@buildgreatproducts",
+      "name": "buildgreatproducts",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@HyroxTV",
+      "name": "HyroxTV",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@rachelsenglish",
+      "name": "rachelsenglish",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@PERSIANROAST",
+      "name": "PERSIANROAST",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@fallontonight",
+      "name": "fallontonight",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@ONEDAMUSIC",
+      "name": "ONEDAMUSIC",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@sarzaminagahi",
+      "name": "sarzaminagahi",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@SajjaadKhader",
+      "name": "SajjaadKhader",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Cartoonkhali",
+      "name": "Cartoonkhali",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FitDodo",
+      "name": "FitDodo",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@MrBeast",
+      "name": "MrBeast",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@chavoshiofficial",
+      "name": "chavoshiofficial",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@FamousHaji",
+      "name": "FamousHaji",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mahdializadehworkout",
+      "name": "mahdializadehworkout",
+      "channel_id": "",
+      "category": "sports",
+      "enabled": false
+    },
+    {
+      "handle": "@DeepPodcast",
+      "name": "DeepPodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@EssentialClassics",
+      "name": "EssentialClassics",
+      "channel_id": "",
+      "category": "music",
+      "enabled": false
+    },
+    {
+      "handle": "@TEDx",
+      "name": "TEDx",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@RALLYELABELchannel",
+      "name": "RALLYELABELchannel",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@laurynkov",
+      "name": "laurynkov",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@fusepodcast",
+      "name": "fusepodcast",
+      "channel_id": "",
+      "category": "podcasts_culture",
+      "enabled": false
+    },
+    {
+      "handle": "@SurvivePlus",
+      "name": "SurvivePlus",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TechWithTim",
+      "name": "TechWithTim",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@MohsenRahmani1",
+      "name": "MohsenRahmani1",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@TheKetabify",
+      "name": "TheKetabify",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    },
+    {
+      "handle": "@PedroTechnologies",
+      "name": "PedroTechnologies",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@TheOffice",
+      "name": "TheOffice",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Aliztory",
+      "name": "Aliztory",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@mahdiiializadeh",
+      "name": "mahdiiializadeh",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@Kooroshchaichi",
+      "name": "Kooroshchaichi",
+      "channel_id": "",
+      "category": "tech_ai",
+      "enabled": false
+    },
+    {
+      "handle": "@JulianaChahayed",
+      "name": "JulianaChahayed",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@JesseJamesWest",
+      "name": "JesseJamesWest",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@wordpowers",
+      "name": "wordpowers",
+      "channel_id": "",
+      "category": "general",
+      "enabled": false
+    },
+    {
+      "handle": "@EnglishWithGhazale",
+      "name": "EnglishWithGhazale",
+      "channel_id": "",
+      "category": "books_learning",
+      "enabled": false
+    }
+  ]
+}

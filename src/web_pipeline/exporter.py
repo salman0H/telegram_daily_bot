@@ -228,6 +228,12 @@ def _build_section_data(raw_snapshot):
             "jokes": raw_fun.get("jokes") or [],
         }
 
+    # 12–18. Expanded Phase 2+ Sections (YouTube, Telegram, Dev Desk, Jobs, Games, Media Hub, Markets)
+    for key in ("youtube", "telegram", "dev_desk", "jobs", "games", "media_hub", "markets"):
+        val = sections.get(key)
+        if val:
+            built[key] = val
+
     return built
 
 

@@ -33,16 +33,20 @@ Daily Telegram Brief turns a handful of feeds and APIs into a readable morning r
 
 ## The daily lineup
 
-| Section | What arrives in your chat |
+| Section | What arrives in your chat & dashboard |
 | :--- | :--- |
-| 🌤 **Your local forecast** | Current conditions and four upcoming three-hour forecast slots, displayed in your timezone. |
-| 📰 **The news desk** | Up to two recent stories per category: world and society, business, arts and culture, science and technology. Each story gets its own card with the original source link, publication time, and feed-provided photo when available. |
-| 🟠 **Hacker News** | Three recent submissions from the top-ranked list, with Persian editing when available, original links, discussion links, and source-reported scores/comment counts. |
-| 💡 **Two things to learn** | Short learning cards with an explanation, a practical exercise, and a reference. Topics span engineering, philosophy, books, mythology, and the physics of human movement. |
-| 🏆 **The final whistle** | Up to five final results each for soccer and basketball, covering games that started on the previous local calendar day. |
-| 🎧 **Press play** | A track from a fresh Spotify release, or up to five entries from the US iTunes Store song chart, with listening links and each track's own cover art when available. |
+| ☀️ **Morning Pulse** | Local Jalali/Gregorian date, holiday/occasion status (`holidayapi.ir`), and live/forecast weather. |
+| 📰 **Iranian & World News** | Prioritized Iranian tech & general news (**Digiato**, **Digikala Mag**, **Zoomit API**, **ISNA**, **Mehr**, **IRNA**, **Khabarfoori**) with advertorial URL filtering and RSS/HTML image extraction, alongside BBC World/Tech/Business/Arts. |
+| 💻 **Dev Desk & Hacker News** | Fast-rising **GitHub** repositories (last 14 days), **Hugging Face** Trending Models & Daily Papers, and top **Hacker News** engineering discussions. |
+| 💼 **Personalized Career Radar** | Live **Jobinja** SSR scraping + Telegram job channels (`@hiringmashhad`, `@job_farsi`) scored `0–100` against your editable [`data/career_profile.json`](data/career_profile.json), plus direct pre-filtered search links for **JobVision** and **LinkedIn** (Iran & Remote). |
+| 📺 **YouTube Radar (Zero API Key)** | Monitors enabled channels from a **969-channel editable database** ([`data/youtube_channels.json`](data/youtube_channels.json), 37 curated channels active by default) via free YouTube Atom feeds, automatically filtering out `/shorts/` and separating **Persian** vs **International** full videos. |
+| 📡 **Telegram Channels Digest** | Curates non-ad, deduplicated posts from **18 categorized public Telegram channels** (`jobs`, `dev`, `tech`, `culture_fun`) via `t.me/s/` previews. |
+| 🎬 **Media, Cinema, Books & Games** | Trending **Movies & Series** (optional `TMDB_API_KEY` with free **iTunes Movies** & **TVMaze** fallbacks), **Open Library** trending books, **Epic Games Store** & **GamerPower** free games, **Spotify / iTunes** music releases, **NASA APOD**, and rotating **Ganjoor** Persian poets. |
+| 💡 **Learning, Vocabulary & Hafez** | Personal Markdown Knowledge Bank notes, daily English vocabulary cards with IPA & audio, and the daily deterministic **Hafez** ghazal with literary explanation. |
 
-Messages use compact sections and restrained formatting for reading on a phone. Long reports continue across messages without cutting away content. Telegram entities and UTF-16 offsets keep Persian text, emoji, bold spans, and code aligned.
+### Compact 6–7 Card Telegram Brief
+
+By default (`COMPACT_DIGEST=true`), [`src/brief_formatter.py`](src/brief_formatter.py) condenses the full daily run into **6 to 7 crisp, scannable Telegram cards** instead of 25+ separate messages. When `WEBSITE_URL` is set as an environment variable/secret, the final card attaches **4 inline keyboard buttons** (`InlineKeyboardButton`) pointing to the dashboard rooms without ever printing the raw URL in message text. Set `COMPACT_DIGEST=false` to restore the legacy multi-card format.
 
 ### Pictures that belong to the story
 
@@ -149,38 +153,46 @@ flowchart LR
 
 ## The static website
 
-Alongside Telegram delivery, this repository builds and publishes a zero-server **static web edition** at **[https://salman0h.github.io/telegram_daily_bot/](https://salman0h.github.io/telegram_daily_bot/)** from [`web/`](web/) (React, TypeScript, Ant Design, and Vite), deployed to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml).
-
-| Dark mode (`#202734` · `#B7D894`) | Light mode (`#F7FAF3` · `#36415A`) |
-| :---: | :---: |
-| ![Dark mode dashboard](docs/screenshots/web-dark.png) | ![Light mode dashboard](docs/screenshots/web-light.png) |
+Alongside Telegram delivery, this repository builds and publishes a zero-server **6-room static web edition** from [`web/`](web/) (React 19, TypeScript, Ant Design RTL, Zod, and Vite), deployed atomically to GitHub Pages by [`.github/workflows/deploy_website.yml`](.github/workflows/deploy_website.yml) with `<meta name="robots" content="noindex, nofollow" />`.
 
 ```mermaid
 flowchart LR
-    A[Shared raw collectors] --> B[Telegram pipeline<br/>concise cards]
-    A --> C[Website pipeline<br/>batched Groq enrichment]
+    A[Shared raw collectors<br/>17 sections] --> B[Compact Telegram brief<br/>6-7 cards + inline buttons]
+    A --> C[Website pipeline<br/>batched Groq enrichment<br/>fa-skip optimization]
     C --> D[Per-section validator<br/>+ previous-valid fallback]
-    D --> E[manifest.json + 11 section JSONs]
-    E --> F[Vite static build<br/>GitHub Pages atomic deploy]
+    D --> E[manifest.json + 17 section JSONs]
+    E --> F[Vite static build<br/>6-room lazy-loaded SPA]
 ```
 
-**Separate from Telegram output.** Both Telegram and the website consume structured data from `collect_raw_snapshot()` in [`src/main.py`](src/main.py). The website never scrapes or parses Telegram messages. [`src/web_pipeline/enricher.py`](src/web_pipeline/enricher.py) runs its own batched Groq prompts for richer Persian summaries, expandable `key_points`, topic tags, and Hero importance hints, falling back cleanly to original source text and local keyword tagging when Groq is unavailable.
+### 6-Room Architecture & UI Features
 
-**Validated JSON with per-section fallback.** Every section file (`weather.json`, `news.json`, `hacker_news.json`, `sports.json`, `music.json`, `nasa.json`, `learning.json`, `vocabulary.json`, `calendar.json`, `poetry.json`, `fun.json`) wraps its payload in a versioned `metadata` envelope with explicit validation status. Before each scheduled build, [`src/web_pipeline/fetch_previous.py`](src/web_pipeline/fetch_previous.py) seeds the last live valid JSON files from GitHub Pages; if a collector fails or produces invalid output, the previous valid snapshot for that section is preserved and marked `fallback_used: true`. Corrupted files are rejected rather than copied. The browser validates `manifest.json` and every loaded section again at runtime with **Zod**. Generated JSON files are injected at build time and never committed to `main`.
-
-**Client-side personalization without a backend.** The top daily dashboard pairs an asymmetric personalized **Hero** with a four-widget rail (weather forecast, Jalali calendar, featured track, and NASA preview), followed by a category/keyword filter bar, a single-page **Content Hub** with domain-specific layouts, and a promotion band for Morning Bot and `@sentencedIntoMusic`. User profiles (interests, custom keywords, Hero priority, section visibility, and JSON export/import) stay strictly in browser `localStorage`—no user profile is ever written to Git, and no API key is ever exposed to the browser.
-
-**Fun corner and subtle Easter eggs.** [`src/fun.py`](src/fun.py) optionally collects SFW, non-spoiler image memes from [`meme-api.com`](https://meme-api.com) (with optional `API_LEAGUE_KEY` fallback), the daily [XKCD](https://xkcd.com) comic, a daily fact from [Useless Facts](https://uselessfacts.jsph.pl), and clean jokes from [JokeAPI](https://v2.jokeapi.dev) (`safe-mode`). On the website these power an opt-in Fun Corner plus three non-intrusive Easter eggs: pressing `M` (or triple-clicking the masthead title) opens a random meme/XKCD modal, a subtle margin note rotates a daily fact or joke, and empty search results show a friendly fallback.
+- **Apple / iOS Liquid Glass Floating Bottom Dock**: Full-width translucent glassmorphic navigation bar fixed at the bottom of the viewport across all 6 rooms:
+  1. **داشبورد (`#brief`)**: Zero-hole 4-card symmetric Bento Dashboard (Personal Command Card with minimal `S` monogram, live clock, Theme Picker, Bookmarks & Settings · Jalali Calendar · Live Mashhad Weather · Large-artwork Music of the Day) + a **5-slide Multi-Source Spotlight Slider** + visible **NASA APOD** photo card.
+  2. **اخبار ایران و جهان (`#news`)**: Prioritized Iranian news with extracted RSS/HTML photos, category/source filters, search, and sports results.
+  3. **میز کد و شغل (`#dev`)**: Resume-matched Jobinja & Telegram Career Radar (`0–100%` match badges + JobVision/LinkedIn links), GitHub trending repos, Hugging Face Daily Papers & Trending Models, and Hacker News.
+  4. **یادگیری و حافظ (`#learning`)**: Personal Markdown Knowledge Bank (with LTR ASCII sequence-diagram rendering), daily English vocabulary cards with audio, and the daily Hafez ghazal.
+  5. **رسانه، یوتیوب و بازی (`#media`)**: Shorts-free YouTube Radar split into **Persian** and **International** tabs, horizontal **Music Releases Slider**, cinema-style **2:3 Poster Grids** for Movies, Series & Books, Epic/GamerPower free games, and a literary manuscript card for the rotating Persian poet of the day.
+  6. **کانال‌های تلگرام (`#feeds`)**: Deduplicated, ad-filtered digest of 18 public Telegram channels with category tabs and instant search.
+- **5 Selectable Color Palettes + Light/Dark Mode**: Switch anytime via the **«تم»** picker (`Space Retro`, `Sage Vintage`, `Warm Coffee`, `Royal Navy`, `Crimson Classic`), persisted in `localStorage`.
+- **Category-Aware Illustrated Fallback Templates**: Every `<SafeImage />` across all rooms renders a theme-adaptive geometric SVG template if an image is missing or blocked by a client network.
+- **Per-Room Lazy Loading & `localStorage` Bookmarks**: Only active room JSON files are fetched on demand (cached in memory and validated at runtime with **Zod**), and users can bookmark jobs, repos, papers, videos, news, and Telegram posts locally with zero backend.
+- **Editable JSON Databases**: Customize feeds, channels, and career matching without touching Python code:
+  - [`data/sources.json`](data/sources.json) — Iranian & World RSS/JSON news feeds, 18 Telegram channels, Google Docs knowledge sources, and meme subreddits.
+  - [`data/youtube_channels.json`](data/youtube_channels.json) — 969 categorized YouTube channels (`enabled: true/false` toggles).
+  - [`data/career_profile.json`](data/career_profile.json) — Skills, target roles, scoring rules, and job board links.
 
 ### Publish on GitHub Pages
 
 1. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Optionally set Actions variable `TELEGRAM_BOT_URL` (`https://t.me/<bot_username>`) to show a direct bot button in the site promo band, and `API_LEAGUE_KEY` as a secret only if you want the optional meme fallback.
+2. Optionally set Actions variable/secret `WEBSITE_URL` to enable inline dashboard buttons in Telegram without exposing raw URLs in message text, `COMPACT_DIGEST` (`true` by default), and `TMDB_API_KEY` (optional; falls back to free iTunes Movies & TVMaze).
 3. Run **Actions → Deploy Morning Intelligence Website → Run workflow** (or push to `main`). The workflow also runs daily on schedule (`42 3 * * *`) independently of Telegram delivery.
 
-For a local web build and preview:
+For a local web build, offline test suite (`205` unit tests), and preview:
 
 ```bash
+# Run all 205 offline Python unit tests.
+python -m unittest discover -s tests
+
 # Export validated website JSON snapshots locally without sending Telegram messages.
 python -m src.main --web-only --export-web-data web/public/data
 

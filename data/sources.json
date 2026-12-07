@@ -1,28 +1,201 @@
 {
-  "version": 1,
+  "version": 2,
   "news_feeds": [
     {
-      "category": "جهان و جامعه",
-      "source": "BBC",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "category": "فناوری ایران",
+      "source": "دیجیاتو",
+      "url": "https://digiato.com/feed",
+      "lang": "fa",
+      "exclude_url_patterns": [
+        "/promoted/"
+      ],
       "enabled": true
     },
     {
-      "category": "اقتصاد",
-      "source": "BBC",
-      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "category": "فناوری ایران",
+      "source": "دیجی‌کالا مگ",
+      "url": "https://www.digikala.com/mag/feed/",
+      "lang": "fa",
+      "exclude_url_patterns": [
+        "/promoted/",
+        "/advertorial/"
+      ],
       "enabled": true
     },
     {
-      "category": "فرهنگ و هنر",
-      "source": "BBC",
-      "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      "category": "اخبار ایران",
+      "source": "ایسنا",
+      "url": "https://www.isna.ir/rss",
+      "lang": "fa",
+      "enabled": true
+    },
+    {
+      "category": "اخبار ایران",
+      "source": "مهر",
+      "url": "https://www.mehrnews.com/rss",
+      "lang": "fa",
+      "enabled": true
+    },
+    {
+      "category": "اخبار ایران",
+      "source": "ایرنا",
+      "url": "https://www.irna.ir/rss",
+      "lang": "fa",
+      "enabled": true
+    },
+    {
+      "category": "اخبار ایران",
+      "source": "خبرفوری",
+      "url": "https://www.khabarfoori.com/feeds/",
+      "lang": "fa",
       "enabled": true
     },
     {
       "category": "علم و فناوری",
       "source": "BBC",
       "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "category": "جهان و جامعه",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "category": "اقتصاد",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "category": "فرهنگ و هنر",
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+      "lang": "en",
+      "enabled": true
+    }
+  ],
+  "json_news_feeds": [
+    {
+      "id": "zoomit",
+      "category": "فناوری ایران",
+      "source": "زومیت",
+      "url": "https://api2.zoomit.ir/editorial/api/articles/browse?sort=Newest&publishDate=All&readingTime=All&pageNumber=1&PageSize=10",
+      "lang": "fa",
+      "enabled": true
+    }
+  ],
+  "telegram_channels": [
+    {
+      "username": "hiringmashhad",
+      "name": "استخدام مشهد",
+      "category": "jobs",
+      "enabled": true
+    },
+    {
+      "username": "job_farsi",
+      "name": "جاب فارسی",
+      "category": "jobs",
+      "enabled": true
+    },
+    {
+      "username": "devtwitter",
+      "name": "DevTwitter",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "jadivarlog",
+      "name": "جادی (var/log)",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "mozhganetaati_dev",
+      "name": "مژگان طاعتی (Dev)",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "ArchiveDevs",
+      "name": "ArchiveDevs",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "linuxtnt",
+      "name": "Linux TNT",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "Linuxor",
+      "name": "Linuxor",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "RepoFA",
+      "name": "RepoFA",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "MohammadAliAnsari",
+      "name": "محمدعلی انصاری",
+      "category": "dev",
+      "enabled": true
+    },
+    {
+      "username": "Digiato",
+      "name": "دیجیاتو",
+      "category": "tech",
+      "enabled": true
+    },
+    {
+      "username": "thezoomit",
+      "name": "زومیت",
+      "category": "tech",
+      "enabled": true
+    },
+    {
+      "username": "techsharkkkk",
+      "name": "TechShark",
+      "category": "tech",
+      "enabled": true
+    },
+    {
+      "username": "BAFO_channel",
+      "name": "BAFO",
+      "category": "tech",
+      "enabled": true
+    },
+    {
+      "username": "tehranpodcast",
+      "name": "تهران پادکست",
+      "category": "culture_fun",
+      "enabled": true
+    },
+    {
+      "username": "seyed_bax",
+      "name": "سید بکس",
+      "category": "culture_fun",
+      "enabled": true
+    },
+    {
+      "username": "quote",
+      "name": "Quote",
+      "category": "culture_fun",
+      "enabled": true
+    },
+    {
+      "username": "programmerjokes",
+      "name": "Programmer Jokes",
+      "category": "culture_fun",
       "enabled": true
     }
   ],

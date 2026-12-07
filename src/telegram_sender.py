@@ -114,17 +114,19 @@ def _send_text_chunk(text, entities, reply_markup=None):
     return _post("sendMessage", json.dumps(payload).encode(), "application/json")
 
 
-def _send_photo_chunk(photo_url, caption, entities):
+def _send_photo_chunk(photo_url, caption, entities, reply_markup=None):
     payload = {"chat_id": _resolve_target(), "photo": photo_url,
                "caption": caption, "caption_entities": entities}
+    if reply_markup is not None:
+        payload["reply_markup"] = reply_markup
     return _post("sendPhoto", json.dumps(payload).encode(), "application/json", timeout=45)
 
 
-def _send_best_photo(photo_url, caption, entities):
+def _send_best_photo(photo_url, caption, entities, reply_markup=None):
     variants = photo_variants(photo_url)
     for index, candidate in enumerate(variants):
         try:
-            return _send_photo_chunk(candidate, caption, entities)
+            return _send_photo_chunk(candidate, caption, entities, reply_markup=reply_markup)
         except RecipientUnavailableError:
             raise
         except TelegramError as exc:
@@ -147,25 +149,31 @@ def send_photo(photo_url, caption=""):
     return _send_best_photo(photo_url, caption, entities)
 
 
-def send_illustrated_message(text, image_url=""):
+def send_illustrated_message(text, image_url="", *, reply_markup=None):
     """Use a photo card when available, preserving all text on overflow or failure."""
     image_url = safe_url(image_url)
     if not image_url:
-        return send_message(text)
-    chunks = iter(split_message(text, limit=1024))
-    caption, entities = next(chunks, ("", []))
+        return send_message(text, reply_markup=reply_markup)
+    chunks = list(split_message(text, limit=1024))
+    if not chunks:
+        return []
+    caption, entities = chunks[0]
+    rest = chunks[1:]
     try:
-        photo_result = _send_best_photo(image_url, caption, entities)
+        photo_result = _send_best_photo(
+            image_url, caption, entities, reply_markup=reply_markup if not rest else None
+        )
     except RecipientUnavailableError:
         raise
     except TelegramError as exc:
         LOGGER.warning("Photo unavailable; sending text instead: %s", exc)
-        return send_message(text)
+        return send_message(text, reply_markup=reply_markup)
     responses = [photo_result]
     # Keep continuation outside the photo fallback: already-delivered text must
     # never be replayed when only a later continuation fails.
-    for chunk, chunk_entities in chunks:
-        responses.append(_send_text_chunk(chunk, chunk_entities))
+    for idx, (chunk, chunk_entities) in enumerate(rest):
+        is_last = idx == len(rest) - 1
+        responses.append(_send_text_chunk(chunk, chunk_entities, reply_markup if is_last else None))
     return responses
 
 

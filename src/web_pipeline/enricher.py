@@ -156,8 +156,13 @@ def enrich_news_and_hn(raw_news, raw_hn):
             "summary": item.get("summary", ""),
         }
         for key, (_, category, item) in originals.items()
+        if item.get("lang", "en") != "fa"
     ]
-    raw_records = _call_groq_web(WEB_NEWS_PROMPT + json.dumps(prompt_items, ensure_ascii=False))
+    raw_records = (
+        _call_groq_web(WEB_NEWS_PROMPT + json.dumps(prompt_items, ensure_ascii=False))
+        if prompt_items
+        else []
+    )
     by_id = {}
     for rec in raw_records or []:
         if not isinstance(rec, dict):
@@ -193,6 +198,7 @@ def enrich_news_and_hn(raw_news, raw_hn):
             "topics": topics,
             "importance": ai["importance"] if ai else 5,
             "ai_enriched": bool(ai),
+            "lang": orig.get("lang", "en"),
             "source": writer.plain_field(orig.get("source", ""), 80),
             "url": safe_url(orig.get("link", "")),
             "published_at": orig.get("published_at", ""),

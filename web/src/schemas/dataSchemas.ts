@@ -100,6 +100,7 @@ export const NewsItemSchema = z.object({
   topics: z.array(z.string()).default([]),
   importance: z.number().min(1).max(10).default(5),
   ai_enriched: z.boolean().default(false),
+  lang: z.enum(['en', 'fa']).optional().default('en'),
   source: z.string().default(''),
   url: SafeUrlSchema,
   published_at: z.string().optional().default(''),
@@ -319,6 +320,227 @@ export const FunEnvelopeSchema = makeEnvelope(
   }),
 );
 
+export const YoutubeEnvelopeSchema = makeEnvelope(
+  z.object({
+    channels_checked: z.number().default(0),
+    new_today_count: z.number().default(0),
+    categories: z.array(z.string()).default([]),
+    items: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          title: z.string().min(1),
+          description: z.string().optional().default(''),
+          url: SafeUrlSchema,
+          thumbnail_url: SafeUrlSchema.optional().default(''),
+          channel_name: z.string().optional().default(''),
+          channel_handle: z.string().optional().default(''),
+          category: z.string().optional().default('general'),
+          lang: z.enum(['fa', 'en']).optional().default('en'),
+          published_at: z.string().optional().default(''),
+          is_new_today: z.boolean().optional().default(false),
+          views: z.number().optional().default(0),
+        }),
+      )
+      .min(1),
+  }),
+);
+
+export const TelegramEnvelopeSchema = makeEnvelope(
+  z.object({
+    channels_checked: z.number().default(0),
+    categories: z.array(z.string()).default([]),
+    items: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          username: z.string().min(1),
+          channel_name: z.string().optional().default(''),
+          category: z.string().optional().default('general'),
+          title: z.string().optional().default(''),
+          text: z.string().min(1),
+          url: SafeUrlSchema,
+          image_url: SafeUrlSchema.optional().default(''),
+          views: z.string().optional().default(''),
+          published_at: z.string().optional().default(''),
+        }),
+      )
+      .min(1),
+  }),
+);
+
+export const DevDeskEnvelopeSchema = makeEnvelope(
+  z.object({
+    github_repos: z
+      .array(
+        z.object({
+          name: z.string().optional().default(''),
+          full_name: z.string().min(1),
+          description: z.string().optional().default(''),
+          url: SafeUrlSchema,
+          stars: z.number().optional().default(0),
+          language: z.string().optional().default(''),
+          topics: z.array(z.string()).optional().default([]),
+          created_at: z.string().optional().default(''),
+        }),
+      )
+      .default([]),
+    hf_models: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          pipeline_tag: z.string().optional().default(''),
+          likes: z.number().optional().default(0),
+          downloads: z.number().optional().default(0),
+          url: SafeUrlSchema,
+        }),
+      )
+      .default([]),
+    hf_papers: z
+      .array(
+        z.object({
+          id: z.string().optional().default(''),
+          title: z.string().min(1),
+          summary: z.string().optional().default(''),
+          upvotes: z.number().optional().default(0),
+          published_at: z.string().optional().default(''),
+          url: SafeUrlSchema,
+        }),
+      )
+      .default([]),
+  }),
+);
+
+export const JobsEnvelopeSchema = makeEnvelope(
+  z.object({
+    candidate_headline: z.string().optional().default(''),
+    preferred_locations: z.array(z.string()).optional().default([]),
+    jobs: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          company: z.string().optional().default(''),
+          location: z.string().optional().default(''),
+          summary: z.string().optional().default(''),
+          url: SafeUrlSchema,
+          source: z.string().optional().default(''),
+          match_score: z.number().optional().default(0),
+          matched_skills: z.array(z.string()).optional().default([]),
+        }),
+      )
+      .default([]),
+    search_links: z
+      .array(
+        z.object({
+          id: z.string().optional().default(''),
+          name: z.string().min(1),
+          provider: z.string().optional().default(''),
+          url: SafeUrlSchema,
+        }),
+      )
+      .default([]),
+  }),
+);
+
+const GameItemSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().optional().default(''),
+  platform: z.string().optional().default('PC'),
+  status: z.string().optional().default('free_now'),
+  worth: z.string().optional().default('Free'),
+  end_date: z.string().optional().default(''),
+  image_url: SafeUrlSchema.optional().default(''),
+  url: SafeUrlSchema,
+});
+
+export const GamesEnvelopeSchema = makeEnvelope(
+  z.object({
+    epic_free: z.array(GameItemSchema).default([]),
+    giveaways: z.array(GameItemSchema).default([]),
+  }),
+);
+
+export const MediaHubEnvelopeSchema = makeEnvelope(
+  z.object({
+    books: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          author: z.string().optional().default(''),
+          year: z.union([z.number(), z.string()]).optional().default(''),
+          cover_url: SafeUrlSchema.optional().default(''),
+          url: SafeUrlSchema,
+          source: z.string().optional().default('Open Library'),
+        }),
+      )
+      .default([]),
+    movies: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          overview: z.string().optional().default(''),
+          release_date: z.string().optional().default(''),
+          rating: z.number().optional().default(0),
+          poster_url: SafeUrlSchema.optional().default(''),
+          url: SafeUrlSchema,
+          source: z.string().optional().default(''),
+        }),
+      )
+      .default([]),
+    series: z
+      .array(
+        z.object({
+          title: z.string().min(1),
+          overview: z.string().optional().default(''),
+          release_date: z.string().optional().default(''),
+          rating: z.number().optional().default(0),
+          poster_url: SafeUrlSchema.optional().default(''),
+          url: SafeUrlSchema,
+          source: z.string().optional().default(''),
+        }),
+      )
+      .default([]),
+    daily_poem: z
+      .object({
+        poet: z.string().optional().default(''),
+        title: z.string().min(1),
+        lines: z.array(z.string()).min(1),
+        source: z.string().optional().default('گنجور'),
+        source_url: SafeUrlSchema,
+      })
+      .nullable()
+      .optional(),
+  }),
+);
+
+export const MarketsEnvelopeSchema = makeEnvelope(
+  z.object({
+    source: z.string().optional().default('TGJU'),
+    items: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          name: z.string().min(1),
+          unit: z.string().optional().default('تومان'),
+          price: z.number(),
+          change_pct: z.number().optional().default(0),
+          direction: z.enum(['up', 'down', 'flat']).optional().default('flat'),
+          updated_jalali: z.string().optional().default(''),
+          history: z
+            .array(
+              z.object({
+                date: z.string(),
+                value: z.number(),
+              }),
+            )
+            .min(1),
+          source: z.string().optional().default('TGJU'),
+        }),
+      )
+      .min(1),
+  }),
+);
+
 export type Manifest = z.infer<typeof ManifestSchema>;
 export type WeatherEnvelope = z.infer<typeof WeatherEnvelopeSchema>;
 export type NewsEnvelope = z.infer<typeof NewsEnvelopeSchema>;
@@ -332,3 +554,10 @@ export type VocabularyEnvelope = z.infer<typeof VocabularyEnvelopeSchema>;
 export type CalendarEnvelope = z.infer<typeof CalendarEnvelopeSchema>;
 export type PoetryEnvelope = z.infer<typeof PoetryEnvelopeSchema>;
 export type FunEnvelope = z.infer<typeof FunEnvelopeSchema>;
+export type YoutubeEnvelope = z.infer<typeof YoutubeEnvelopeSchema>;
+export type TelegramEnvelope = z.infer<typeof TelegramEnvelopeSchema>;
+export type DevDeskEnvelope = z.infer<typeof DevDeskEnvelopeSchema>;
+export type JobsEnvelope = z.infer<typeof JobsEnvelopeSchema>;
+export type GamesEnvelope = z.infer<typeof GamesEnvelopeSchema>;
+export type MediaHubEnvelope = z.infer<typeof MediaHubEnvelopeSchema>;
+export type MarketsEnvelope = z.infer<typeof MarketsEnvelopeSchema>;

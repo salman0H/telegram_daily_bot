@@ -1,66 +1,215 @@
-/* Space · Retro Editorial Design System
- * Locked Palette: #202734 (Deep Navy) · #36415A (Slate Navy) · #B7D894 (Retro Sage) · #E0F8C7 (Pale Mint)
+/* Multi-Palette Editorial Bento Design System
+ * 5 Curated Palettes: Space Retro · Sage Vintage · Warm Coffee · Royal Navy · Crimson Classic
  */
 
 :root {
-  /* Core palette primitives */
-  --palette-navy-deep: #202734;
-  --palette-navy-slate: #36415A;
-  --palette-sage: #B7D894;
-  --palette-mint: #E0F8C7;
-
-  /* Typography */
   --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
   --font-en: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Geometry — crisp editorial corners, never bubbly */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 8px;
+  /* Modern Bento Radii */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
 
-  /* Spacing & Layout */
-  --container-max: 1220px;
+  --container-max: 1280px;
   --gutter: clamp(1rem, 2.5vw, 2rem);
 
-  /* Light Theme (Default when system is light) */
-  --bg-canvas: #F7FAF3;
+  /* Default: Space Retro Light */
+  --bg-canvas: #F5F8F1;
+  --bg-glow: radial-gradient(circle at 12% 0%, rgba(183, 216, 148, 0.24), transparent 46%),
+             radial-gradient(circle at 88% 8%, rgba(54, 65, 90, 0.10), transparent 40%);
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #EFF6E8;
+  --bg-surface-alt: #EDF4E4;
   --bg-accent-soft: #E0F8C7;
   --ink-primary: #202734;
   --ink-secondary: #36415A;
-  --ink-muted: #58647D;
+  --ink-muted: #5B6780;
   --ink-on-accent: #202734;
   --accent: #36415A;
   --accent-strong: #202734;
   --accent-mark: #B7D894;
   --rule: #D5E2C8;
-  --rule-strong: #202734;
+  --rule-strong: #36415A;
+  --shadow-card: 0 2px 12px rgba(25, 31, 42, 0.05);
+  --shadow-hover: 0 10px 26px rgba(25, 31, 42, 0.10);
   --status-ok: #2D6A3E;
   --status-warn: #9A5B13;
   --status-err: #9E2A2B;
-  --overlay: rgba(32, 39, 52, 0.56);
+  --overlay: rgba(25, 31, 42, 0.56);
 }
 
 :root[data-theme='dark'] {
-  --bg-canvas: #202734;
-  --bg-surface: #273042;
-  --bg-surface-alt: #2F3A4F;
-  --bg-accent-soft: #36415A;
-  --ink-primary: #E0F8C7;
-  --ink-secondary: #C6E2A8;
-  --ink-muted: #98ACC7;
-  --ink-on-accent: #202734;
+  --bg-canvas: #191F2A;
+  --bg-glow: radial-gradient(circle at 10% 0%, rgba(183, 216, 148, 0.11), transparent 45%),
+             radial-gradient(circle at 90% 10%, rgba(54, 65, 90, 0.35), transparent 45%);
+  --bg-surface: #222A39;
+  --bg-surface-alt: #2C364A;
+  --bg-accent-soft: #323F57;
+  --ink-primary: #EBF8DF;
+  --ink-secondary: #C8DFB1;
+  --ink-muted: #94A6C2;
+  --ink-on-accent: #191F2A;
   --accent: #B7D894;
   --accent-strong: #E0F8C7;
   --accent-mark: #B7D894;
-  --rule: #36415A;
+  --rule: #34415A;
   --rule-strong: #B7D894;
+  --shadow-card: 0 4px 16px rgba(5, 8, 14, 0.28);
+  --shadow-hover: 0 12px 28px rgba(5, 8, 14, 0.42);
   --status-ok: #B7D894;
   --status-warn: #E9C46A;
   --status-err: #E76F51;
-  --overlay: rgba(12, 16, 23, 0.75);
+  --overlay: rgba(10, 14, 22, 0.78);
+}
+
+/* ── Palette 2: Sage Vintage (#15370D · #728E6D · #E5CD82 · #FFF2B4) ── */
+:root[data-palette='sage'] {
+  --bg-canvas: #FAF8EE;
+  --bg-glow: radial-gradient(circle at 12% 0%, rgba(229, 205, 130, 0.28), transparent 46%),
+             radial-gradient(circle at 88% 8%, rgba(114, 142, 109, 0.16), transparent 42%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F4EED7;
+  --bg-accent-soft: #FFF2B4;
+  --ink-primary: #15370D;
+  --ink-secondary: #3E5A38;
+  --ink-muted: #657C61;
+  --ink-on-accent: #15370D;
+  --accent: #15370D;
+  --accent-strong: #15370D;
+  --accent-mark: #E5CD82;
+  --rule: #DDD5B6;
+  --rule-strong: #728E6D;
+}
+
+:root[data-palette='sage'][data-theme='dark'] {
+  --bg-canvas: #11290B;
+  --bg-glow: radial-gradient(circle at 10% 0%, rgba(229, 205, 130, 0.12), transparent 46%),
+             radial-gradient(circle at 90% 10%, rgba(114, 142, 109, 0.20), transparent 44%);
+  --bg-surface: #1A3B12;
+  --bg-surface-alt: #244C1B;
+  --bg-accent-soft: #2E5A24;
+  --ink-primary: #FFF7D6;
+  --ink-secondary: #E6DFBA;
+  --ink-muted: #A8BF9F;
+  --ink-on-accent: #15370D;
+  --accent: #E5CD82;
+  --accent-strong: #FFF2B4;
+  --accent-mark: #E5CD82;
+  --rule: #33582C;
+  --rule-strong: #E5CD82;
+}
+
+/* ── Palette 3: Warm Coffee (#09251C · #A55704 · #F3D2AF · #F8EADC) ── */
+:root[data-palette='coffee'] {
+  --bg-canvas: #FAF3EC;
+  --bg-glow: radial-gradient(circle at 12% 0%, rgba(243, 210, 175, 0.42), transparent 46%),
+             radial-gradient(circle at 88% 8%, rgba(165, 87, 4, 0.10), transparent 42%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F4E5D5;
+  --bg-accent-soft: #F3D2AF;
+  --ink-primary: #09251C;
+  --ink-secondary: #4B3A2C;
+  --ink-muted: #786250;
+  --ink-on-accent: #FFFFFF;
+  --accent: #A55704;
+  --accent-strong: #09251C;
+  --accent-mark: #A55704;
+  --rule: #E5CEB6;
+  --rule-strong: #A55704;
+}
+
+:root[data-palette='coffee'][data-theme='dark'] {
+  --bg-canvas: #081D16;
+  --bg-glow: radial-gradient(circle at 10% 0%, rgba(165, 87, 4, 0.18), transparent 46%),
+             radial-gradient(circle at 90% 10%, rgba(243, 210, 175, 0.08), transparent 44%);
+  --bg-surface: #102D24;
+  --bg-surface-alt: #193C31;
+  --bg-accent-soft: #244B3E;
+  --ink-primary: #F8EADC;
+  --ink-secondary: #E7CBB0;
+  --ink-muted: #9FB8AE;
+  --ink-on-accent: #09251C;
+  --accent: #F3D2AF;
+  --accent-strong: #F8EADC;
+  --accent-mark: #F3D2AF;
+  --rule: #254B3E;
+  --rule-strong: #F3D2AF;
+}
+
+/* ── Palette 4: Royal Navy (#010736 · #0D1C42 · #22396F · #FCF1D0) ── */
+:root[data-palette='royal'] {
+  --bg-canvas: #F7F5EE;
+  --bg-glow: radial-gradient(circle at 12% 0%, rgba(252, 241, 208, 0.55), transparent 48%),
+             radial-gradient(circle at 88% 8%, rgba(34, 57, 111, 0.10), transparent 42%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EFEBD9;
+  --bg-accent-soft: #FCF1D0;
+  --ink-primary: #0D1C42;
+  --ink-secondary: #22396F;
+  --ink-muted: #5C6A8F;
+  --ink-on-accent: #FFFFFF;
+  --accent: #22396F;
+  --accent-strong: #010736;
+  --accent-mark: #22396F;
+  --rule: #D6D0BC;
+  --rule-strong: #22396F;
+}
+
+:root[data-palette='royal'][data-theme='dark'] {
+  --bg-canvas: #050B2E;
+  --bg-glow: radial-gradient(circle at 10% 0%, rgba(34, 57, 111, 0.36), transparent 48%),
+             radial-gradient(circle at 90% 10%, rgba(252, 241, 208, 0.08), transparent 44%);
+  --bg-surface: #0D1C42;
+  --bg-surface-alt: #162959;
+  --bg-accent-soft: #22396F;
+  --ink-primary: #FCF1D0;
+  --ink-secondary: #DCD3B8;
+  --ink-muted: #92A4CE;
+  --ink-on-accent: #010736;
+  --accent: #FCF1D0;
+  --accent-strong: #FCF1D0;
+  --accent-mark: #FCF1D0;
+  --rule: #22396F;
+  --rule-strong: #FCF1D0;
+}
+
+/* ── Palette 5: Crimson Classic (#6D0808 · #2D0000 · #757D6F · #EEEAD7) ── */
+:root[data-palette='crimson'] {
+  --bg-canvas: #F7F5EC;
+  --bg-glow: radial-gradient(circle at 12% 0%, rgba(238, 234, 215, 0.6), transparent 46%),
+             radial-gradient(circle at 88% 8%, rgba(109, 8, 8, 0.09), transparent 42%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EEEAD7;
+  --bg-accent-soft: #F3E4E0;
+  --ink-primary: #2D0000;
+  --ink-secondary: #5A2C2C;
+  --ink-muted: #757D6F;
+  --ink-on-accent: #FFFFFF;
+  --accent: #6D0808;
+  --accent-strong: #2D0000;
+  --accent-mark: #6D0808;
+  --rule: #DCD6C0;
+  --rule-strong: #6D0808;
+}
+
+:root[data-palette='crimson'][data-theme='dark'] {
+  --bg-canvas: #210303;
+  --bg-glow: radial-gradient(circle at 10% 0%, rgba(109, 8, 8, 0.38), transparent 46%),
+             radial-gradient(circle at 90% 10%, rgba(117, 125, 111, 0.14), transparent 44%);
+  --bg-surface: #330808;
+  --bg-surface-alt: #471010;
+  --bg-accent-soft: #591616;
+  --ink-primary: #F5F2E4;
+  --ink-secondary: #DDD6BF;
+  --ink-muted: #B8A69E;
+  --ink-on-accent: #2D0000;
+  --accent: #EEEAD7;
+  --accent-strong: #F5F2E4;
+  --accent-mark: #EEEAD7;
+  --rule: #5E1D1D;
+  --rule-strong: #EEEAD7;
 }
 
 *,
@@ -78,6 +227,8 @@ body {
   margin: 0;
   font-family: var(--font-fa);
   background: var(--bg-canvas);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
   color: var(--ink-primary);
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
