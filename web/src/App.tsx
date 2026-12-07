@@ -11,6 +11,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { BookmarksDrawer } from './components/BookmarksDrawer';
+import { MobileRadialMenu } from './components/MobileRadialMenu';
 import { PersonalizationDrawer } from './components/PersonalizationDrawer';
 import { ThemePicker } from './components/ThemePicker';
 import { DevCareerRoom } from './components/rooms/DevCareerRoom';
@@ -64,6 +65,7 @@ export function App() {
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>(() => loadBookmarks());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
+  const [mobileThemeOpen, setMobileThemeOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [now, setNow] = useState<Date>(() => new Date());
   const [palette, setPalette] = useState<PaletteId>(() => loadSavedPalette());
@@ -341,34 +343,24 @@ export function App() {
         </nav>
       </div>
 
-      {/* Mobile-only floating utility pill (outside dock so it never overlaps tabs) */}
-      {(activeRoom !== 'brief' || showScrollTop) && (
-        <div className="ios-mobile-utils">
-          {activeRoom !== 'brief' && (
-            <>
-              <ThemePicker
-                palette={palette}
-                mode={theme}
-                onPaletteChange={setPalette}
-                onModeToggle={toggleTheme}
-              />
-              <button type="button" className="btn-ghost" onClick={() => setBookmarksOpen(true)}>
-                <Bookmark size={14} /> {bookmarks.length}
-              </button>
-            </>
-          )}
-          {showScrollTop && (
-            <button
-              type="button"
-              className="btn-icon ios-dock-top-btn"
-              aria-label="بازگشت به بالای صفحه"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            >
-              <ArrowUp size={15} />
-            </button>
-          )}
-        </div>
-      )}
+      {/* Mobile Quarter-Circle Radial Speed Dial (bottom-right above dock) */}
+      <MobileRadialMenu
+        bookmarksCount={bookmarks.length}
+        onOpenTheme={() => setMobileThemeOpen(true)}
+        onOpenBookmarks={() => setBookmarksOpen(true)}
+        onScrollTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      />
+
+      {/* macOS-style Glass Theme Modal triggered by MobileRadialMenu */}
+      <ThemePicker
+        palette={palette}
+        mode={theme}
+        onPaletteChange={setPalette}
+        onModeToggle={toggleTheme}
+        forceModalOpen={mobileThemeOpen}
+        onForceModalClose={() => setMobileThemeOpen(false)}
+        hideTrigger
+      />
     </ConfigProvider>
   );
 }

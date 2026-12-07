@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Drawer, Popover } from 'antd';
+import { Modal, Popover } from 'antd';
 import { Check, Moon, Palette, Sun } from 'lucide-react';
 import { PALETTE_LIST, PaletteId } from '../styles/themes';
 
@@ -8,6 +8,10 @@ interface ThemePickerProps {
   mode: 'light' | 'dark';
   onPaletteChange: (next: PaletteId) => void;
   onModeToggle: () => void;
+  /** Optional controlled open state for external triggers (e.g., MobileRadialMenu) */
+  forceModalOpen?: boolean;
+  onForceModalClose?: () => void;
+  hideTrigger?: boolean;
 }
 
 export function ThemePicker({
@@ -15,6 +19,9 @@ export function ThemePicker({
   mode,
   onPaletteChange,
   onModeToggle,
+  forceModalOpen,
+  onForceModalClose,
+  hideTrigger = false,
 }: ThemePickerProps) {
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
@@ -29,10 +36,17 @@ export function ThemePicker({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  const isControlledModal = forceModalOpen !== undefined;
+  const modalVisible = isControlledModal ? forceModalOpen : open;
+  const closeModal = () => {
+    if (isControlledModal) onForceModalClose?.();
+    else setOpen(false);
+  };
+
   const panel = (
     <div className="theme-picker-panel">
       <div className="theme-picker-head">
-        <span style={{ fontWeight: 700, fontSize: '0.86rem' }}>انتخاب تم و رنگ‌بندی</span>
+        <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>انتخاب تم و رنگ‌بندی</span>
         <button type="button" className="btn-ghost" onClick={onModeToggle}>
           {mode === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
           <span>{mode === 'dark' ? 'حالت روشن' : 'حالت تیره'}</span>
@@ -48,7 +62,7 @@ export function ThemePicker({
               className={`theme-palette-opt ${active ? 'active' : ''}`}
               onClick={() => {
                 onPaletteChange(p.id);
-                if (isMobile) setOpen(false);
+                if (isMobile || isControlledModal) closeModal();
               }}
             >
               <div className="theme-swatch-row">
@@ -68,23 +82,26 @@ export function ThemePicker({
     </div>
   );
 
-  if (isMobile) {
+  if (isMobile || isControlledModal) {
     return (
       <>
-        <button type="button" className="btn-ghost" aria-label="انتخاب تم" onClick={() => setOpen(true)}>
-          <Palette size={14} /> تم
-        </button>
-        <Drawer
-          placement="bottom"
-          open={open}
-          onClose={() => setOpen(false)}
-          height="auto"
-          styles={{ body: { padding: '1rem 1.15rem 1.5rem' } }}
-          title={null}
+        {!hideTrigger && (
+          <button type="button" className="btn-ghost" aria-label="انتخاب تم" onClick={() => setOpen(true)}>
+            <Palette size={14} /> تم
+          </button>
+        )}
+        <Modal
+          open={modalVisible}
+          onCancel={closeModal}
+          footer={null}
+          width={320}
           closable={false}
+          className="macos-glass-modal"
+          wrapClassName="macos-stack-wrap"
+          transitionName="macos-stack"
         >
           {panel}
-        </Drawer>
+        </Modal>
       </>
     );
   }
