@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
 import {
   Bookmark,
   Briefcase,
@@ -20,12 +20,16 @@ import { fetchLiveWeather, LiveWeatherData, PRESET_CITIES } from '../../services
 import { UserProfile } from '../../services/profileService';
 import { PaletteId } from '../../styles/themes';
 import { BrandLogo } from '../BrandLogo';
-import { SafeImage } from '../SafeImage';
+import { FallbackKind, SafeImage } from '../SafeImage';
 import { ThemePicker } from '../ThemePicker';
+
+const SLIDE_DURATION_MS = 8000;
+const PROGRESS_TICK_MS = 50;
 
 interface SpotlightSlide {
   id: string;
   tag: string;
+  shortLabel: string;
   source: string;
   title: string;
   summary: string;
@@ -34,6 +38,8 @@ interface SpotlightSlide {
   url: string;
   room: RoomId;
   roomLabel: string;
+  kind: FallbackKind;
+  isPortrait?: boolean;
 }
 
 interface Props {
@@ -70,6 +76,11 @@ export function DashboardGrid({
 }: Props) {
   const [liveWeather, setLiveWeather] = useState<LiveWeatherData | null>(null);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const touchDeltaXRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -84,7 +95,7 @@ export function DashboardGrid({
     };
   }, []);
 
-  // Build mixed curated spotlight slides (Iranian photo news + Free Game + YouTube + Movie)
+  // Build mixed curated spotlight slides (Iranian photo news + YouTube + Free Game + Movie)
   const slides = useMemo<SpotlightSlide[]>(() => {
     const out: SpotlightSlide[] = [];
     const newsItems = data.news?.data.items ?? [];
@@ -92,10 +103,11 @@ export function DashboardGrid({
     const anyPhotoNews = newsItems.filter((n) => n.image?.url);
     const topNews = [...iranPhotoNews, ...anyPhotoNews.filter((n) => !iranPhotoNews.includes(n))].slice(0, 2);
 
-    for (const n of topNews) {
+    for (const [idx, n] of topNews.entries()) {
       out.push({
         id: `slide-news-${n.id}`,
         tag: n.category,
+        shortLabel: idx === 0 ? 'خبر اول' : 'خبر',
         source: n.source,
         title: n.title,
         summary: n.summary,
@@ -104,6 +116,7 @@ export function DashboardGrid({
         url: n.url,
         room: 'news',
         roomLabel: 'همه اخبار',
+        kind: 'news',
       });
     }
 
@@ -112,13 +125,15 @@ export function DashboardGrid({
       out.push({
         id: `slide-yt-${yt.id}`,
         tag: 'ویدیوی تازهٔ یوتیوب',
+        shortLabel: 'یوتیوب',
         source: yt.channel_handle || yt.channel_name,
         title: yt.title,
         summary: yt.description,
         imageUrl: yt.thumbnail_url,
         url: yt.url,
         room: 'media',
-        roomLabel: 'بخش رسانه و یوتیوب',
+        roomLabel: 'رسانه و یوتیوب',
+        kind: 'youtube',
       });
     }
 
@@ -127,13 +142,15 @@ export function DashboardGrid({
       out.push({
         id: `slide-game-${game.url}`,
         tag: 'بازی رایگان امروز',
+        shortLabel: 'بازی رایگان',
         source: game.platform,
         title: game.title,
         summary: game.description,
         imageUrl: game.image_url,
         url: game.url,
         room: 'media',
-        roomLabel: 'همه بازی‌های رایگان',
+        roomLabel: 'بازی‌های رایگان',
+        kind: 'games',
       });
     }
 
@@ -142,6 +159,7 @@ export function DashboardGrid({
       out.push({
         id: `slide-movie-${movie.url}`,
         tag: 'فیلم ترند هفته',
+        shortLabel: 'فیلم',
         source: movie.source || 'Cinema',
         title: movie.title,
         summary: movie.overview,
@@ -149,22 +167,82 @@ export function DashboardGrid({
         url: movie.url,
         room: 'media',
         roomLabel: 'سینما و کتاب',
+        kind: 'movies',
+        isPortrait: true,
       });
     }
 
     return out;
   }, [data.news, data.youtube, data.games, data.media_hub]);
 
-  // Auto-advance spotlight slider every 9 seconds
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const id = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % slides.length);
-    }, 9000);
-    return () => window.clearInterval(id);
-  }, [slides.length]);
+  const safeSlideIdx = slides.length > 0 ? slideIdx % slides.length : 0;
 
-  const activeSlide = slides[slideIdx % Math.max(slides.length, 1)] || null;
+  const goToSlide = useCallback(
+    (nextIndex: number) => {
+      if (slides.length === 0) return;
+      const normalized = ((nextIndex % slides.length) + slides.length) % slides.length;
+      setSlideIdx(normalized);
+      setProgress(0);
+    },
+    [slides.length],
+  );
+
+  const goNext = useCallback(() => {
+    goToSlide(safeSlideIdx + 1);
+  }, [goToSlide, safeSlideIdx]);
+
+  const goPrev = useCallback(() => {
+    goToSlide(safeSlideIdx - 1);
+  }, [goToSlide, safeSlideIdx]);
+
+  // Auto-advance spotlight slider with smooth progress bar & pause-on-hover/touch
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused) return;
+    const step = (PROGRESS_TICK_MS / SLIDE_DURATION_MS) * 100;
+    const id = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev + step >= 100) {
+          setSlideIdx((curr) => (curr + 1) % slides.length);
+          return 0;
+        }
+        return prev + step;
+      });
+    }, PROGRESS_TICK_MS);
+    return () => window.clearInterval(id);
+  }, [slides.length, isPaused]);
+
+  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    touchDeltaXRef.current = 0;
+    setIsPaused(true);
+  };
+
+  const handleTouchMove = (e: TouchEvent<HTMLElement>) => {
+    if (!touchStartRef.current || !e.touches[0]) return;
+    const dx = e.touches[0].clientX - touchStartRef.current.x;
+    const dy = e.touches[0].clientY - touchStartRef.current.y;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      touchDeltaXRef.current = dx;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    const dx = touchDeltaXRef.current;
+    if (Math.abs(dx) > 45 && slides.length > 1) {
+      if (dx > 0) {
+        goNext();
+      } else {
+        goPrev();
+      }
+    }
+    touchStartRef.current = null;
+    touchDeltaXRef.current = 0;
+    setIsPaused(false);
+  };
+
+  const activeSlide = slides[safeSlideIdx] || null;
   const featuredTrack =
     data.music?.data.featured || data.music?.data.chart?.[0] || data.music?.data.new_releases?.[0] || null;
   const cal = data.calendar?.data || null;
@@ -323,86 +401,170 @@ export function DashboardGrid({
         </article>
       </div>
 
-      {/* Row 2: Interactive Multi-Source Spotlight Slider + Visible NASA APOD */}
+      {/* Row 2: Cinematic Full-Bleed Spotlight Slider (Model 1) + Visible NASA APOD */}
       <div className="bento-row-bottom">
         {activeSlide && (
-          <article className="bento-card bento-hero-story">
-            {activeSlide.imageUrl && (
-              <a href={activeSlide.url} target="_blank" rel="noreferrer" className="bento-hero-media">
-                <SafeImage
-                  url={activeSlide.imageUrl}
-                  fallbackUrl={activeSlide.fallbackUrl}
-                  alt={activeSlide.title}
-                  source={activeSlide.source}
-                />
-              </a>
-            )}
-            <div className="bento-hero-content">
-              <div className="intel-card-top">
-                <div className="bento-hero-tags">
-                  <span className="match-badge">{activeSlide.tag}</span>
-                  <span className="source-pill">{activeSlide.source}</span>
-                </div>
-                {slides.length > 1 && (
-                  <div className="slider-controls">
-                    <button
-                      type="button"
-                      className="bookmark-btn"
-                      aria-label="اسلاید قبلی"
-                      onClick={() => setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)}
-                    >
-                      <ChevronRight size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      className="bookmark-btn"
-                      aria-label="اسلاید بعدی"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
-                    >
-                      <ChevronLeft size={14} />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <h2 className="bento-hero-title" dir="auto">
-                <a href={activeSlide.url} target="_blank" rel="noreferrer">
-                  {activeSlide.title}
-                </a>
-              </h2>
-              {activeSlide.summary && (
-                <p className="bento-hero-summary" dir="auto">
-                  {activeSlide.summary}
-                </p>
-              )}
-
-              <div className="bento-hero-footer">
-                <a href={activeSlide.url} target="_blank" rel="noreferrer" className="btn-solid">
-                  مشاهدهٔ کامل <ExternalLink size={13} />
-                </a>
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  onClick={() => onSwitchRoom(activeSlide.room)}
-                >
-                  {activeSlide.roomLabel}
-                </button>
-              </div>
-
-              {slides.length > 1 && (
-                <div className="slider-dots">
-                  {slides.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      aria-label={`اسلاید ${idx + 1}`}
-                      className={`slider-dot ${idx === slideIdx ? 'active' : ''}`}
-                      onClick={() => setSlideIdx(idx)}
+          <article
+            className={`bento-card cinema-spotlight ${isPaused ? 'is-paused' : ''}`}
+            aria-roledescription="carousel"
+            aria-label="برگزیده‌های امروز"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocus={() => setIsPaused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setIsPaused(false);
+              }
+            }}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
+          >
+            {/* Full-bleed crossfade background layers */}
+            <div className="cinema-spotlight-stage" aria-hidden="true">
+              {slides.map((s, idx) => {
+                const isActive = idx === safeSlideIdx;
+                return (
+                  <div
+                    key={s.id}
+                    className={`cinema-spotlight-layer ${isActive ? 'is-active' : ''} ${
+                      s.isPortrait ? 'is-portrait' : ''
+                    }`}
+                  >
+                    <SafeImage
+                      url={s.imageUrl}
+                      fallbackUrl={s.fallbackUrl}
+                      alt={s.title}
+                      source={s.source}
+                      kind={s.kind}
+                      className={s.isPortrait ? 'cinema-bg-blur' : 'cinema-bg-img'}
                     />
-                  ))}
+                    {s.isPortrait && s.imageUrl && (
+                      <div className="cinema-portrait-frame">
+                        <SafeImage
+                          url={s.imageUrl}
+                          fallbackUrl={s.fallbackUrl}
+                          alt={s.title}
+                          source={s.source}
+                          kind={s.kind}
+                          className="safe-img"
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <div className="cinema-spotlight-scrim" />
+            </div>
+
+            {/* Top bar: Category tags + Large Glass Controls */}
+            <div className="cinema-spotlight-top">
+              <div className="bento-hero-tags">
+                <span className="match-badge">{activeSlide.tag}</span>
+                <span className="cinema-source-pill">{activeSlide.source}</span>
+              </div>
+              {slides.length > 1 && (
+                <div className="cinema-nav-cluster">
+                  <span className="cinema-counter" aria-live="polite">
+                    {safeSlideIdx + 1} / {slides.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="cinema-arrow-btn"
+                    aria-label="اسلاید قبلی"
+                    onClick={goPrev}
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="cinema-arrow-btn"
+                    aria-label="اسلاید بعدی"
+                    onClick={goNext}
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
                 </div>
               )}
             </div>
+
+            {/* Bottom overlay: Copy + CTAs + Clickable Thumbnail Strip */}
+            <div className="cinema-spotlight-bottom">
+              <div key={activeSlide.id} className="cinema-spotlight-copy">
+                <h2 className="cinema-spotlight-title" dir="auto">
+                  <a href={activeSlide.url} target="_blank" rel="noreferrer">
+                    {activeSlide.title}
+                  </a>
+                </h2>
+                {activeSlide.summary && (
+                  <p className="cinema-spotlight-summary" dir="auto">
+                    {activeSlide.summary}
+                  </p>
+                )}
+                <div className="cinema-spotlight-actions">
+                  <a href={activeSlide.url} target="_blank" rel="noreferrer" className="cinema-cta-primary">
+                    مشاهدهٔ کامل <ExternalLink size={14} />
+                  </a>
+                  <button
+                    type="button"
+                    className="cinema-cta-glass"
+                    onClick={() => onSwitchRoom(activeSlide.room)}
+                  >
+                    {activeSlide.roomLabel}
+                  </button>
+                </div>
+              </div>
+
+              {slides.length > 1 && (
+                <div className="cinema-thumbs-rail" role="tablist" aria-label="انتخاب اسلاید برگزیده">
+                  {slides.map((s, idx) => {
+                    const isActive = idx === safeSlideIdx;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`${s.shortLabel}: ${s.title}`}
+                        title={`${s.tag} — ${s.title}`}
+                        className={`cinema-thumb-card ${isActive ? 'active' : ''}`}
+                        onClick={() => goToSlide(idx)}
+                      >
+                        <SafeImage
+                          url={s.imageUrl}
+                          fallbackUrl={s.fallbackUrl}
+                          alt={s.title}
+                          source={s.source}
+                          kind={s.kind}
+                          className="cinema-thumb-img"
+                        />
+                        <span className="cinema-thumb-scrim" />
+                        <span className="cinema-thumb-label">{s.shortLabel}</span>
+                        {isActive && (
+                          <span className="cinema-thumb-progress" aria-hidden="true">
+                            <span
+                              className="cinema-thumb-progress-fill"
+                              style={{ width: `${Math.min(progress, 100)}%` }}
+                            />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Bottom slim progress bar across the card */}
+            {slides.length > 1 && (
+              <div className="cinema-progress-track" aria-hidden="true">
+                <div
+                  className="cinema-progress-fill"
+                  style={{ width: `${Math.min(progress, 100)}%` }}
+                />
+              </div>
+            )}
           </article>
         )}
 
