@@ -20,6 +20,39 @@ interface SafeImageProps {
   kind?: FallbackKind;
   className?: string;
   placeholderLabel?: string;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  maxWidth?: number;
+}
+
+function optimizeImageUrl(rawUrl?: string, maxWidth?: number): string | undefined {
+  if (!rawUrl || !maxWidth) return rawUrl;
+  try {
+    const parsed = new URL(rawUrl);
+    // Apple / iTunes artwork CDN supports dynamic square/portrait resizing + JPG conversion
+    if (parsed.hostname.endsWith('mzstatic.com')) {
+      const sized = parsed.pathname.replace(
+        /\/(\d+)x(\d+)([a-z]{2})\.(png|jpe?g|webp)$/i,
+        (_match, wStr: string, hStr: string, mode: string) => {
+          const w = Number(wStr);
+          const h = Number(hStr);
+          if (!Number.isFinite(w) || !Number.isFinite(h) || w <= maxWidth) {
+            return _match;
+          }
+          const nextW = Math.round(maxWidth);
+          const nextH = Math.max(1, Math.round((h / w) * nextW));
+          return `/${nextW}x${nextH}${mode}.jpg`;
+        },
+      );
+      if (sized !== parsed.pathname) {
+        parsed.pathname = sized;
+        return parsed.toString();
+      }
+    }
+  } catch {
+    return rawUrl;
+  }
+  return rawUrl;
 }
 
 function inferKind(source?: string, kind?: FallbackKind): FallbackKind {
@@ -54,14 +87,28 @@ export function SafeImage({
   kind,
   className = 'safe-img',
   placeholderLabel,
+  loading = 'lazy',
+  fetchPriority,
+  maxWidth,
 }: SafeImageProps) {
-  const [stage, setStage] = useState<'primary' | 'fallback' | 'broken'>(url ? 'primary' : 'broken');
+  const optimizedUrl = optimizeImageUrl(url, maxWidth);
+  const hasOptimized = Boolean(optimizedUrl && optimizedUrl !== url);
+  const [stage, setStage] = useState<'optimized' | 'primary' | 'fallback' | 'broken'>(
+    hasOptimized ? 'optimized' : url ? 'primary' : 'broken',
+  );
 
   useEffect(() => {
-    setStage(url ? 'primary' : 'broken');
-  }, [url]);
+    setStage(hasOptimized ? 'optimized' : url ? 'primary' : 'broken');
+  }, [url, hasOptimized]);
 
-  const activeSrc = stage === 'primary' ? url : stage === 'fallback' ? fallbackUrl : '';
+  const activeSrc =
+    stage === 'optimized'
+      ? optimizedUrl
+      : stage === 'primary'
+        ? url
+        : stage === 'fallback'
+          ? fallbackUrl
+          : '';
 
   if (stage === 'broken' || !activeSrc) {
     const resolvedKind = inferKind(source, kind);
@@ -91,11 +138,14 @@ export function SafeImage({
     <img
       src={activeSrc}
       alt={alt}
-      loading="lazy"
+      loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
       className={className}
       onError={() => {
-        if (stage === 'primary' && fallbackUrl && fallbackUrl !== url) {
+        if (stage === 'optimized' && url) {
+          setStage('primary');
+        } else if ((stage === 'optimized' || stage === 'primary') && fallbackUrl && fallbackUrl !== url) {
           setStage('fallback');
         } else {
           setStage('broken');

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { ConfigProvider } from 'antd';
 import {
   ArrowUp,
@@ -10,16 +10,25 @@ import {
   Newspaper,
   Radio,
 } from 'lucide-react';
-import { BookmarksDrawer } from './components/BookmarksDrawer';
 import { MobileRadialMenu } from './components/MobileRadialMenu';
-import { PersonalizationDrawer } from './components/PersonalizationDrawer';
 import { ThemePicker } from './components/ThemePicker';
-import { DevCareerRoom } from './components/rooms/DevCareerRoom';
-import { FeedsRoom } from './components/rooms/FeedsRoom';
-import { LearningRoom } from './components/rooms/LearningRoom';
-import { MediaRoom } from './components/rooms/MediaRoom';
-import { NewsRoom } from './components/rooms/NewsRoom';
 import { DashboardGrid } from './components/widgets/DashboardGrid';
+
+const NewsRoom = lazy(() => import('./components/rooms/NewsRoom').then((m) => ({ default: m.NewsRoom })));
+const DevCareerRoom = lazy(() =>
+  import('./components/rooms/DevCareerRoom').then((m) => ({ default: m.DevCareerRoom })),
+);
+const LearningRoom = lazy(() =>
+  import('./components/rooms/LearningRoom').then((m) => ({ default: m.LearningRoom })),
+);
+const MediaRoom = lazy(() => import('./components/rooms/MediaRoom').then((m) => ({ default: m.MediaRoom })));
+const FeedsRoom = lazy(() => import('./components/rooms/FeedsRoom').then((m) => ({ default: m.FeedsRoom })));
+const BookmarksDrawer = lazy(() =>
+  import('./components/BookmarksDrawer').then((m) => ({ default: m.BookmarksDrawer })),
+);
+const PersonalizationDrawer = lazy(() =>
+  import('./components/PersonalizationDrawer').then((m) => ({ default: m.PersonalizationDrawer })),
+);
 import {
   BookmarkItem,
   loadBookmarks,
@@ -218,79 +227,89 @@ export function App() {
           />
         )}
 
-        {/* Room 2: Iranian & World News + Markets + Sports */}
-        {data && activeRoom === 'news' && (
-          <NewsRoom
-            news={data.news}
-            markets={data.markets}
-            sports={data.sports}
-            profile={profile}
-            loading={roomLoading}
-            bookmarks={bookmarks}
-            onToggleBookmark={handleToggleBookmark}
-          />
-        )}
+        <Suspense fallback={<div className="room-loading">در حال بارگذاری بخش...</div>}>
+          {/* Room 2: Iranian & World News + Markets + Sports */}
+          {data && activeRoom === 'news' && (
+            <NewsRoom
+              news={data.news}
+              markets={data.markets}
+              sports={data.sports}
+              profile={profile}
+              loading={roomLoading}
+              bookmarks={bookmarks}
+              onToggleBookmark={handleToggleBookmark}
+            />
+          )}
 
-        {/* Room 3: Dev Desk & Career Radar */}
-        {data && activeRoom === 'dev' && (
-          <DevCareerRoom
-            devDesk={data.dev_desk}
-            jobs={data.jobs}
-            hackerNews={data.hacker_news}
-            loading={roomLoading}
-            bookmarks={bookmarks}
-            onToggleBookmark={handleToggleBookmark}
-          />
-        )}
+          {/* Room 3: Dev Desk & Career Radar */}
+          {data && activeRoom === 'dev' && (
+            <DevCareerRoom
+              devDesk={data.dev_desk}
+              jobs={data.jobs}
+              hackerNews={data.hacker_news}
+              loading={roomLoading}
+              bookmarks={bookmarks}
+              onToggleBookmark={handleToggleBookmark}
+            />
+          )}
 
-        {/* Room 4: Dedicated Learning, Vocabulary & Hafez */}
-        {data && activeRoom === 'learning' && (
-          <LearningRoom
-            learning={data.learning}
-            vocabulary={data.vocabulary}
-            poetry={data.poetry}
-            loading={roomLoading}
-          />
-        )}
+          {/* Room 4: Dedicated Learning, Vocabulary & Hafez */}
+          {data && activeRoom === 'learning' && (
+            <LearningRoom
+              learning={data.learning}
+              vocabulary={data.vocabulary}
+              poetry={data.poetry}
+              loading={roomLoading}
+            />
+          )}
 
-        {/* Room 5: Media, YouTube (Persian / Foreign), Music Slider, Cinema Posters & Games */}
-        {data && activeRoom === 'media' && (
-          <MediaRoom
-            youtube={data.youtube}
-            music={data.music}
-            games={data.games}
-            mediaHub={data.media_hub}
-            loading={roomLoading}
-            bookmarks={bookmarks}
-            onToggleBookmark={handleToggleBookmark}
-          />
-        )}
+          {/* Room 5: Media, YouTube (Persian / Foreign), Music Slider, Cinema Posters & Games */}
+          {data && activeRoom === 'media' && (
+            <MediaRoom
+              youtube={data.youtube}
+              music={data.music}
+              games={data.games}
+              mediaHub={data.media_hub}
+              loading={roomLoading}
+              bookmarks={bookmarks}
+              onToggleBookmark={handleToggleBookmark}
+            />
+          )}
 
-        {/* Room 6: Filtered Telegram Channels */}
-        {data && activeRoom === 'feeds' && (
-          <FeedsRoom
-            telegram={data.telegram}
-            loading={roomLoading}
-            bookmarks={bookmarks}
-            onToggleBookmark={handleToggleBookmark}
-          />
-        )}
+          {/* Room 6: Filtered Telegram Channels */}
+          {data && activeRoom === 'feeds' && (
+            <FeedsRoom
+              telegram={data.telegram}
+              loading={roomLoading}
+              bookmarks={bookmarks}
+              onToggleBookmark={handleToggleBookmark}
+            />
+          )}
+        </Suspense>
       </main>
 
-      <PersonalizationDrawer
-        open={drawerOpen}
-        profile={profile}
-        onChange={handleProfileChange}
-        onClose={() => setDrawerOpen(false)}
-      />
+      {drawerOpen && (
+        <Suspense fallback={null}>
+          <PersonalizationDrawer
+            open={drawerOpen}
+            profile={profile}
+            onChange={handleProfileChange}
+            onClose={() => setDrawerOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <BookmarksDrawer
-        open={bookmarksOpen}
-        bookmarks={bookmarks}
-        onRemove={handleRemoveBookmark}
-        onClearAll={handleClearBookmarks}
-        onClose={() => setBookmarksOpen(false)}
-      />
+      {bookmarksOpen && (
+        <Suspense fallback={null}>
+          <BookmarksDrawer
+            open={bookmarksOpen}
+            bookmarks={bookmarks}
+            onRemove={handleRemoveBookmark}
+            onClearAll={handleClearBookmarks}
+            onClose={() => setBookmarksOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Apple / iOS Liquid Glass Floating Bottom Dock */}
       <div className="ios-dock-wrap">

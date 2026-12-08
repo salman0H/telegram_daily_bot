@@ -76,6 +76,7 @@ export function DashboardGrid({
 }: Props) {
   const [liveWeather, setLiveWeather] = useState<LiveWeatherData | null>(null);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [mountedSlides, setMountedSlides] = useState<number[]>([0]);
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -176,6 +177,10 @@ export function DashboardGrid({
   }, [data.news, data.youtube, data.games, data.media_hub]);
 
   const safeSlideIdx = slides.length > 0 ? slideIdx % slides.length : 0;
+
+  useEffect(() => {
+    setMountedSlides((prev) => (prev.includes(safeSlideIdx) ? prev : [...prev, safeSlideIdx]));
+  }, [safeSlideIdx]);
 
   const goToSlide = useCallback(
     (nextIndex: number) => {
@@ -381,6 +386,7 @@ export function DashboardGrid({
                   fallbackUrl={featuredTrack.image?.fallback_url}
                   alt={featuredTrack.title}
                   source={featuredTrack.source}
+                  maxWidth={220}
                 />
               </a>
               <div className="bento-music-info">
@@ -421,10 +427,11 @@ export function DashboardGrid({
             onTouchEnd={handleTouchEnd}
             onTouchCancel={handleTouchEnd}
           >
-            {/* Full-bleed crossfade background layers */}
+            {/* Full-bleed crossfade background layers (lazy-mounted per visited slide) */}
             <div className="cinema-spotlight-stage" aria-hidden="true">
               {slides.map((s, idx) => {
                 const isActive = idx === safeSlideIdx;
+                if (!isActive && !mountedSlides.includes(idx)) return null;
                 return (
                   <div
                     key={s.id}
@@ -438,6 +445,9 @@ export function DashboardGrid({
                       alt={s.title}
                       source={s.source}
                       kind={s.kind}
+                      loading={isActive ? 'eager' : 'lazy'}
+                      fetchPriority={isActive ? 'high' : 'low'}
+                      maxWidth={s.isPortrait ? 320 : undefined}
                       className={s.isPortrait ? 'cinema-bg-blur' : 'cinema-bg-img'}
                     />
                     {s.isPortrait && s.imageUrl && (
@@ -448,6 +458,8 @@ export function DashboardGrid({
                           alt={s.title}
                           source={s.source}
                           kind={s.kind}
+                          loading={isActive ? 'eager' : 'lazy'}
+                          maxWidth={320}
                           className="safe-img"
                         />
                       </div>
@@ -537,6 +549,8 @@ export function DashboardGrid({
                           alt={s.title}
                           source={s.source}
                           kind={s.kind}
+                          maxWidth={160}
+                          fetchPriority="low"
                           className="cinema-thumb-img"
                         />
                         <span className="cinema-thumb-scrim" />
@@ -545,7 +559,7 @@ export function DashboardGrid({
                           <span className="cinema-thumb-progress" aria-hidden="true">
                             <span
                               className="cinema-thumb-progress-fill"
-                              style={{ width: `${Math.min(progress, 100)}%` }}
+                              style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }}
                             />
                           </span>
                         )}
@@ -561,7 +575,7 @@ export function DashboardGrid({
               <div className="cinema-progress-track" aria-hidden="true">
                 <div
                   className="cinema-progress-fill"
-                  style={{ width: `${Math.min(progress, 100)}%` }}
+                  style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }}
                 />
               </div>
             )}
