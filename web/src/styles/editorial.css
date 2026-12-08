@@ -3342,3 +3342,105 @@ body,
   transform: scale(0.6) translate(10px, 20px);
   transition: transform 0.2s ease, opacity 0.18s ease;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v7 Full-Viewport Locked Bento Dashboard + Pixel-Stable Slider
+   (Zero height jump across slides at Desktop, Tablet & Mobile)
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1081px) {
+  .bento-dashboard {
+    margin: 0;
+    min-height: calc(100dvh - 120px);
+    display: grid;
+    grid-template-rows: auto minmax(360px, 1fr);
+    gap: 1.15rem;
+  }
+
+  .bento-row-bottom {
+    height: 100%;
+    min-height: 360px;
+    max-height: 480px;
+    align-items: stretch;
+  }
+
+  .bento-hero-story {
+    height: 100%;
+    overflow: hidden;
+    align-items: stretch;
+  }
+
+  .bento-hero-media {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .bento-nasa-spotlight,
+  .bento-nasa-media {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Clamp slider title & summary at all viewports so slide switches NEVER resize cards */
+.bento-hero-content {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bento-hero-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bento-hero-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1080px) {
+  .bento-dashboard {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bento-hero-story {
+    height: auto;
+  }
+
+  .bento-hero-media {
+    height: 240px;
+    max-height: 240px;
+  }
+
+  .bento-hero-summary {
+    -webkit-line-clamp: 3;
+    min-height: 4.9em;
+  }
+
+  .bento-nasa-spotlight,
+  .bento-nasa-media {
+    height: 260px;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 720px) {
+  .bento-hero-media {
+    height: 200px;
+    max-height: 200px;
+  }
+
+  .bento-nasa-spotlight,
+  .bento-nasa-media {
+    height: 220px;
+    min-height: 220px;
+  }
+}
