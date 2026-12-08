@@ -96,6 +96,9 @@ const ROOM_SECTIONS: Record<RoomId, SectionKey[]> = {
   feeds: ['telegram'],
 };
 
+const LIVE_MARKETS_URL =
+  'https://raw.githubusercontent.com/salman0H/telegram_daily_bot/markets-data/markets.json';
+
 const sectionCache = new Map<string, unknown>();
 
 async function fetchValidated<T extends z.ZodTypeAny>(url: string, schema: T): Promise<z.infer<T> | null> {
@@ -165,6 +168,14 @@ export async function loadRoomSections(
   const entries = await Promise.all(
     keys.map(async (key) => {
       if (next[key] !== null) return [key, next[key]] as const;
+      if (key === 'markets') {
+        // Prefer the 3-hourly lightweight markets-data branch; fall back to bundled ./data/markets.json
+        const liveMarkets = await fetchValidated(
+          `${LIVE_MARKETS_URL}?ts=${Math.floor(Date.now() / 60_000)}`,
+          MarketsEnvelopeSchema,
+        );
+        if (liveMarkets) return [key, liveMarkets] as const;
+      }
       const info = manifest.sections[key];
       if (!info || info.status !== 'valid' || !info.file) return [key, null] as const;
       const suffix = info.hash ? `?v=${encodeURIComponent(info.hash)}` : '';

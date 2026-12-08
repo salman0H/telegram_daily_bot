@@ -254,6 +254,35 @@ class DevDeskGamesMediaTests(unittest.TestCase):
         self.assertEqual(news_out[0]["title"], "رونمایی از مدل جدید هوش مصنوعی")
         self.assertEqual(news_out[0]["lang"], "fa")
 
+    def test_export_markets_only_writes_valid_envelope_without_full_site_build(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        from src.web_pipeline import update_markets
+
+        sample = {
+            "source": "TGJU · CoinGecko",
+            "items": [{
+                "id": "usd", "name": "دلار آزاد", "unit": "تومان", "price": 292500,
+                "change_pct": -0.5, "direction": "down", "updated_jalali": "1405/09/15",
+                "history": [{"date": "1405/09/15", "value": 292500}], "source": "TGJU",
+            }],
+            "crypto": [{
+                "id": "btc", "name": "بیت‌کوین (BTC)", "unit": "دلار", "price": 47500,
+                "change_pct": 2.4, "direction": "up", "updated_jalali": "۷ روز اخیر",
+                "history": [{"date": "D1", "value": 46000}, {"date": "D2", "value": 47500}], "source": "CoinGecko",
+            }],
+        }
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch("src.web_pipeline.update_markets.markets.get_markets_data", return_value=sample):
+            out = Path(tmp) / "markets.json"
+            ok_written = update_markets.export_markets_only(out)
+            self.assertTrue(ok_written)
+            env = json.loads(out.read_text(encoding="utf-8"))
+            valid, errs = schemas.validate_section_envelope("markets", env)
+            self.assertTrue(valid, errs)
+            self.assertEqual(len(env["data"]["crypto"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
