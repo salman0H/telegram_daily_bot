@@ -1029,7 +1029,7 @@
   .nasa-feature,
   .learning-grid,
   .sports-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3079,7 +3079,31 @@ body,
 
   .learning-grid,
   .vocab-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .insight-block,
+  .vocab-card,
+  .md-prose {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .insight-block {
+    overflow: hidden;
+  }
+
+  .md-prose .md-pre {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.72rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .insight-block .bento-kpi {
+    white-space: normal;
+    line-height: 1.65;
+    width: 100%;
   }
 
   /* Single-Row Native iOS Bottom Tab Bar on Mobile */
