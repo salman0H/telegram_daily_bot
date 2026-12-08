@@ -1560,12 +1560,36 @@
   border: 1px solid var(--rule);
 }
 
+.intel-card,
+.video-card,
+.compact-row-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tg-card {
+  overflow: hidden;
+}
+
+.tg-card .intel-card-top {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tg-card .source-pill {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .tg-post-text {
   margin: 0;
   font-size: 0.84rem;
   color: var(--ink-secondary);
   white-space: pre-line;
   line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
   display: -webkit-box;
   -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
@@ -1590,7 +1614,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hf-split-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1599,7 +1623,7 @@
   .media-grid-3,
   .media-trio-grid,
   .poem-lines {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .room-tab-full {
     display: none;
@@ -2415,14 +2439,27 @@
   background: var(--accent-mark);
 }
 
-/* Horizontal Music Releases Slider in MediaRoom */
+/* Horizontal Music Releases Slider in MediaRoom (clean scrollbar-free rail) */
 .music-slider-track {
   display: flex;
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 0.65rem;
-  scrollbar-width: thin;
+  padding-bottom: 0.35rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.music-slider-track::-webkit-scrollbar,
+.chip-list::-webkit-scrollbar,
+.room-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-list,
+.room-nav-inner {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .music-slide-card {
@@ -3352,16 +3389,15 @@ body,
 @media (min-width: 1081px) {
   .bento-dashboard {
     margin: 0;
-    min-height: calc(100dvh - 120px);
+    min-height: calc(100dvh - 134px);
     display: grid;
-    grid-template-rows: auto minmax(360px, 1fr);
+    grid-template-rows: auto minmax(380px, 1fr);
     gap: 1.15rem;
   }
 
   .bento-row-bottom {
     height: 100%;
-    min-height: 360px;
-    max-height: 480px;
+    min-height: 380px;
     align-items: stretch;
   }
 

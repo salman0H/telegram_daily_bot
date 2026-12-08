@@ -234,6 +234,7 @@ export function MediaRoom({
                     fallbackUrl={track.image?.fallback_url}
                     alt={track.title}
                     source={track.source || 'Music'}
+                    maxWidth={280}
                   />
                 </div>
                 <div className="music-slide-title" dir="auto">
