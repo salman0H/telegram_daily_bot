@@ -119,6 +119,17 @@ async function fetchValidated<T extends z.ZodTypeAny>(url: string, schema: T): P
 }
 
 export async function loadManifest(): Promise<Manifest> {
+  const win = window as Window & { __MANIFEST_PROMISE__?: Promise<unknown> | null };
+  if (win.__MANIFEST_PROMISE__) {
+    const prefetched = await win.__MANIFEST_PROMISE__;
+    win.__MANIFEST_PROMISE__ = null;
+    if (prefetched) {
+      const parsedPrefetch = ManifestSchema.safeParse(prefetched);
+      if (parsedPrefetch.success) {
+        return parsedPrefetch.data;
+      }
+    }
+  }
   const base = './data';
   const manifestResp = await fetch(`${base}/manifest.json?ts=${Date.now()}`, { cache: 'no-store' });
   if (!manifestResp.ok) {

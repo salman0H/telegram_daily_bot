@@ -37,6 +37,17 @@
             : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
+        try {
+          window.__MANIFEST_PROMISE__ = fetch('./data/manifest.json?ts=' + Date.now(), {
+            cache: 'no-store',
+          })
+            .then(function (resp) {
+              return resp.ok ? resp.json() : null;
+            })
+            .catch(function () {
+              return null;
+            });
+        } catch (e) {}
       })();
     </script>
   </head>

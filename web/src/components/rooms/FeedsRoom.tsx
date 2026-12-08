@@ -19,9 +19,12 @@ const TG_CATEGORY_LABELS: Record<string, string> = {
   culture_fun: 'فرهنگ، پادکست و طنز',
 };
 
+const PAGE_SIZE = 9;
+
 export function FeedsRoom({ telegram, loading, bookmarks, onToggleBookmark }: FeedsRoomProps) {
   const [cat, setCat] = useState('all');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const isSaved = (id: string) => bookmarks.some((b) => b.id === id);
 
   const items = useMemo(() => {
@@ -39,6 +42,9 @@ export function FeedsRoom({ telegram, loading, bookmarks, onToggleBookmark }: Fe
       return true;
     });
   }, [telegram, cat, query]);
+
+  const visibleItems = useMemo(() => items.slice(0, visibleCount), [items, visibleCount]);
+  const remaining = items.length - visibleItems.length;
 
   if (loading && !telegram) {
     return <div className="room-loading">در حال بارگذاری پست‌های کانال‌های تلگرام...</div>;
@@ -59,7 +65,10 @@ export function FeedsRoom({ telegram, loading, bookmarks, onToggleBookmark }: Fe
             className="search-input"
             placeholder="جستجو در پست‌های تلگرام..."
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
           />
         </div>
 
@@ -69,16 +78,20 @@ export function FeedsRoom({ telegram, loading, bookmarks, onToggleBookmark }: Fe
               key={key}
               type="button"
               className={`chip ${cat === key ? 'active' : ''}`}
-              onClick={() => setCat(key)}
+              onClick={() => {
+                setCat(key);
+                setVisibleCount(PAGE_SIZE);
+              }}
             >
               {label}
             </button>
           ))}
         </div>
 
-        {items.length > 0 ? (
-          <div className="editorial-grid-3">
-            {items.map((post) => {
+        {visibleItems.length > 0 ? (
+          <>
+            <div className="editorial-grid-3">
+              {visibleItems.map((post) => {
               const id = `tg:${post.id}`;
               return (
                 <article key={id} className="intel-card tg-card">
@@ -122,13 +135,31 @@ export function FeedsRoom({ telegram, loading, bookmarks, onToggleBookmark }: Fe
                   <p className="tg-post-text" dir="auto">
                     {post.text}
                   </p>
-                  <a href={post.url} target="_blank" rel="noreferrer" className="tg-open-link">
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="tg-open-link"
+                    aria-label={`مشاهده پست ${post.channel_name} در تلگرام`}
+                  >
                     مشاهده در تلگرام <ExternalLink size={12} />
                   </a>
                 </article>
               );
             })}
-          </div>
+            </div>
+            {remaining > 0 && (
+              <div className="feeds-load-more-wrap">
+                <button
+                  type="button"
+                  className="btn-ghost feeds-load-more-btn"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                >
+                  نمایش {Math.min(remaining, PAGE_SIZE)} پست دیگر ({remaining} باقی‌مانده)
+                </button>
+              </div>
+            )}
+          </>
         ) : (
           <div className="empty-state">پست غیرتبلیغاتی تازه‌ای برای این فیلتر یافت نشد.</div>
         )}

@@ -79,9 +79,19 @@ export function DashboardGrid({
   const [mountedSlides, setMountedSlides] = useState<number[]>([0]);
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 720px)').matches : false,
+  );
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const touchDeltaXRef = useRef(0);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 720px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -540,20 +550,24 @@ export function DashboardGrid({
                         aria-selected={isActive}
                         aria-label={`${s.shortLabel}: ${s.title}`}
                         title={`${s.tag} — ${s.title}`}
-                        className={`cinema-thumb-card ${isActive ? 'active' : ''}`}
+                        className={`cinema-thumb-card ${isMobile ? 'cinema-thumb-card--pill' : ''} ${isActive ? 'active' : ''}`}
                         onClick={() => goToSlide(idx)}
                       >
-                        <SafeImage
-                          url={s.imageUrl}
-                          fallbackUrl={s.fallbackUrl}
-                          alt={s.title}
-                          source={s.source}
-                          kind={s.kind}
-                          maxWidth={160}
-                          fetchPriority="low"
-                          className="cinema-thumb-img"
-                        />
-                        <span className="cinema-thumb-scrim" />
+                        {!isMobile && (
+                          <>
+                            <SafeImage
+                              url={s.imageUrl}
+                              fallbackUrl={s.fallbackUrl}
+                              alt={s.title}
+                              source={s.source}
+                              kind={s.kind}
+                              maxWidth={160}
+                              fetchPriority="low"
+                              className="cinema-thumb-img"
+                            />
+                            <span className="cinema-thumb-scrim" />
+                          </>
+                        )}
                         <span className="cinema-thumb-label">{s.shortLabel}</span>
                         {isActive && (
                           <span className="cinema-thumb-progress" aria-hidden="true">
