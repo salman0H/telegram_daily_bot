@@ -157,7 +157,7 @@
       "name": "MojtabaShakoori",
       "channel_id": "UCDFQwxd5HtjIS9IS7sLw3hw",
       "category": "podcasts_culture",
-      "enabled": true
+      "enabled": false
     },
     {
       "handle": "@movarekhpodcast",
@@ -234,14 +234,14 @@
       "name": "WKFKarateWorldChamps",
       "channel_id": "UCbcNH3k6L3wG9VWD5t05M1g",
       "category": "sports",
-      "enabled": true
+      "enabled": false
     },
     {
       "handle": "@NBA",
       "name": "NBA",
       "channel_id": "UCWJ2lWNubArHWmf3FIHbfcQ",
       "category": "sports",
-      "enabled": true
+      "enabled": false
     },
     {
       "handle": "@Filmbaz",
@@ -262,14 +262,14 @@
       "name": "ketabbaz",
       "channel_id": "UC5HP2dpYw4Lbaxpc6bJ1jMQ",
       "category": "books_learning",
-      "enabled": true
+      "enabled": false
     },
     {
       "handle": "@Saman_English",
       "name": "Saman_English",
       "channel_id": "UC2tRg5zI16vkj0LLv_KU3Mg",
       "category": "books_learning",
-      "enabled": true
+      "enabled": false
     },
     {
       "handle": "@MohammadAliAnsari",
@@ -283,14 +283,14 @@
       "name": "Matarzak",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Masooli",
       "name": "Masooli",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Dialogeirann",
@@ -325,7 +325,7 @@
       "name": "bynightandfog",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Vinyvidz",
@@ -367,7 +367,7 @@
       "name": "MehradHidden1",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@PapaZak",
@@ -388,7 +388,7 @@
       "name": "maryamsadeghi-ai",
       "channel_id": "",
       "category": "tech_ai",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@WifeysCloset",
@@ -409,7 +409,7 @@
       "name": "Iran_Havashi",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@SharheComics",
@@ -437,7 +437,7 @@
       "name": "PashaMajlesi",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@eliva_fun",
@@ -500,7 +500,7 @@
       "name": "marvel",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Sahelshowtime",
@@ -605,7 +605,7 @@
       "name": "60minutes",
       "channel_id": "",
       "category": "general",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Yellow-nn1zq",
@@ -6296,7 +6296,7 @@
       "name": "OpenCode",
       "channel_id": "",
       "category": "tech_ai",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@Aminoofsky",
@@ -6667,7 +6667,7 @@
       "name": "DeepPodcast",
       "channel_id": "",
       "category": "podcasts_culture",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@EssentialClassics",
@@ -6681,7 +6681,7 @@
       "name": "TEDx",
       "channel_id": "",
       "category": "podcasts_culture",
-      "enabled": false
+      "enabled": true
     },
     {
       "handle": "@RALLYELABELchannel",
