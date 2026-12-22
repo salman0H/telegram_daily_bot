@@ -50,16 +50,23 @@ def _resolve_target():
     return target
 
 
+_SEND_METHODS = frozenset({"sendMessage", "sendPhoto", "sendAudio", "sendDocument"})
+_SAFE_RETRY_METHODS = frozenset({"getUpdates", "getWebhookInfo", "getMe", "getChatMember"})
+_TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
+
+
 def _post(method, body, content_type, timeout=20):
     global _LAST_SEND
     url = f"https://api.telegram.org/bot{config.TELEGRAM_BOT_TOKEN}/{method}"
-    for attempt in range(3):
+    safe_retry = method in _SAFE_RETRY_METHODS
+    max_attempts = 4 if safe_retry else 3
+    for attempt in range(max_attempts):
         # Multiple messages to one chat should not burst above one per second.
-        if method in {"sendMessage", "sendPhoto", "sendAudio", "sendDocument"}:
+        if method in _SEND_METHODS:
             time.sleep(max(0, 1.05 - (time.monotonic() - _LAST_SEND)))
         request = urllib.request.Request(url, data=body, headers={"Content-Type": content_type})
         try:
-            if method in {"sendMessage", "sendPhoto", "sendAudio", "sendDocument"}:
+            if method in _SEND_METHODS:
                 _LAST_SEND = time.monotonic()
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
@@ -74,18 +81,35 @@ def _post(method, body, content_type, timeout=20):
                 error = {}
             finally:
                 exc.close()
-            if status == 429 and attempt < 2:
+            if status == 429 and attempt < max_attempts - 1:
                 parameters = error.get("parameters", {}) if isinstance(error, dict) else {}
-                delay = parameters.get("retry_after", 2) if isinstance(parameters, dict) else 2
+                delay = parameters.get("retry_after", 2) if isinstance(error, dict) else 2
                 if isinstance(delay, (int, float)) and 0 <= delay <= 30:
                     time.sleep(delay)
                     continue
-            if status == 403 and method in {"sendMessage", "sendPhoto", "sendAudio", "sendDocument"}:
+            if safe_retry and status in _TRANSIENT_HTTP_STATUSES and attempt < max_attempts - 1:
+                delay = float(2 ** attempt)
+                LOGGER.warning("Telegram %s transient HTTP %s; retrying in %.1fs (%s/%s)",
+                               method, status, delay, attempt + 1, max_attempts)
+                time.sleep(delay)
+                continue
+            if status == 403 and method in _SEND_METHODS:
                 raise RecipientUnavailableError(
                     f"Telegram {method}: recipient unavailable (HTTP 403)", chat_id=_resolve_target()) from None
             raise TelegramError(f"Telegram {method} failed (HTTP {status})", status_code=status) from None
-        except (urllib.error.URLError, OSError, ValueError) as exc:
+        except (urllib.error.URLError, OSError) as exc:
+            if safe_retry and attempt < max_attempts - 1:
+                delay = float(2 ** attempt)
+                LOGGER.warning("Telegram %s network error (%s); retrying in %.1fs (%s/%s)",
+                               method, type(exc).__name__, delay, attempt + 1, max_attempts)
+                time.sleep(delay)
+                continue
+            if safe_retry:
+                raise TelegramError(
+                    f"Telegram {method} failed ({type(exc).__name__}) after {max_attempts} attempts") from None
             # A lost response may already have been delivered. Do not duplicate it.
+            raise TelegramError(f"Telegram {method} failed ({type(exc).__name__}); delivery uncertain") from None
+        except ValueError as exc:
             raise TelegramError(f"Telegram {method} failed ({type(exc).__name__}); delivery uncertain") from None
     raise TelegramError("Telegram retry limit reached")
 

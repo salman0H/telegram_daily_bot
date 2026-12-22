@@ -150,3 +150,64 @@ class ListenerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.bot.process_pending(listen_seconds=seconds)
         api.assert_not_called()
+
+
+class TelegramRetryTests(unittest.TestCase):
+    @staticmethod
+    def _ok_response(payload):
+        resp = Mock()
+        resp.read.return_value = json.dumps(payload).encode('utf-8')
+        resp.__enter__ = lambda self: self
+        resp.__exit__ = lambda self, *args: False
+        return resp
+
+    @patch.object(config, 'TELEGRAM_BOT_TOKEN', 'test')
+    @patch('src.telegram_sender.time.sleep')
+    @patch('src.telegram_sender.urllib.request.urlopen')
+    def test_get_updates_retries_transient_url_error_with_backoff(self, urlopen, sleep):
+        import urllib.error
+        urlopen.side_effect = [
+            urllib.error.URLError('temporary DNS failure'),
+            urllib.error.URLError('connection reset'),
+            self._ok_response({'ok': True, 'result': [{'update_id': 7}]}),
+        ]
+        result = telegram.call_api('getUpdates', {'timeout': 0})
+        self.assertEqual(result, [{'update_id': 7}])
+        self.assertEqual(urlopen.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1.0, 2.0])
+
+    @patch.object(config, 'TELEGRAM_BOT_TOKEN', 'test')
+    @patch('src.telegram_sender.time.sleep')
+    @patch('src.telegram_sender.urllib.request.urlopen')
+    def test_get_updates_retries_transient_502_http_error(self, urlopen, sleep):
+        import io
+        import urllib.error
+        err = urllib.error.HTTPError('https://api.telegram.org', 502, 'Bad Gateway', {}, io.BytesIO(b'{}'))
+        urlopen.side_effect = [err, self._ok_response({'ok': True, 'result': []})]
+        result = telegram.call_api('getUpdates', {'timeout': 0})
+        self.assertEqual(result, [])
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(1.0)
+
+    @patch.object(config, 'TELEGRAM_BOT_TOKEN', 'test')
+    @patch('src.telegram_sender.time.sleep')
+    @patch('src.telegram_sender.urllib.request.urlopen')
+    def test_get_updates_raises_after_exhausting_retries(self, urlopen, sleep):
+        import urllib.error
+        urlopen.side_effect = urllib.error.URLError('unreachable')
+        with self.assertRaisesRegex(telegram.TelegramError, 'after 4 attempts'):
+            telegram.call_api('getUpdates', {'timeout': 0})
+        self.assertEqual(urlopen.call_count, 4)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1.0, 2.0, 4.0])
+
+    @patch.object(config, 'TELEGRAM_BOT_TOKEN', 'test')
+    @patch.object(config, 'TELEGRAM_USER_ID', '42')
+    @patch.object(config, 'TELEGRAM_CHANNEL_ID', '')
+    @patch('src.telegram_sender.time.sleep')
+    @patch('src.telegram_sender.urllib.request.urlopen')
+    def test_send_message_never_blindly_retries_url_error(self, urlopen, sleep):
+        import urllib.error
+        urlopen.side_effect = urllib.error.URLError('timeout after send')
+        with self.assertRaisesRegex(telegram.TelegramError, 'delivery uncertain'):
+            telegram.send_message('hello')
+        self.assertEqual(urlopen.call_count, 1)
