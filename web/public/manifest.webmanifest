@@ -1,0 +1,68 @@
+{
+  "id": "./",
+  "name": "بریف صبحگاهی · Morning Intelligence",
+  "short_name": "بریف صبحگاهی",
+  "description": "نشریهٔ روزانه و داشبورد شخصی Morning Bot — اخبار، فناوری، آب‌وهوا، ورزش، موسیقی، یادگیری، نجوم و حافظ",
+  "start_url": "./#brief",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#191F2A",
+  "theme_color": "#202734",
+  "categories": ["news", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "داشبورد صبحگاهی",
+      "short_name": "داشبورد",
+      "url": "./#brief",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "اخبار ایران و جهان",
+      "short_name": "اخبار",
+      "url": "./#news",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "میز کد و شغل",
+      "short_name": "کد و شغل",
+      "url": "./#dev",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "رسانه، یوتیوب و بازی",
+      "short_name": "رسانه",
+      "url": "./#media",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

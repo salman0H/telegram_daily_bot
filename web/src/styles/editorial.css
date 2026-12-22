@@ -4004,3 +4004,223 @@ body,
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   v9 Progressive Web App (PWA): Install Prompt Banner, Safe-Area Insets
+   & Standalone Native-Feel Responsiveness
+   ═══════════════════════════════════════════════════════════════ */
+
+html,
+body {
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-shell--docked {
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  padding-bottom: calc(6.8rem + env(safe-area-inset-bottom));
+}
+
+.ios-dock-wrap {
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+/* PWA Install Suggestion Banner (Liquid Glass) */
+.pwa-install-wrap {
+  position: relative;
+  z-index: 52;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) var(--gutter) 0;
+}
+
+.pwa-install-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid color-mix(in srgb, var(--accent-mark) 42%, var(--rule));
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent);
+}
+
+.pwa-install-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pwa-install-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.pwa-install-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.pwa-install-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.pwa-install-sub {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.pwa-install-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pwa-install-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.46rem 0.92rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-mark);
+  color: var(--ink-on-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pwa-install-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.pwa-install-cta:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.pwa-install-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.pwa-install-close:hover {
+  color: var(--ink-primary);
+  border-color: var(--rule-strong);
+  background: color-mix(in srgb, var(--ink-primary) 7%, transparent);
+}
+
+.pwa-ios-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.pwa-ios-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .page-shell--docked {
+    padding-top: max(0.85rem, env(safe-area-inset-top));
+    padding-bottom: calc(6.2rem + env(safe-area-inset-bottom));
+  }
+
+  .ios-dock-wrap {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 0 max(8px, env(safe-area-inset-left)) 0 max(8px, env(safe-area-inset-right));
+  }
+
+  .radial-menu {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .pwa-install-wrap {
+    padding: max(0.55rem, env(safe-area-inset-top)) 10px 0;
+  }
+
+  .pwa-install-banner {
+    padding: 0.68rem 0.75rem;
+    border-radius: 16px;
+  }
+
+  .pwa-install-main {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .pwa-install-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pwa-install-title {
+    font-size: 0.82rem;
+  }
+
+  .pwa-install-sub {
+    font-size: 0.72rem;
+  }
+
+  .pwa-install-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 0.2rem;
+  }
+
+  .pwa-install-cta {
+    flex: 1;
+    justify-content: center;
+    padding: 0.48rem 0.8rem;
+  }
+}
+
+@media (display-mode: standalone) {
+  .page-shell--docked {
+    padding-top: max(1rem, calc(env(safe-area-inset-top) + 0.4rem));
+  }
+
+  .pwa-install-wrap {
+    display: none;
+  }
+}
+

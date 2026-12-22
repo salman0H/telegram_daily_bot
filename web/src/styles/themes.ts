@@ -196,6 +196,16 @@ export function applyPaletteToDocument(paletteId: PaletteId, mode: 'light' | 'da
   document.documentElement.setAttribute('data-palette', paletteId);
   document.documentElement.setAttribute('data-theme', mode);
   try {
+    const bg = PALETTES[paletteId]?.[mode]?.bgBase;
+    if (bg) {
+      let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.appendChild(meta);
+      }
+      meta.content = bg;
+    }
     localStorage.setItem(PALETTE_STORAGE_KEY, paletteId);
   } catch {
     // ignore

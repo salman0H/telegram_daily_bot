@@ -11,6 +11,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { MobileRadialMenu } from './components/MobileRadialMenu';
+import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { ThemePicker } from './components/ThemePicker';
 import { DashboardGrid } from './components/widgets/DashboardGrid';
 
@@ -195,6 +196,7 @@ export function App() {
 
   return (
     <ConfigProvider direction="rtl" theme={antdThemeConfig}>
+      <PwaInstallBanner />
       <main className="page-shell page-shell--docked">
         {error && (
           <div className="empty-state" style={{ marginTop: '2rem' }}>
