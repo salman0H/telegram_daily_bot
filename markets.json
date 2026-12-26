@@ -1,0 +1,506 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "section": "markets",
+    "generated_at": "2026-12-27T01:15:59.330251+03:30",
+    "status": "valid",
+    "validation": {
+      "passed": true,
+      "validated_at": "2026-12-27T01:15:59.330251+03:30",
+      "validator_version": "1.0",
+      "errors": []
+    },
+    "source": {
+      "provider": "TGJU Iran Markets",
+      "status": "success"
+    },
+    "fallback_used": false
+  },
+  "data": {
+    "source": "TGJU · CoinGecko",
+    "items": [
+      {
+        "id": "usd",
+        "name": "دلار آزاد",
+        "unit": "تومان",
+        "price": 286200.0,
+        "change_pct": -1.23,
+        "direction": "down",
+        "updated_jalali": "1405/10/05",
+        "history": [
+          {
+            "date": "1405/09/23",
+            "value": 285200.0
+          },
+          {
+            "date": "1405/09/24",
+            "value": 285500.0
+          },
+          {
+            "date": "1405/09/25",
+            "value": 287500.0
+          },
+          {
+            "date": "1405/09/26",
+            "value": 286500.0
+          },
+          {
+            "date": "1405/09/28",
+            "value": 287500.0
+          },
+          {
+            "date": "1405/09/29",
+            "value": 287290.0
+          },
+          {
+            "date": "1405/09/30",
+            "value": 290090.0
+          },
+          {
+            "date": "1405/10/01",
+            "value": 289500.0
+          },
+          {
+            "date": "1405/10/03",
+            "value": 289710.0
+          },
+          {
+            "date": "1405/10/05",
+            "value": 286200.0
+          }
+        ],
+        "source": "TGJU"
+      },
+      {
+        "id": "gold18",
+        "name": "طلای ۱۸ عیار",
+        "unit": "تومان",
+        "price": 24679100.0,
+        "change_pct": -1.02,
+        "direction": "down",
+        "updated_jalali": "1405/10/05",
+        "history": [
+          {
+            "date": "1405/09/23",
+            "value": 24624600.0
+          },
+          {
+            "date": "1405/09/24",
+            "value": 24800100.0
+          },
+          {
+            "date": "1405/09/25",
+            "value": 25057700.0
+          },
+          {
+            "date": "1405/09/26",
+            "value": 25140800.0
+          },
+          {
+            "date": "1405/09/28",
+            "value": 25202700.0
+          },
+          {
+            "date": "1405/09/29",
+            "value": 24838400.0
+          },
+          {
+            "date": "1405/09/30",
+            "value": 25184700.0
+          },
+          {
+            "date": "1405/10/01",
+            "value": 25036900.0
+          },
+          {
+            "date": "1405/10/03",
+            "value": 24931400.0
+          },
+          {
+            "date": "1405/10/05",
+            "value": 24679100.0
+          }
+        ],
+        "source": "TGJU"
+      },
+      {
+        "id": "coin",
+        "name": "سکه امامی",
+        "unit": "تومان",
+        "price": 248735000.0,
+        "change_pct": -1.16,
+        "direction": "down",
+        "updated_jalali": "1405/10/05",
+        "history": [
+          {
+            "date": "1405/09/23",
+            "value": 248685000.0
+          },
+          {
+            "date": "1405/09/24",
+            "value": 249965000.0
+          },
+          {
+            "date": "1405/09/25",
+            "value": 253665000.0
+          },
+          {
+            "date": "1405/09/26",
+            "value": 253975000.0
+          },
+          {
+            "date": "1405/09/28",
+            "value": 251660000.0
+          },
+          {
+            "date": "1405/09/29",
+            "value": 248920000.0
+          },
+          {
+            "date": "1405/09/30",
+            "value": 252230000.0
+          },
+          {
+            "date": "1405/10/01",
+            "value": 252260000.0
+          },
+          {
+            "date": "1405/10/03",
+            "value": 251620000.0
+          },
+          {
+            "date": "1405/10/05",
+            "value": 248735000.0
+          }
+        ],
+        "source": "TGJU"
+      },
+      {
+        "id": "silver",
+        "name": "انس جهانی نقره",
+        "unit": "دلار",
+        "price": 42.45,
+        "change_pct": 0.0,
+        "direction": "flat",
+        "updated_jalali": "1405/10/04",
+        "history": [
+          {
+            "date": "1405/09/24",
+            "value": 43.05
+          },
+          {
+            "date": "1405/09/25",
+            "value": 42.29
+          },
+          {
+            "date": "1405/09/26",
+            "value": 43.62
+          },
+          {
+            "date": "1405/09/27",
+            "value": 42.82
+          },
+          {
+            "date": "1405/09/28",
+            "value": 42.89
+          },
+          {
+            "date": "1405/09/30",
+            "value": 42.73
+          },
+          {
+            "date": "1405/10/01",
+            "value": 41.33
+          },
+          {
+            "date": "1405/10/02",
+            "value": 41.85
+          },
+          {
+            "date": "1405/10/03",
+            "value": 42.45
+          },
+          {
+            "date": "1405/10/04",
+            "value": 42.45
+          }
+        ],
+        "source": "TGJU"
+      }
+    ],
+    "crypto": [
+      {
+        "id": "btc",
+        "name": "بیت‌کوین (BTC)",
+        "unit": "دلار",
+        "price": 49167.0,
+        "change_pct": -1.13,
+        "direction": "down",
+        "updated_jalali": "۷ روز اخیر",
+        "history": [
+          {
+            "date": "D1",
+            "value": 46956.06
+          },
+          {
+            "date": "D2",
+            "value": 46567.51
+          },
+          {
+            "date": "D3",
+            "value": 46580.37
+          },
+          {
+            "date": "D4",
+            "value": 45303.62
+          },
+          {
+            "date": "D5",
+            "value": 44670.51
+          },
+          {
+            "date": "D6",
+            "value": 45491.28
+          },
+          {
+            "date": "D7",
+            "value": 46948.69
+          },
+          {
+            "date": "D8",
+            "value": 47240.32
+          },
+          {
+            "date": "D9",
+            "value": 47125.89
+          },
+          {
+            "date": "D10",
+            "value": 48044.73
+          },
+          {
+            "date": "D11",
+            "value": 48554.16
+          },
+          {
+            "date": "D12",
+            "value": 50045.66
+          },
+          {
+            "date": "D13",
+            "value": 49373.47
+          },
+          {
+            "date": "D14",
+            "value": 49107.01
+          }
+        ],
+        "source": "CoinGecko"
+      },
+      {
+        "id": "eth",
+        "name": "اتریوم (ETH)",
+        "unit": "دلار",
+        "price": 1571.24,
+        "change_pct": -0.95,
+        "direction": "down",
+        "updated_jalali": "۷ روز اخیر",
+        "history": [
+          {
+            "date": "D1",
+            "value": 1548.01
+          },
+          {
+            "date": "D2",
+            "value": 1551.71
+          },
+          {
+            "date": "D3",
+            "value": 1544.66
+          },
+          {
+            "date": "D4",
+            "value": 1491.51
+          },
+          {
+            "date": "D5",
+            "value": 1469.73
+          },
+          {
+            "date": "D6",
+            "value": 1474.08
+          },
+          {
+            "date": "D7",
+            "value": 1521.84
+          },
+          {
+            "date": "D8",
+            "value": 1519.63
+          },
+          {
+            "date": "D9",
+            "value": 1520.92
+          },
+          {
+            "date": "D10",
+            "value": 1566.04
+          },
+          {
+            "date": "D11",
+            "value": 1544.8
+          },
+          {
+            "date": "D12",
+            "value": 1593.03
+          },
+          {
+            "date": "D13",
+            "value": 1573.07
+          },
+          {
+            "date": "D14",
+            "value": 1567.18
+          }
+        ],
+        "source": "CoinGecko"
+      },
+      {
+        "id": "sol",
+        "name": "سولانا (SOL)",
+        "unit": "دلار",
+        "price": 59.85,
+        "change_pct": -2.32,
+        "direction": "down",
+        "updated_jalali": "۷ روز اخیر",
+        "history": [
+          {
+            "date": "D1",
+            "value": 59.84
+          },
+          {
+            "date": "D2",
+            "value": 59.73
+          },
+          {
+            "date": "D3",
+            "value": 60.01
+          },
+          {
+            "date": "D4",
+            "value": 57.95
+          },
+          {
+            "date": "D5",
+            "value": 56.97
+          },
+          {
+            "date": "D6",
+            "value": 57.49
+          },
+          {
+            "date": "D7",
+            "value": 59.74
+          },
+          {
+            "date": "D8",
+            "value": 59.0
+          },
+          {
+            "date": "D9",
+            "value": 59.2
+          },
+          {
+            "date": "D10",
+            "value": 60.16
+          },
+          {
+            "date": "D11",
+            "value": 60.24
+          },
+          {
+            "date": "D12",
+            "value": 62.02
+          },
+          {
+            "date": "D13",
+            "value": 60.86
+          },
+          {
+            "date": "D14",
+            "value": 60.02
+          }
+        ],
+        "source": "CoinGecko"
+      },
+      {
+        "id": "ton",
+        "name": "تون‌کوین (TON)",
+        "unit": "دلار",
+        "price": 0.722,
+        "change_pct": -1.91,
+        "direction": "down",
+        "updated_jalali": "۷ روز اخیر",
+        "history": [
+          {
+            "date": "D1",
+            "value": 0.7664
+          },
+          {
+            "date": "D2",
+            "value": 0.7614
+          },
+          {
+            "date": "D3",
+            "value": 0.7577
+          },
+          {
+            "date": "D4",
+            "value": 0.746
+          },
+          {
+            "date": "D5",
+            "value": 0.7212
+          },
+          {
+            "date": "D6",
+            "value": 0.7129
+          },
+          {
+            "date": "D7",
+            "value": 0.7328
+          },
+          {
+            "date": "D8",
+            "value": 0.7257
+          },
+          {
+            "date": "D9",
+            "value": 0.7275
+          },
+          {
+            "date": "D10",
+            "value": 0.7285
+          },
+          {
+            "date": "D11",
+            "value": 0.7258
+          },
+          {
+            "date": "D12",
+            "value": 0.7486
+          },
+          {
+            "date": "D13",
+            "value": 0.7321
+          },
+          {
+            "date": "D14",
+            "value": 0.7252
+          }
+        ],
+        "source": "CoinGecko"
+      }
+    ]
+  }
+}
