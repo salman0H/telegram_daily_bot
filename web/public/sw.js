@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'morning-brief-shell-v1';
+const SHELL_CACHE = 'morning-brief-shell-v2';
 const DATA_CACHE = 'morning-brief-data-v1';
 
 const APP_SHELL_URLS = [

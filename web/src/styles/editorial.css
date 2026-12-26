@@ -2953,11 +2953,14 @@
    v6 Full Mobile Responsiveness (375px–720px) + Native iOS Mobile Dock
    ═══════════════════════════════════════════════════════════════ */
 
-html,
+html {
+  max-width: 100%;
+}
+
 body,
 #root {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .theme-picker-panel {
@@ -4009,9 +4012,7 @@ body,
    & Standalone Native-Feel Responsiveness
    ═══════════════════════════════════════════════════════════════ */
 
-html,
 body {
-  overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
 }
 
